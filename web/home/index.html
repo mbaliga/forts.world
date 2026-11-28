@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>forts.world</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -185,6 +186,9 @@ footer.site .credits { padding-block: 0 36px; color: var(--mute); font: 400 12px
 .layers .gap { margin: 8px 6px 2px; font: 400 11.5px/1.45 var(--mono); color: var(--mute); }
 
 .card { flex: none; padding: 14px 18px 16px; display: grid; gap: 9px; }
+.legend2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; padding: 0 6px 4px; font: 400 12px/1.3 var(--sans); color: var(--ink); }
+.legend2 span { display: flex; align-items: center; gap: 7px; } .legend2 span:nth-child(n+5) { grid-column: 1 / -1; }
+.legend2 img, .legend2 svg { flex: none; }
 .ctl { display: grid; grid-template-columns: 30px 18px 1fr; align-items: center; gap: 8px; padding: 3px 6px 3px 2px; border-radius: 8px; }
 .ctl .glyph { width: 18px; height: 14px; display: block; color: var(--ink); }
 .ctl b { font: 500 13px/1.25 var(--sans); }
@@ -239,6 +243,32 @@ footer.site .credits { padding-block: 0 36px; color: var(--mute); font: 400 12px
   .side.left { top: calc(env(safe-area-inset-top, 0px) + 136px); width: min(300px, 74vw); } .era { padding: 10px 14px 12px; gap: 4px; }
   .era p, .era .nums, .era .s { display: none; } .era h3 { font-size: 16px; } .era { height: auto; grid-template-rows: none; }
   .year { font-size: 26px; }
+}
+/* phones: one column, nothing wider than the screen, the map stays the main thing */
+html, body { overflow-x: clip; }
+@media (max-width: 600px) {
+  .nav .wrap { flex-wrap: wrap; gap: 8px 12px; padding-block: 9px; }
+  .nav .counter { font-size: 10.5px; gap: 0 8px; } .counter i { display: none; }
+  .links { gap: 10px; } .links .cta { display: none; } .links a.t { font-size: 13px; }
+  .mtop { padding: 10px 14px 0; gap: 6px 10px; } .mtop .tools { gap: 4px; } .mtop .ibtn { height: 30px; min-width: 30px; }
+  #soundBtn { display: none; } #titleS { display: none; } .mtop .titleline .stats { margin-top: 0; }
+  .side.left { top: calc(env(safe-area-inset-top, 0px) + 92px); left: 12px; width: calc(100vw - 72px); }
+  .side.left .tuck { right: -34px; } .side.left.tucked { transform: translateX(calc(-100% + 22px)); }
+  .era { padding: 8px 12px 10px; } .era h3 { font-size: 15px; } .era .when { font-size: 10px; } .era .tabs button { padding: 3px 8px; font-size: 11px; }
+  .rightcol { right: 12px; width: min(300px, 84vw); max-height: 46vh; bottom: calc(env(safe-area-inset-bottom, 0px) + 118px); }
+  .side.right.tucked { transform: translateX(calc(100% - 22px)); }
+  .mbottom { left: 12px; right: 12px; } .mbottom canvas { height: 54px; }
+  .year { font-size: 24px; } .play { width: 34px; height: 34px; }
+  .legend2 { font-size: 11.5px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #titleS, .mtop .counter, #soundBtn { display: none; } .mtop { padding: 8px 16px 0; } .mtop .titleline { grid-column: auto; grid-row: auto; }
+  .mtop { grid-template-columns: auto 1fr auto; }
+  .side.left { top: calc(env(safe-area-inset-top, 0px) + 64px); width: 230px; } .era { height: auto; padding: 8px 12px; gap: 4px; grid-template-rows: none; }
+  .era p, .era .nums, .era .s { display: none; } .era h3 { font-size: 14px; }
+  .rightcol { top: calc(env(safe-area-inset-top, 0px) + 56px); bottom: calc(env(safe-area-inset-bottom, 0px) + 104px); max-height: none; }
+  .side.right.tucked { transform: translateX(calc(100% - 22px)); } .side.left.tucked { transform: translateX(calc(-100% + 22px)); }
+  .mbottom canvas { height: 46px; } .year { font-size: 22px; } .play { width: 32px; height: 32px; } .drop { width: 36px; height: 36px; }
 }
 </style>
 
@@ -426,7 +456,7 @@ const PEOPLE = [
     note: 'The year of Shivaji’s coronation at Raigad. His world was the Deccan and its coast, Mughal north India, and the European and Siddi forts along the sea.',
     anchors: [[73.44,18.23,'Rāygaḍ','Raigad',3],[73.86,18.52,'Puṇe','Pune',3],[72.96,18.3,'Janjirā','Murud-Janjira',2],[73.46,16.04,'Sindhudurg','Sindhudurg',3],[72.83,18.93,'Mumbaī','Bombay (English)',2],[72.83,21.17,'Sūrat','Surat',3],[73.83,15.5,'Goa','Goa',3],[75.71,16.83,'Vijāpūr','Bijapur',3],[78.4,17.38,'Golkoṇḍā','Golconda',3],[78.02,27.18,'Āgrā','Agra',3],[77.21,28.65,'Dillī','Delhi',3]] },
 ];
-const TODAY = { id: 'today', who: 'You, today', where: 'Anywhere', year: 2026, culture: 'modern', proj: 'equalEarth', center: 15 };
+const TODAY = { id: 'today', who: 'You, today', where: 'Anywhere', year: 2026, culture: 'modern', proj: 'globe', center: 15 };
 const RECON = [
   ['Murud-Janjira', 72.96, 18.3, [['c. 1760', 1760], ['1774', 1774], ['1933', 1933], ['Today', 2026]], 'janjira-hand', 'islamic', 'जंजिरा'],
   ['Sindhudurg', 73.46, 16.04, [['1765', 1765], ['1930s', 1935], ['Today', 2026]], 'sindhudurg-hand', 'maratha', 'सिंधुदुर्ग'],
@@ -442,6 +472,18 @@ const RECON = [
   ['Allahabad Fort', 81.88, 25.43, [['1583', 1583], ['Today', 2026]], null, 'mughal', 'इलाहाबाद क़िला'],
 ];
 const KIND = ['Castle', 'Fort', 'Fortification', 'Ruin'];
+// each kind gets a colour and a shape, so the legend reads without colour too: castle square, fort triangle, fortification diamond, ruin cross
+const KCOL = ['#d9714f', '#4fa8c4', '#d2a73f', '#9a958a'];
+function shape(g, kind, x, y, s, hollow) {
+  g.beginPath();
+  if (kind === 0) g.rect(x - s, y - s, s * 2, s * 2);
+  else if (kind === 1) { g.moveTo(x, y - s * 1.25); g.lineTo(x + s * 1.15, y + s * .85); g.lineTo(x - s * 1.15, y + s * .85); g.closePath(); }
+  else if (kind === 2) { g.moveTo(x, y - s * 1.3); g.lineTo(x + s * 1.3, y); g.lineTo(x, y + s * 1.3); g.lineTo(x - s * 1.3, y); g.closePath(); }
+  else { g.moveTo(x - s, y - s); g.lineTo(x + s, y + s); g.moveTo(x + s, y - s); g.lineTo(x - s, y + s); }
+  if (kind === 3 || hollow) { g.lineWidth = kind === 3 ? 1.4 : 1.1; g.strokeStyle = KCOL[kind]; g.stroke(); } else { g.fillStyle = KCOL[kind]; g.fill(); }
+}
+const addU = (S) => { const n = S.n; S.ux = new Float32Array(n); S.uy = new Float32Array(n); S.uz = new Float32Array(n); for (let i = 0; i < n; i++) { const u = uvec(S.lon[i], S.lat[i]); S.ux[i] = u[0]; S.uy[i] = u[1]; S.uz[i] = u[2]; } };
+const uvec = (lon, lat) => { const a = lon * Math.PI / 180, b = lat * Math.PI / 180, c = Math.cos(b); return [c * Math.cos(a), c * Math.sin(a), Math.sin(b)]; };
 const CLIMES = [12.67, 20.5, 27.5, 33.67, 39, 43.5, 47.25, 50.5];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css = (v, el = document.documentElement) => getComputedStyle(el).getPropertyValue(v).trim();
@@ -562,7 +604,9 @@ function contourLines(g, thresholds, win) {
     for (const poly of c.coordinates) for (const ring of poly) { let cur = [];
       for (let i = 0; i < ring.length; i++) { if (i && edge(ring[i - 1], ring[i])) { if (cur.length > 1) lines.push(cur); cur = []; } cur.push(ll(ring[i])); }
       if (cur.length > 1) lines.push(cur); }
-    return { value: c.value, geo: { type: 'MultiLineString', coordinates: lines } };
+    const polys = c.coordinates.map((poly) => poly.map((ring) => ring.map(ll)));
+    for (const poly of polys) if (d3.geoArea({ type: 'Polygon', coordinates: poly }) > 2 * Math.PI) poly.forEach((rg) => rg.reverse());
+    return { value: c.value, geo: { type: 'MultiLineString', coordinates: lines }, poly: { type: 'MultiPolygon', coordinates: polys } };
   }).filter((c) => c.geo.coordinates.length);
 }
 // Known world as one shape: a smooth field around each named place and along each route, cut at one level (metaballs)
@@ -593,32 +637,41 @@ class Lens {
   }
   resize() { const r = this.c.getBoundingClientRect(); if (!r.width || !r.height) return; this.dpr = Math.min(2, devicePixelRatio || 1); this.w = r.width; this.h = r.height;
     for (const cv of [this.c, this.fog]) { cv.width = Math.round(this.w * this.dpr); cv.height = Math.round(this.h * this.dpr); } this.layout(); this.request(); }
-  pad() { const W = this.w, nar = W < 760; return this.interactive ? (nar ? [16, 150, 16, 220] : this.focus === TODAY ? [40, 100, 40, 170] : [340, 110, 320, 190]) : (nar ? [10, 10, 10, 10] : [W * .36, 70, 240, 90]); }
+  pad() { const W = this.w, nar = W < 760; if (this.interactive && this.h < 520) return [W > 700 ? 250 : 12, 50, W > 700 ? 40 : 12, 104]; return this.interactive ? (nar ? [16, 150, 16, 220] : this.focus === TODAY ? [40, 100, 40, 170] : [340, 110, 320, 190]) : (nar ? [10, 10, 10, 10] : [W * .36, 70, 240, 90]); }
   layout() {
     if (!this.w || !SITES) return; const p = this.focus, [l, t, r, b] = this.pad();
-    const pr = p.proj === 'equalEarth' ? d3.geoEqualEarth() : p.proj === 'conic' ? d3.geoConicEquidistant().parallels([15, 50]) : d3.geoEquirectangular();
-    pr.rotate([-(p.center || 0), 0]).precision(.6); if (p.southUp) pr.angle(180);
+    this.globe = p.proj === 'globe'; this.rot ||= [-50, -18];
+    const pr = this.globe ? d3.geoOrthographic().clipAngle(90) : p.proj === 'equalEarth' ? d3.geoEqualEarth() : p.proj === 'conic' ? d3.geoConicEquidistant().parallels([15, 50]) : d3.geoEquirectangular();
+    pr.rotate(this.globe ? this.rot : [-(p.center || 0), 0]).precision(.6); if (p.southUp) pr.angle(180);
     const focus = p.anchors ? { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: SHAPES[p.id] }] } : { type: 'Sphere' };
     pr.fitExtent([[l, t], [Math.max(l + 60, this.w - r), Math.max(t + 60, this.h - b)]], focus);
     this.pr = pr; this.cx = (l + this.w - r) / 2; this.cy = (t + this.h - b) / 2 + (this.interactive ? 20 : 0); this.mx = this.cx; this.my = this.cy - (this.interactive ? 20 : 0); this.k = 1;
-    const n = SITES.n; this.px = new Float32Array(n); this.py = new Float32Array(n); this.sx = new Float32Array(n); this.sy = new Float32Array(n);
-    for (let i = 0; i < n; i++) { const q = pr([SITES.lon[i], SITES.lat[i]]); this.px[i] = q ? q[0] : NaN; this.py[i] = q ? q[1] : NaN; }
-    this.lid = (this.lid || 0) + 1; this.ukey = null;
-    if (UND) { const m = UND.n; this.upx = new Float32Array(m); this.upy = new Float32Array(m); this.usx = new Float32Array(m); this.usy = new Float32Array(m);
-      for (let i = 0; i < m; i++) { const q = pr([UND.lon[i], UND.lat[i]]); this.upx[i] = q ? q[0] : NaN; this.upy[i] = q ? q[1] : NaN; } }
-    this.rp = RECON.map((r) => pr([r[1], r[2]])); this.contours = {}; this.win = null; this.dirty = true;
+    this.projectPoints(); this.contours = {}; this.win = null; this.dirty = true;
   }
+  // project every site; on the globe, sites on the far side are hidden
+  projectPoints() { const pr = this.pr, n = SITES.n; this.needProject = false;
+    let C = null; if (this.globe) { const r = pr.rotate(); C = uvec(-r[0], -r[1]); }
+    const vis = (U, i) => !C || U.ux[i] * C[0] + U.uy[i] * C[1] + U.uz[i] * C[2] > .02;
+    if (!this.px || this.px.length !== n) { this.px = new Float32Array(n); this.py = new Float32Array(n); this.sx = new Float32Array(n); this.sy = new Float32Array(n); }
+    for (let i = 0; i < n; i++) { const q = vis(SITES, i) ? pr([SITES.lon[i], SITES.lat[i]]) : null; this.px[i] = q ? q[0] : NaN; this.py[i] = q ? q[1] : NaN; }
+    if (UND) { const m = UND.n; if (!this.upx || this.upx.length !== m) { this.upx = new Float32Array(m); this.upy = new Float32Array(m); this.usx = new Float32Array(m); this.usy = new Float32Array(m); }
+      for (let i = 0; i < m; i++) { const q = vis(UND, i) ? pr([UND.lon[i], UND.lat[i]]) : null; this.upx[i] = q ? q[0] : NaN; this.upy[i] = q ? q[1] : NaN; } }
+    this.rp = RECON.map((r) => { if (C) { const u = uvec(r[1], r[2]); if (u[0] * C[0] + u[1] * C[1] + u[2] * C[2] < .02) return null; } return pr([r[1], r[2]]); });
+    this.lid = (this.lid || 0) + 1; this.ukey = null; }
+  spin(dl, dp) { this.rot[0] += dl; this.rot[1] = Math.max(-80, Math.min(80, this.rot[1] + dp)); this.pr.rotate(this.rot); this.needProject = true; this.request(); }
   // planar (x, y) plus height h in px -> screen
   cam(x, y, h) {
     const dx = (x - this.mx) * this.k, dy = (y - this.my) * this.k, cb = Math.cos(this.br || 0), sb = Math.sin(this.br || 0);
-    const u = dx * cb - dy * sb, v = dx * sb + dy * cb, c = Math.cos(this.th), s = Math.sin(this.th), D = this.h * 1.5;
+    const u = dx * cb - dy * sb, v = dx * sb + dy * cb, c = Math.cos(this.tv), s = Math.sin(this.tv), D = this.h * 1.5;
     const Y = v * c - h * s, Z = -v * s - h * c, p = D / Math.max(D * .08, D + Z); return [this.cx + u * p, this.cy + Y * p];
   }
-  ground(sx, sy) { const c = Math.cos(this.th), s = Math.sin(this.th), D = this.h * 1.5, xp = sx - this.cx, yp = sy - this.cy;
+  ground(sx, sy) { const c = Math.cos(this.tv), s = Math.sin(this.tv), D = this.h * 1.5, xp = sx - this.cx, yp = sy - this.cy;
     const v = yp * D / Math.max(1e-3, D * c + yp * s), p = D / (D - v * s), u = xp / p, cb = Math.cos(this.br || 0), sb = Math.sin(this.br || 0);
     return [u * cb + v * sb, -u * sb + v * cb]; } // back into map space, undoing the bearing
-  hEl(m) { return m <= 0 ? 0 : m * this.h * 0.0000075 * Math.pow(this.k, .55) * Math.min(1, this.th * 1.6); }
-  hLayer(i) { return this.h * (.07 + i * .045) * Math.min(1, this.th * 1.4); }
+  // the globe faces you whole at world scale and leans into the chosen tilt as you zoom in
+  get tv() { return this.globe ? this.th * Math.min(1, Math.max(0, (this.k - 1.3) / 2.2)) : this.th; }
+  hEl(m) { return m <= 0 ? 0 : m * this.h * 0.0000075 * Math.pow(this.k, .55) * Math.min(1, this.tv * 1.6); }
+  hLayer(i) { return this.h * (.07 + i * .045) * Math.min(1, this.tv * 1.4); }
   path(h) { this._h = h; return d3.geoPath(this.proj, this.ctx); }
   lookThrough(p) { this.focus = p; this.layout(); this.fade(); }
   setYear(y) { this.year = y; this.dirty = true; this.request(); }
@@ -651,45 +704,57 @@ class Lens {
     g.translate(W / 2, W / 2); g.rotate(p.angle * RAD); for (let k = -8; k <= 8; k++) { g.beginPath(); g.moveTo(-W * 2, k * s); g.lineTo(W * 2, k * s); g.stroke(); }
     return (this.pats[key] = this.ctx.createPattern(c, 'repeat')); }
   draw() {
-    if (!this.pr || !LAND || !DEM.g30) return; const g = this.ctx, p = this.focus, dpr = this.dpr, W = this.w, H = this.h, dark = isDark();
+    if (!this.pr || !LAND || !DEM.g30) return; if (this.needProject) this.projectPoints(); const g = this.ctx, p = this.focus, dpr = this.dpr, W = this.w, H = this.h, dark = isDark();
     const C = { sea: css('--sea'), land: css('--land'), coast: css('--coast'), ink: css('--ink'), mute: css('--mute'), faint: css('--faint'), fog: css('--fog'), halo: css('--halo'), dot: css('--dot') };
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = C.sea; g.fillRect(0, 0, this.c.width, this.c.height); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.lineJoin = 'round'; g.lineCap = 'round';
     let path = this.path(0);
-    g.beginPath(); path({ type: 'Sphere' }); g.strokeStyle = C.line || C.faint; g.globalAlpha = .25; g.lineWidth = 1; g.stroke(); g.globalAlpha = 1;
+    g.beginPath(); path({ type: 'Sphere' }); if (this.globe) { g.fillStyle = dark ? '#0f1519' : '#e1e7e7'; g.fill(); g.strokeStyle = dark ? 'rgba(140,190,210,.35)' : 'rgba(40,80,100,.25)'; g.lineWidth = 1.5; g.stroke(); }
+    else { g.strokeStyle = C.faint; g.globalAlpha = .25; g.lineWidth = 1; g.stroke(); g.globalAlpha = 1; }
     g.beginPath(); path(LAND); g.fillStyle = C.land; g.fill(); g.strokeStyle = C.coast; g.lineWidth = 1; g.stroke();
     // relief: each contour lifted to its height, so mountains stand up when the lens tilts
     if (this.show.borders && BORDERS) { path = this.path(0); g.beginPath(); path(BORDERS); g.setLineDash([4, 3]); g.strokeStyle = C.ink; g.globalAlpha = .4; g.lineWidth = .8; g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
     const cs = this.show.contours ? this.contourSet() : { step: 1, sets: [] }, idx = cs.step * 5;
+    // the relief as mass: each contour band is a solid plate at its height, lighter (dark theme) or deeper (light) as it climbs
+    const top = dark ? '#4a5862' : '#c3cbc4';
+    for (const set of cs.sets) { const v = set.value; if (v <= 0 || !set.poly) continue; const pth = this.path(this.hEl(v)); g.beginPath(); pth(set.poly);
+      g.fillStyle = d3.interpolateRgb(C.land, top)(Math.pow(Math.min(1, v / 5500), .65)); g.fill(); }
     this.ccv ||= document.createElement('canvas'); if (this.ccv.width !== this.c.width || this.ccv.height !== this.c.height) { this.ccv.width = this.c.width; this.ccv.height = this.c.height; }
     const CC = this.ccv.getContext('2d'); CC.setTransform(1, 0, 0, 1, 0, 0); CC.clearRect(0, 0, this.ccv.width, this.ccv.height); CC.setTransform(dpr, 0, 0, dpr, 0, 0); CC.lineJoin = 'round'; CC.strokeStyle = C.ink;
     for (const set of cs.sets) { const v = set.value; if (v < 0) { path = this.path(0); g.beginPath(); path(set.geo); g.strokeStyle = C.ink; g.globalAlpha = .07; g.lineWidth = .6; g.stroke(); continue; }
       this._h = this.hEl(v); CC.beginPath(); d3.geoPath(this.proj, CC)(set.geo); CC.globalAlpha = v % idx === 0 ? 1 : .5; CC.lineWidth = v % idx === 0 ? 1 : .7; CC.stroke(); }
     CC.globalAlpha = 1; g.globalAlpha = .32; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(this.ccv, 0, 0); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1;
     if (p.climes) { path = this.path(0); g.setLineDash([2, 5]); for (const lat of CLIMES) { g.beginPath(); path({ type: 'LineString', coordinates: d3.range(-180, 181, 5).map((lo) => [lo, lat]) }); g.strokeStyle = C.ink; g.globalAlpha = .18; g.lineWidth = .8; g.stroke(); } g.setLineDash([]); g.globalAlpha = 1; }
-    // forts standing in the chosen year, sat on the relief
-    const y = this.year, r = Math.max(1, Math.min(2.4, .9 + this.k * .18)); g.fillStyle = C.dot;
-    // forts with no recorded founding year: faint, and present at every year
-    if (UND && this.upx && this.show.undated) { const key = [this.k, this.mx, this.my, this.th, W, H, this.lid].join();
-      if (key !== this.ukey) { this.ukey = key; this.uqt = null; for (let i = 0; i < UND.n; i++) { if (this.upx[i] !== this.upx[i]) { this.usx[i] = NaN; continue; } const q = this.cam(this.upx[i], this.upy[i], this.hEl(UND.elev[i])); this.usx[i] = q[0]; this.usy[i] = q[1]; } }
-      // 124k points: written straight into pixels once per camera move, then composited each frame
-      const ink = d3.rgb(C.ink), pk = key + ink;
-      if (pk !== this.upk) { this.upk = pk; const cw = this.c.width, ch = this.c.height; this.ucv ||= document.createElement('canvas'); if (this.ucv.width !== cw || this.ucv.height !== ch) { this.ucv.width = cw; this.ucv.height = ch; this.uimg = null; }
-        const ug = this.ucv.getContext('2d'); this.uimg ||= ug.createImageData(cw, ch); const buf = new Uint32Array(this.uimg.data.buffer); buf.fill(0);
-        const a = Math.round(255 * (dark ? .34 : .3)), col = ((a << 24) | (ink.b << 16) | (ink.g << 8) | ink.r) >>> 0, sz = Math.max(1, Math.round(Math.max(.9, Math.min(2, .7 + this.k * .14)) * dpr));
-        for (let i = 0; i < UND.n; i++) { const X = Math.round(this.usx[i] * dpr), Y = Math.round(this.usy[i] * dpr); if (X !== X || X < 0 || Y < 0 || X >= cw - sz || Y >= ch - sz) continue;
-          for (let yy = 0; yy < sz; yy++) { const row = (Y + yy) * cw + X; for (let xx = 0; xx < sz; xx++) buf[row + xx] = col; } }
-        ug.putImageData(this.uimg, 0, 0); }
-      g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(this.ucv, 0, 0); g.setTransform(dpr, 0, 0, dpr, 0, 0); } else if (this.usx) this.usx.fill(NaN);
-    const fresh = [];
-    for (let i = 0; i < SITES.n; i++) { if (!this.show.forts || SITES.year[i] > y || this.px[i] !== this.px[i]) { this.sx[i] = NaN; continue; }
+    // forts: dated ones from their founding year, undated ones always (hollow); dense areas gather into counted clusters
+    const y = this.year, sz = Math.max(1.6, Math.min(3.2, 1.3 + this.k * .2)), CS = 60, gw = Math.ceil(W / CS) + 1, gh = Math.ceil(H / CS) + 1, cells = gw * gh;
+    const cnt = new Int32Array(cells), sxs = new Float32Array(cells), sys = new Float32Array(cells), kc = new Int32Array(cells * 4), cellOf = (X, Y) => (Y / CS | 0) * gw + (X / CS | 0);
+    const fresh = [], onD = this.show.forts, onU = UND && this.upx && this.show.undated;
+    for (let i = 0; i < SITES.n; i++) { if (!onD || SITES.year[i] > y || this.px[i] !== this.px[i]) { this.sx[i] = NaN; continue; }
       const q = this.cam(this.px[i], this.py[i], this.hEl(SITES.elev[i])); this.sx[i] = q[0]; this.sy[i] = q[1];
-      if (q[0] < -5 || q[1] < -5 || q[0] > W + 5 || q[1] > H + 5) continue; const rr = SITES.big[i] ? r * 1.5 : r; g.fillRect(q[0] - rr / 2, q[1] - rr / 2, rr, rr);
+      if (q[0] < 0 || q[1] < 0 || q[0] >= W || q[1] >= H) continue; const c = cellOf(q[0], q[1]); cnt[c]++; sxs[c] += q[0]; sys[c] += q[1]; kc[c * 4 + SITES.kind[i]]++;
       if (this.pings && y - SITES.year[i] < 40) fresh.push(i); }
+    if (onU) { const key = [this.k, this.mx, this.my, this.th, this.br, W, H, this.lid].join();
+      if (key !== this.ukey) { this.ukey = key; for (let i = 0; i < UND.n; i++) { if (this.upx[i] !== this.upx[i]) { this.usx[i] = NaN; continue; } const q = this.cam(this.upx[i], this.upy[i], this.hEl(UND.elev[i])); this.usx[i] = q[0]; this.usy[i] = q[1]; } }
+      for (let i = 0; i < UND.n; i++) { const X = this.usx[i], Y = this.usy[i]; if (X !== X || X < 0 || Y < 0 || X >= W || Y >= H) continue; const c = cellOf(X, Y); cnt[c]++; sxs[c] += X; sys[c] += Y; kc[c * 4 + UND.kind[i]]++; } }
+    else if (this.usx) this.usx.fill(NaN);
+    const CL = 12; this.drawnD = []; this.drawnU = [];
+    for (let i = 0; i < SITES.n; i++) { const X = this.sx[i], Y = this.sy[i]; if (X !== X || X < 0 || Y < 0 || X >= W || Y >= H || cnt[cellOf(X, Y)] >= CL) continue; shape(g, SITES.kind[i], X, Y, SITES.big[i] ? sz * 1.35 : sz, false); this.drawnD.push(i); }
+    if (onU) { g.globalAlpha = .85; for (let i = 0; i < UND.n; i++) { const X = this.usx[i], Y = this.usy[i]; if (X !== X || X < 0 || Y < 0 || X >= W || Y >= H || cnt[cellOf(X, Y)] >= CL) continue; shape(g, UND.kind[i], X, Y, sz * .9, true); this.drawnU.push(i); } g.globalAlpha = 1; }
+    let cls = [];
+    for (let c = 0; c < cells; c++) { const n = cnt[c]; if (n < CL) continue; cls.push({ x: sxs[c] / n, y: sys[c] / n, n, k: [kc[c * 4], kc[c * 4 + 1], kc[c * 4 + 2], kc[c * 4 + 3]] }); }
+    const rad = (n) => Math.min(26, 8 + 2.7 * Math.log2(n / CL + 1));
+    cls.sort((a, b) => b.n - a.n); const out = [];
+    for (const c of cls) { const t = out.find((o) => Math.hypot(o.x - c.x, o.y - c.y) < (rad(o.n) + rad(c.n)) * .8);
+      if (t) { const n = t.n + c.n; t.x = (t.x * t.n + c.x * c.n) / n; t.y = (t.y * t.n + c.y * c.n) / n; t.n = n; for (let q = 0; q < 4; q++) t.k[q] += c.k[q]; } else out.push(c); }
+    for (const o of out) o.r = rad(o.n); this.clusters = out;
+    for (const cl of this.clusters) { const { x: X, y: Y, r: R, n } = cl;
+      g.beginPath(); g.arc(X, Y, R, 0, 7); g.fillStyle = dark ? 'rgba(14,18,21,.82)' : 'rgba(250,250,248,.88)'; g.fill();
+      let a0 = -Math.PI / 2; for (let kd = 0; kd < 4; kd++) { if (!cl.k[kd]) continue; const a1 = a0 + cl.k[kd] / n * Math.PI * 2; g.beginPath(); g.arc(X, Y, R - 1.5, a0, a1); g.lineWidth = 3; g.strokeStyle = KCOL[kd]; g.stroke(); a0 = a1; }
+      g.fillStyle = C.ink; g.font = `600 ${R > 16 ? 11.5 : 10.5}px "Geist Mono", monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n >= 10000 ? Math.round(n / 1000) + 'k' : n >= 1000 ? (n / 1000).toFixed(1) + 'k' : n, X, Y + .5); }
     // forts founded in the last few decades of the playing timeline ring out as they appear
-    g.strokeStyle = C.ink; g.lineWidth = 1;
-    for (const i of fresh) { const a = (y - SITES.year[i]) / 40; g.globalAlpha = .7 * (1 - a); g.beginPath(); g.arc(this.sx[i], this.sy[i], 2 + a * 12, 0, 7); g.stroke(); }
+    g.lineWidth = 1;
+    for (const i of fresh) { const a = (y - SITES.year[i]) / 40; g.strokeStyle = KCOL[SITES.kind[i]]; g.globalAlpha = .8 * (1 - a); g.beginPath(); g.arc(this.sx[i], this.sy[i], 2 + a * 12, 0, 7); g.stroke(); }
     g.globalAlpha = 1;
-    this.qt = null;
+    this.qt = null; this.uqt = null;
     // looking through someone: everything outside their world sinks into fog
     if (p.anchors) { const f = this.fog.getContext('2d'); f.setTransform(1, 0, 0, 1, 0, 0); f.globalCompositeOperation = 'source-over'; f.clearRect(0, 0, this.fog.width, this.fog.height);
       f.fillStyle = C.fog; f.fillRect(0, 0, this.fog.width, this.fog.height); f.globalCompositeOperation = 'destination-out'; f.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -717,7 +782,7 @@ class Lens {
       q.anchors.forEach((a, i) => { const pt = this.pr([a[0], a[1]]); if (pt) this.labels.push({ q, a, i, s: this.cam(pt[0], pt[1], this.hEl(demAt(DEM.g30, a[0], a[1]))), focus }); }); });
     // forts rebuilt in 3D
     this.rs = this.rp.map((q, i) => { if (!q || !this.show.rebuilt) return null; const s = this.cam(q[0], q[1], this.hEl(demAt(DEM.g30, RECON[i][1], RECON[i][2]))), sel = this.sel === 'r' + i;
-      g.beginPath(); g.arc(s[0], s[1], sel ? 6.5 : 4.5, 0, 7); g.fillStyle = C.sea; g.fill(); g.lineWidth = sel ? 2.4 : 1.6; g.strokeStyle = C.ink; g.stroke();
+      g.beginPath(); g.arc(s[0], s[1], sel ? 7.5 : 5.5, 0, 7); g.fillStyle = dark ? '#0e1215' : '#fff'; g.fill(); g.lineWidth = sel ? 3 : 2.4; g.strokeStyle = '#f2c14e'; g.stroke(); g.beginPath(); g.arc(s[0], s[1], 1.8, 0, 7); g.fillStyle = '#f2c14e'; g.fill();
       if (this.interactive && this.k > 3) { g.font = '500 11px Geist, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineWidth = 3.5; g.strokeStyle = C.halo; g.strokeText(RECON[i][0], s[0] + 9, s[1]); g.fillStyle = C.ink; g.fillText(RECON[i][0], s[0] + 9, s[1]); }
       return s; });
     if (typeof this.sel === 'string' && this.sel[0] === 'u') { const i = +this.sel.slice(1); if (this.usx[i] === this.usx[i]) { g.beginPath(); g.arc(this.usx[i], this.usy[i], 6, 0, 7); g.lineWidth = 1.6; g.strokeStyle = C.ink; g.stroke(); } }
@@ -732,12 +797,15 @@ class Lens {
       g.beginPath(); g.arc(X, Y, home ? 3.5 : 2, 0, 7); g.fillStyle = C.ink; g.fill(); }
   }
   pickRecon(mx, my) { let best = null, bd = 12; (this.rs || []).forEach((s, i) => { if (!s) return; const d = Math.hypot(s[0] - mx, s[1] - my); if (d < bd) { bd = d; best = i; } }); return best; }
-  pick(mx, my) { if (!this.qt) { const ids = []; for (let i = 0; i < SITES.n; i++) if (this.sx[i] === this.sx[i]) ids.push(i); this.qt = d3.quadtree(ids, (i) => this.sx[i], (i) => this.sy[i]); } return this.qt.find(mx, my, 9); }
-  pickU(mx, my) { if (!UND || !this.usx) return null; if (!this.uqt) { const ids = []; for (let i = 0; i < UND.n; i++) if (this.usx[i] === this.usx[i] && this.usx[i] > -5 && this.usx[i] < this.w + 5 && this.usy[i] > -5 && this.usy[i] < this.h + 5) ids.push(i); this.uqt = d3.quadtree(ids, (i) => this.usx[i], (i) => this.usy[i]); } return this.uqt.find(mx, my, 7); }
+  pick(mx, my) { if (!this.qt) this.qt = d3.quadtree(this.drawnD || [], (i) => this.sx[i], (i) => this.sy[i]); return this.qt.find(mx, my, 9); }
+  pickCluster(mx, my) { return (this.clusters || []).find((c) => Math.hypot(c.x - mx, c.y - my) <= c.r) || null; }
+  pickU(mx, my) { if (!UND || !this.usx) return null; if (!this.uqt) this.uqt = d3.quadtree(this.drawnU || [], (i) => this.usx[i], (i) => this.usy[i]); return this.uqt.find(mx, my, 7); }
   // ease the camera onto a place: centre it, zoom in and tilt towards the horizon, as a map does before Street View
-  flyTo(lon, lat, k2, th2, dur, done) { const q = this.pr([lon, lat]); if (!q) { done?.(); return; }
+  flyTo(lon, lat, k2, th2, dur, done) { const r0 = this.globe ? this.rot.slice() : null, r1 = [-lon, -lat]; if (r0) r1[0] = r0[0] + ((((r1[0] - r0[0]) % 360) + 540) % 360 - 180);
+    const q = this.globe ? this.pr.translate() : this.pr([lon, lat]); if (!q) { done?.(); return; }
     const m0 = [this.mx, this.my], k0 = this.k, t0 = this.th, s0 = performance.now();
     const step = (now) => { const a = Math.min(1, (now - s0) / dur), e = a < .5 ? 4 * a * a * a : 1 - Math.pow(-2 * a + 2, 3) / 2;
+      if (r0) { this.rot = [r0[0] + (r1[0] - r0[0]) * e, r0[1] + (r1[1] - r0[1]) * e]; this.pr.rotate(this.rot); this.projectPoints(); }
       this.mx = m0[0] + (q[0] - m0[0]) * e; this.my = m0[1] + (q[1] - m0[1]) * e; this.k = Math.exp(Math.log(k0) + (Math.log(k2) - Math.log(k0)) * e); this.th = t0 + (th2 - t0) * e; this.thT = this.th;
       this.dirty = true; this.onView?.(); this.draw(); if (a < 1) requestAnimationFrame(step); else done?.(); };
     requestAnimationFrame(reduce ? (n) => step(s0 + dur) : step); }
@@ -764,7 +832,10 @@ class Lens {
         if (Math.abs(ang) < .5) this.rotateBy(ang);
         if (Math.abs(d1 - d0) < 2 && Math.abs(a2[1] - a[1] - (b2[1] - b[1])) < 4) this.tiltBy(-dyMid * .005);
         moved += 10; }
-      else if (pts.size === 1) { const [u0, v0] = this.ground(...prev), [u1, v1] = this.ground(...now); this.mx -= (u1 - u0) / this.k; this.my -= (v1 - v0) / this.k; moved += Math.hypot(now[0] - prev[0], now[1] - prev[1]); this.request(); }
+      else if (pts.size === 1) { const [u0, v0] = this.ground(...prev), [u1, v1] = this.ground(...now);
+        if (this.globe) { const sc = this.pr.scale() * this.k, f = 180 / Math.PI / sc, lat = Math.abs(this.rot[1]); this.spin((u1 - u0) * f / Math.max(.35, Math.cos(lat * Math.PI / 180) ** .5), -(v1 - v0) * f); }
+        else { this.mx -= (u1 - u0) / this.k; this.my -= (v1 - v0) / this.k; this.request(); }
+        moved += Math.hypot(now[0] - prev[0], now[1] - prev[1]); }
       pts.set(e.pointerId, now); });
     const up = (e) => { pts.delete(e.pointerId); if (!pts.size) c.classList.remove('dragging'); if (e.type === 'pointerup' && moved < 5) this.onClick?.(...loc(e)); };
     c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
@@ -820,6 +891,7 @@ async function load() {
   LAND = topojson.feature(land, land.objects.land); if (countries) BORDERS = topojson.mesh(countries, countries.objects.countries, (a, b) => a !== b); DEM.g30 = g30; const n = rows.length;
   SITES = { n, lon: new Float32Array(n), lat: new Float32Array(n), year: new Int16Array(n), approx: new Uint8Array(n), kind: new Uint8Array(n), big: new Uint8Array(n), elev: new Int16Array(n), name: [], cc: [] };
   rows.forEach((r, i) => { SITES.lon[i] = r[0]; SITES.lat[i] = r[1]; SITES.year[i] = r[2]; SITES.approx[i] = r[3]; SITES.kind[i] = r[4]; SITES.name.push(r[5]); SITES.cc.push(r[6]); SITES.big[i] = r[7] >= 40 ? 1 : 0; SITES.elev[i] = Math.max(0, demAt(g30, r[0], r[1])); });
+  addU(SITES);
   for (const p of PEOPLE) SHAPES[p.id] = knownShape(p);
   for (const sn of SNAPS) { sn.founded = 0; } for (let i = 0; i < n; i++) snapOf(SITES.year[i]).founded++;
 }
@@ -853,8 +925,13 @@ function layerRow(p) {
     <button class="nm" data-act="look" title="Look through their eyes"><b>${p.who}</b><small>${p.where} / ${yearText(p.year)}${p.route ? ' / route' : ''}</small></button></div>`;
 }
 const G = (d) => `<svg class="glyph" viewBox="0 0 18 14" fill="none" stroke="currentColor" aria-hidden="true">${d}</svg>`;
+const sw = (k, hollow) => { const c = document.createElement('canvas'); c.width = c.height = 36; const g = c.getContext('2d'); g.scale(2, 2); shape(g, k, 9, 9, 4.2, hollow); return `<img src="${c.toDataURL()}" width="18" height="18" alt="">`; };
+const LEGEND = `<div class="legend2">${KIND.map((n, k) => `<span>${sw(k)}${n}</span>`).join('')}
+  <span>${sw(1, true)}Founding year unknown</span>
+  <span><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" fill="none" stroke="#f2c14e" stroke-width="2.4"/><circle cx="9" cy="9" r="1.8" fill="#f2c14e"/></svg>Rebuilt in 3D, walkable</span>
+  <span><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="var(--line)"/><path d="M9 1.5A7.5 7.5 0 0 1 16.2 11" fill="none" stroke="${KCOL[1]}" stroke-width="2.4"/><path d="M16.2 11A7.5 7.5 0 0 1 3 13" fill="none" stroke="${KCOL[0]}" stroke-width="2.4"/><path d="M3 13A7.5 7.5 0 0 1 9 1.5" fill="none" stroke="${KCOL[2]}" stroke-width="2.4"/><text x="9" y="12" font-size="7" text-anchor="middle" fill="currentColor" font-family="Geist Mono">40</text></svg>Cluster: count and mix; tap to zoom</span></div>`;
 const CTLS = [
-  ['forts', 'Forts standing', 'founded by the chosen year', G('<rect x="3" y="5" width="2.4" height="2.4" fill="currentColor" stroke="none"/><rect x="9" y="3" width="2.4" height="2.4" fill="currentColor" stroke="none"/><rect x="12" y="8" width="2.4" height="2.4" fill="currentColor" stroke="none"/>')],
+  ['forts', 'Forts with a founding year', 'shown from that year on', G('<rect x="3" y="5" width="2.4" height="2.4" fill="currentColor" stroke="none"/><rect x="9" y="3" width="2.4" height="2.4" fill="currentColor" stroke="none"/><rect x="12" y="8" width="2.4" height="2.4" fill="currentColor" stroke="none"/>')],
   ['undated', 'Date unknown', '', G('<rect x="3" y="4" width="1.6" height="1.6" fill="currentColor" stroke="none" opacity=".5"/><rect x="8" y="8" width="1.6" height="1.6" fill="currentColor" stroke="none" opacity=".5"/><rect x="13" y="5" width="1.6" height="1.6" fill="currentColor" stroke="none" opacity=".5"/><rect x="6" y="10" width="1.6" height="1.6" fill="currentColor" stroke="none" opacity=".5"/>')],
   ['rebuilt', 'Rebuilt in 3D', '12 forts, walkable', G('<circle cx="9" cy="7" r="4" stroke-width="1.6"/>')],
   ['contours', 'Relief contours', 'ETOPO1, finer as you zoom', G('<path d="M1 11c4-1 5-6 8-6s4 5 8 6M3 12c3-1 4-4 6-4s3 3 6 4" stroke-width="1"/>')],
@@ -867,7 +944,7 @@ function ctlRow([key, name, note, glyph, na]) { const on = !na && big.show[key];
 function renderLayers() {
   const era = eraOf(tl.year), here = inEra(era), rest = PEOPLE.filter((p) => !here.includes(p));
   const open = layersEl.querySelector('details.others')?.open || rest.some((p) => big.on.includes(p.id));
-  layersEl.innerHTML = `<div class="head"><span class="label">Map</span></div>${CTLS.map(ctlRow).join('')}
+  layersEl.innerHTML = `<div class="head"><span class="label">Legend</span></div>${LEGEND}<div class="head" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px"><span class="label">Map</span></div>${CTLS.map(ctlRow).join('')}
     <div class="head" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px"><span class="label">Viewpoints / ${era.name}</span><span class="label">${here.length}</span></div>
     ${here.length ? here.map(layerRow).join('') : '<p class="gap">No viewpoint for this era yet.</p>'}
     <details class="others"${open ? ' open' : ''}><summary class="label">Other eras / ${rest.length}</summary>${rest.map(layerRow).join('')}</details>
@@ -968,7 +1045,9 @@ const bigC = document.getElementById('bigMap');
 bigC.addEventListener('pointermove', (e) => {
   if (!SITES || e.buttons) { tip.hidden = true; return; }
   const r = bigC.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, ri = big.pickRecon(mx, my); let html = null;
+  const cl = ri == null ? big.pickCluster(mx, my) : null;
   if (ri != null) html = `<b>${RECON[ri][0]}</b><span>Rebuilt in 3D / ${RECON[ri][3].map((m) => m[0]).join(', ')}</span>`;
+  else if (cl) html = `<b>${cl.n.toLocaleString('en-US')} sites here</b><span>${cl.k.map((v, kd) => v ? `${v.toLocaleString('en-US')} ${KIND[kd].toLowerCase()}${v > 1 ? (kd === 2 ? 's' : 's') : ''}` : '').filter(Boolean).join(' / ')}<br>Tap to zoom in</span>`;
   else { const i = big.pick(mx, my); if (i != null) html = `<b>${SITES.name[i]}</b><span>${KIND[SITES.kind[i]]} / ${(SITES.approx[i] ? 'c. ' : '') + yearText(SITES.year[i])}</span>`;
     else { const u = big.pickU(mx, my); if (u != null) html = `<b>${UND.name[u] || 'Unnamed site'}</b><span>${KIND[UND.kind[u]]} / founding year not recorded</span>`; } }
   if (!html) { tip.hidden = true; bigC.style.cursor = ''; return; }
@@ -976,7 +1055,8 @@ bigC.addEventListener('pointermove', (e) => {
   tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 10) + 'px'; tip.style.top = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 10) + 'px';
 });
 bigC.addEventListener('pointerleave', () => { tip.hidden = true; });
-big.onClick = (mx, my) => { const ri = big.pickRecon(mx, my);
+big.onClick = (mx, my) => { const ri = big.pickRecon(mx, my), cl = ri == null ? big.pickCluster(mx, my) : null;
+  if (cl) { blip(720, .04); big.zoomAt(cl.x, cl.y, big.k * 2.6); tip.hidden = true; return; }
   if (ri != null) { blip(660, .05); big.sel = 'r' + ri; showRecon(ri); } else { const i = big.pick(mx, my); if (i != null) { blip(600, .04); big.sel = i; showSite(i); }
     else { const u = big.pickU(mx, my); if (u == null) { if (!card.hidden && big.focus === TODAY) closeCard(); return; } blip(560, .04); big.sel = 'u' + u; showUndated(u); } }
   tip.hidden = true; big.request(); };
@@ -1056,7 +1136,7 @@ async function loadUndated() {
   const u = await fetch(DATA + 'undated.json').then((r) => r.json()), n = u.lon.length;
   const U = { n, lon: new Float32Array(n), lat: new Float32Array(n), kind: Uint8Array.from(u.kind), elev: new Int16Array(n), name: u.name, cc: u.cc, links: u.links };
   for (let i = 0; i < n; i++) { U.lon[i] = u.lon[i] / 1000; U.lat[i] = u.lat[i] / 1000; U.elev[i] = Math.max(0, demAt(DEM.g30, U.lon[i], U.lat[i])); }
-  UND = U; big.layout(); big.request(); renderLayers();
+  addU(U); UND = U; big.layout(); big.request(); renderLayers();
 }
 load().then(() => { document.getElementById('loading').remove(); loadUndated().catch((e) => console.error(e)); hero.resize(); showHero(reduce ? 'idrisi' : cycle[0]); startCycle(); onYear(tl.year, true); route(); })
   .catch((err) => { console.error(err); document.getElementById('loading').textContent = 'The map data could not be loaded. Reload the page to try again.'; });
