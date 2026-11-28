@@ -85,12 +85,12 @@ function pointInPolygon(x, y, poly) {
 
 export function makeFort(F) {
   const R = outlineFn(F), moat = F.type === 'moat', flat0 = !!F.flatGround, sea = F.type === 'sea' || F.type === 'coast' || F.type === 'river' || moat;
-  const H0 = moat ? 3 : flat0 ? (F.baseH ?? 0.4) : sea ? 3 : F.hill.h, cliffW0 = sea || flat0 ? 0 : F.hill.cliff ?? 12, skirt0 = sea || flat0 ? 0 : F.hill.skirt ?? 90;
+  const H0 = moat ? 3 : flat0 ? (F.baseH ?? 0.4) : sea ? 3 : F.hill.h, cliffW0 = sea || flat0 ? 0 : F.hill?.cliff ?? 12, skirt0 = sea || flat0 ? 0 : F.hill?.skirt ?? 90;
   const landscapeFor = (era) => F.terrainByEra?.[era] || {};
   const flatFor = (era) => landscapeFor(era).flatGround ?? flat0;
   const heightFor = (era) => landscapeFor(era).H ?? H0;
-  const cliffFor = (era) => landscapeFor(era).cliff ?? (sea ? 0 : F.hill.cliff ?? cliffW0);
-  const skirtFor = (era) => landscapeFor(era).skirt ?? (sea ? 0 : F.hill.skirt ?? skirt0);
+  const cliffFor = (era) => landscapeFor(era).cliff ?? (sea ? 0 : F.hill?.cliff ?? cliffW0);
+  const skirtFor = (era) => landscapeFor(era).skirt ?? (sea ? 0 : F.hill?.skirt ?? skirt0);
   const maxR = Array.isArray(F.outline) && F.outline.length >= 3
     ? Math.max(...F.outline.map(([x, y]) => Math.hypot(x, y)))
     : Array.isArray(F.wallPath) && F.wallPath.length >= 3
@@ -107,7 +107,7 @@ export function makeFort(F) {
   // extend beyond the fort footprint; they must not enlarge or reshape it.
   const contextMargin = F.margin ?? 40;
   const hillProfiles = Object.values(F.terrainByEra || {}).filter((p) => p.flatGround === false);
-  const maxCliff = Math.max(cliffW0, ...hillProfiles.map((p) => p.cliff ?? F.hill.cliff ?? 0)), maxSkirt = Math.max(skirt0, ...hillProfiles.map((p) => p.skirt ?? F.hill.skirt ?? 0));
+  const maxCliff = Math.max(cliffW0, ...hillProfiles.map((p) => p.cliff ?? F.hill?.cliff ?? 0)), maxSkirt = Math.max(skirt0, ...hillProfiles.map((p) => p.skirt ?? F.hill?.skirt ?? 0));
   const ext = Math.max((sea || (flat0 && !hillProfiles.length)) ? maxR + (F.margin ?? 70) : maxR + maxCliff + maxSkirt + contextMargin, extraWallR + contextMargin, contextR + contextMargin);
   const NZ = makeNoise((F.seed || 1) * 31);
   const wallK = F.wallK ?? (sea ? 0.86 : 0.94);

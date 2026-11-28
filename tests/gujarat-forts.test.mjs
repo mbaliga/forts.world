@@ -9,7 +9,7 @@ test('Gujarat prototypes retain sources and dated interpretation limits',()=>{
   assert.ok(level.pois.every(p=>p.source));
  }
  assert.match(uparkot.eras[0].conjecture,/later cannon/);
- assert.match(pavagadh.eras[1].conjecture,/archaeological park/);
+ assert.match(pavagadh.eras[1].conjecture,/visual assumptions, not measured facts/); // since the 2026-11-22 rework era 2 is the constructed (~built) view of 1847
 });
 
 test('Uparkot stair excavation appears only in the present-day interpretation',()=>{
