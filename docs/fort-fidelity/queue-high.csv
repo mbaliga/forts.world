@@ -62,10 +62,10 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 61,sirsukh-q938289,Sirsukh,archaeological-site,Pakistan,Punjab,121,50,todo,,untouched
 62,historical-monuments-at-makli-thatta-q10332177,"Historical Monuments at Makli, Thatta",other-heritage,Pakistan,Thatta District,132,52,todo,,untouched
 63,mehrangarh,Mehrangarh,fort,India,Rajasthan,183,3,todo,,untouched
-64,raigad,Raigad,fort,India,Maharashtra,185,15,todo,,untouched
+64,raigad,Raigad,fort,India,Maharashtra,185,15,needs-plan,T1 + constructed (schematic),untouched
 65,gwalior,Gwalior,fort,India,Madhya Pradesh,186,1,todo,T1,untouched
 66,kalinjar,Kalinjar,fort,India,Uttar Pradesh,193,21,needs-plan,T1 + constructed (schematic),untouched
-67,purana-qila,"Purana Qila, Delhi",fort,India,Delhi,204,11,todo,,untouched
+67,purana-qila,"Purana Qila, Delhi",fort,India,Delhi,204,11,needs-plan,T1 + constructed (schematic),untouched
 68,shivneri,Shivneri,fort,India,Maharashtra,205,16,todo,,untouched
 69,nahargarh,Nahargarh,fort,India,Rajasthan,206,27,needs-plan,T1 + constructed (schematic),untouched
 70,tughlaqabad,Tughlaqabad,fort,India,Delhi,207,22,todo,,untouched
@@ -91,7 +91,7 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 90,warangal,Warangal Fort,fort,India,Telangana,228,20,todo,,untouched
 91,orchha,Orchha,fort,India,Madhya Pradesh,229,14,todo,,untouched
 92,torna,Torna (Prachandagad),fort,India,Maharashtra,230,16,todo,,untouched
-93,lohagarh,"Lohagarh, Bharatpur",fort,India,Rajasthan,231,27,todo,,untouched
+93,lohagarh,"Lohagarh, Bharatpur",fort,India,Rajasthan,231,27,needs-plan,T1 + constructed (schematic),untouched
 94,salimgarh,"Salimgarh, Delhi",fort,India,Delhi,232,11,todo,,untouched
 95,chapora,Chapora,fort,India,Goa,233,1,needs-plan,T1,needs-plan
 96,derawar,Derawar,fort,Pakistan,Punjab (Cholistan),234,7,todo,,untouched
@@ -105,23 +105,23 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 104,kareng-ghar,"Kareng Ghar, Garhgaon",fort,India,Assam,243,10,needs-plan,T1 + constructed (schematic),untouched
 105,kondapalli,Kondapalli,fort,India,Andhra Pradesh,244,9,needs-plan,T1 + constructed (schematic),untouched
 106,naldurg,Naldurg,fort,India,Maharashtra,245,25,needs-plan,T1 + constructed (schematic),untouched
-107,vijaydurg,Vijaydurg,fort,India,Maharashtra,247,26,todo,,untouched
+107,vijaydurg,Vijaydurg,fort,India,Maharashtra,247,26,needs-plan,T1 + constructed (schematic),untouched
 108,bhatner,"Bhatner, Hanumangarh",fort,India,Rajasthan,248,19,needs-plan,T1 + constructed (schematic),untouched
 109,chanderi,Chanderi,fort,India,Madhya Pradesh,249,13,needs-plan,T1 + constructed (schematic),untouched
 110,harappa-q185562,Harappa,archaeological-site,Pakistan,Sahiwal District,250,66,todo,,untouched
 111,korlai,Korlai,fort,India,Maharashtra,252,25,todo,,untouched
 112,narwar,Narwar,fort,India,Madhya Pradesh,253,14,needs-plan,T1 + constructed (schematic),untouched
-113,parenda,Parenda,fort,India,Maharashtra,254,25,todo,,untouched
+113,parenda,Parenda,fort,India,Maharashtra,254,25,needs-plan,T1 + constructed (schematic),untouched
 114,raichur,Raichur,fort,India,Karnataka,255,23,todo,,untouched
 115,cabo-de-rama,"Cabo de Rama, Goa",fort,India,Goa,256,1,needs-plan,T1,needs-plan
-116,chunar,Chunar,fort,India,Uttar Pradesh,257,21,todo,,untouched
-117,gooty,Gooty,fort,India,Andhra Pradesh,258,9,todo,,untouched
+116,chunar,Chunar,fort,India,Uttar Pradesh,257,21,needs-plan,T1 + constructed (schematic),untouched
+117,gooty,Gooty,fort,India,Andhra Pradesh,258,9,needs-plan,T1 + constructed (schematic),untouched
 118,kandhar-nanded,Kandhar,fort,India,Maharashtra,259,24,todo,,untouched
-119,lalbagh,"Lalbagh Fort, Dhaka",fort,Bangladesh,Dhaka,260,11,todo,,untouched
+119,lalbagh,"Lalbagh Fort, Dhaka",fort,Bangladesh,Dhaka,260,11,needs-plan,T1 + constructed (schematic),untouched
 120,ranikot,Ranikot,fort,Pakistan,Sindh,261,8,todo,,untouched
 121,thirumayam,Thirumayam,fort,India,Tamil Nadu,263,28,todo,,untouched
-122,bahu,"Bahu Fort, Jammu",fort,India,Jammu and Kashmir,264,12,todo,,untouched
-123,hari-parbat,"Hari Parbat, Srinagar",fort,India,Jammu and Kashmir,265,12,todo,,untouched
+122,bahu,"Bahu Fort, Jammu",fort,India,Jammu and Kashmir,264,12,needs-plan,T1 + constructed (schematic),untouched
+123,hari-parbat,"Hari Parbat, Srinagar",fort,India,Jammu and Kashmir,265,12,needs-plan,T1 + constructed (schematic),untouched
 124,reis-magos,Reis Magos,fort,India,Goa,267,1,needs-plan,T1,needs-plan
 125,chandragiri,Chandragiri,fort,India,Andhra Pradesh,268,8,todo,,untouched
 126,chitradurga,Chitradurga,fort,India,Karnataka,269,22,todo,,untouched
