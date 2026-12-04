@@ -97,20 +97,20 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 96,derawar,Derawar,fort,Pakistan,Punjab (Cholistan),234,7,todo,,untouched
 97,dindigul,Dindigul,fort,India,Tamil Nadu,235,19,needs-plan,T1 + constructed (schematic),untouched
 98,diu,Diu Fort,fort,India,Dadra and Nagar Haveli and Daman and Diu,236,10,todo,,untouched
-99,palakkad,Palakkad (Tipu's Fort),fort,India,Kerala,237,24,todo,,untouched
+99,palakkad,Palakkad (Tipu's Fort),fort,India,Kerala,237,24,needs-plan,T1 + constructed (schematic),untouched
 100,udgir,Udgir,fort,India,Maharashtra,238,26,todo,,untouched
-101,barabati,"Barabati, Cuttack",fort,India,Odisha,240,17,todo,,untouched
-102,gulbarga,Gulbarga (Kalaburagi),fort,India,Karnataka,241,22,todo,,untouched
-103,jhansi,Jhansi,fort,India,Uttar Pradesh,242,21,todo,,untouched
-104,kareng-ghar,"Kareng Ghar, Garhgaon",fort,India,Assam,243,10,todo,,untouched
-105,kondapalli,Kondapalli,fort,India,Andhra Pradesh,244,9,todo,,untouched
-106,naldurg,Naldurg,fort,India,Maharashtra,245,25,todo,,untouched
+101,barabati,"Barabati, Cuttack",fort,India,Odisha,240,17,needs-plan,T1 + constructed (schematic),untouched
+102,gulbarga,Gulbarga (Kalaburagi),fort,India,Karnataka,241,22,needs-plan,T1 + constructed (schematic),untouched
+103,jhansi,Jhansi,fort,India,Uttar Pradesh,242,21,needs-plan,T1 + constructed (schematic),untouched
+104,kareng-ghar,"Kareng Ghar, Garhgaon",fort,India,Assam,243,10,needs-plan,T1 + constructed (schematic),untouched
+105,kondapalli,Kondapalli,fort,India,Andhra Pradesh,244,9,needs-plan,T1 + constructed (schematic),untouched
+106,naldurg,Naldurg,fort,India,Maharashtra,245,25,needs-plan,T1 + constructed (schematic),untouched
 107,vijaydurg,Vijaydurg,fort,India,Maharashtra,247,26,todo,,untouched
-108,bhatner,"Bhatner, Hanumangarh",fort,India,Rajasthan,248,19,todo,,untouched
-109,chanderi,Chanderi,fort,India,Madhya Pradesh,249,13,todo,,untouched
+108,bhatner,"Bhatner, Hanumangarh",fort,India,Rajasthan,248,19,needs-plan,T1 + constructed (schematic),untouched
+109,chanderi,Chanderi,fort,India,Madhya Pradesh,249,13,needs-plan,T1 + constructed (schematic),untouched
 110,harappa-q185562,Harappa,archaeological-site,Pakistan,Sahiwal District,250,66,todo,,untouched
 111,korlai,Korlai,fort,India,Maharashtra,252,25,todo,,untouched
-112,narwar,Narwar,fort,India,Madhya Pradesh,253,14,todo,,untouched
+112,narwar,Narwar,fort,India,Madhya Pradesh,253,14,needs-plan,T1 + constructed (schematic),untouched
 113,parenda,Parenda,fort,India,Maharashtra,254,25,todo,,untouched
 114,raichur,Raichur,fort,India,Karnataka,255,23,todo,,untouched
 115,cabo-de-rama,"Cabo de Rama, Goa",fort,India,Goa,256,1,needs-plan,T1,needs-plan
