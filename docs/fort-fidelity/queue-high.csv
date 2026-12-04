@@ -212,22 +212,22 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 211,rajagiri-fort-q7285614,Rajagiri Fort,fort,India,Viluppuram district,505,110,needs-plan,T1 + constructed (schematic),untouched
 212,sabalgarh-fort-q12455517,Sabalgarh Fort,fort,India,Morena district,508,110,needs-plan,T1 + constructed (schematic),untouched
 213,shey-monastery-q4521832,Shey Monastery,palace,India,Leh district,510,111,todo,,untouched
-214,shirgaon-fort-q6493909,Shirgaon Fort,fort,India,Thane district,511,111,todo,,untouched
-215,surat-castle-q28153959,Surat Castle,fort,India,Gujarat,515,112,todo,,untouched
+214,shirgaon-fort-q6493909,Shirgaon Fort,fort,India,Thane district,511,111,needs-plan,T1 + constructed (schematic),untouched
+215,surat-castle-q28153959,Surat Castle,fort,India,Gujarat,515,112,needs-plan,T1 + constructed (schematic),untouched
 216,chandragad-q13117071,Chandragad,fort,India,Raigad district,525,114,todo,,untouched
 217,datia-palace-q5227654,Datia Palace,palace,India,Datia district,526,114,todo,,untouched
-218,manora-fort-q13646574,Manora Fort,fort,India,Thanjavur district,547,118,todo,,untouched
+218,manora-fort-q13646574,Manora Fort,fort,India,Thanjavur district,547,118,needs-plan,T1 + constructed (schematic),untouched
 219,moti-mahal-q98927684,Moti Mahal,palace,India,Mandla district,548,118,todo,,untouched
-220,ranjankudi-fort-q12066895,Ranjankudi Fort,fort,India,Perambalur district,555,120,todo,,untouched
+220,ranjankudi-fort-q12066895,Ranjankudi Fort,fort,India,Perambalur district,555,120,needs-plan,T1 + constructed (schematic),untouched
 221,rasalgad-q24950082,Rasalgad,fort,India,Ratnagiri district,556,120,todo,,untouched
 222,ratnagiri-fort-q113560234,Ratnagiri Fort,fort,India,Sri Sathya Sai district,557,120,todo,,untouched
-223,shahi-qila-q7461611,Shahi Qila,fort,India,Jaunpur district,559,120,todo,,untouched
+223,shahi-qila-q7461611,Shahi Qila,fort,India,Jaunpur district,559,120,needs-plan,T1 + constructed (schematic),untouched
 224,surgad-q20584360,Surgad,fort,India,Raigad district,563,121,todo,,untouched
-225,the-kachari-ruins-q7743925,The Kachari Ruins,fort,India,Dimapur district,565,122,todo,,untouched
-226,vairagad-fort-q60786586,Vairagad Fort,fort,India,Gadchiroli district,568,122,todo,,untouched
+225,the-kachari-ruins-q7743925,The Kachari Ruins,fort,India,Dimapur district,565,122,needs-plan,T1 + constructed (schematic),untouched
+226,vairagad-fort-q60786586,Vairagad Fort,fort,India,Gadchiroli district,568,122,needs-plan,T1 + constructed (schematic),untouched
 227,adoni-fort-q17986860,Adoni Fort,fort,India,Kurnool district,570,123,todo,,untouched
-228,agroha-mound-q4694244,Agroha Mound,fort,India,Hisar district,572,123,todo,,untouched
-229,ausa-fort-q20639861,Ausa Fort,fort,India,Latur district,577,124,todo,,untouched
+228,agroha-mound-q4694244,Agroha Mound,fort,India,Hisar district,572,123,needs-plan,T1 + constructed (schematic),untouched
+229,ausa-fort-q20639861,Ausa Fort,fort,India,Latur district,577,124,needs-plan,T1 + constructed (schematic),untouched
 230,budhanilkantha-temple-q1001415,Budhanilkantha Temple,temple,Nepal,Budhanilkantha,585,126,todo,,untouched
 231,fort-sadras-cemetery-q97479671,Fort Sadras Cemetery,fort,India,Sadras,590,127,todo,,untouched
 232,garh-palace-jhalawar-q130857616,"Garh Palace, Jhalawar",fort,India,Jhalawar district,592,127,todo,,untouched
