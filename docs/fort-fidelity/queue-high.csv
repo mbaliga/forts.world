@@ -1,20 +1,20 @@
 order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_status,tier_reached,evidence_state
-1,agra-fort,Agra Fort,fort,India,Uttar Pradesh,1,20,todo,,untouched
+1,agra-fort,Agra Fort,fort,India,Uttar Pradesh,1,20,plan-traced,T2 (partial) + constructed (schematic),untouched
 2,fatehpur-sikri,Fatehpur Sikri,fort,India,Uttar Pradesh,2,21,todo,,untouched
 3,pavagadh,Champaner-Pavagadh,fort,India,Gujarat,3,11,todo,,untouched
 4,rani-ki-vav,Rani ki Vav,stepwell,India,Gujarat,4,29,todo,,untouched
-5,amer,Amer,fort,India,Rajasthan,5,18,todo,,untouched
-6,rohtas-pk,Rohtas Fort,fort,Pakistan,Punjab,6,18,todo,,untouched
+5,amer,Amer,fort,India,Rajasthan,5,18,needs-plan,T1 + constructed (schematic),untouched
+6,rohtas-pk,Rohtas Fort,fort,Pakistan,Punjab,6,18,needs-plan,T1 + constructed (schematic),untouched
 7,sigiriya,Sigiriya,fort,Sri Lanka,Central,7,4,todo,,untouched
 8,kumbhalgarh,Kumbhalgarh,fort,India,Rajasthan,8,3,todo,,untouched
 9,chittorgarh,Chittorgarh,fort,India,Rajasthan,9,2,todo,,untouched
 10,lahore-fort,Lahore Fort (Shahi Qila),fort,Pakistan,Punjab,10,18,todo,,untouched
-11,hampi-q26732,Hampi,fort,India,Vijayanagara District,11,29,todo,,untouched
+11,hampi-q26732,Hampi,fort,India,Vijayanagara District,11,29,needs-plan,T1 + constructed (schematic),untouched
 12,nalanda-mahavihara-q216243,Nalanda Mahavihara,monastery-university,India,Nalanda,12,29,todo,,untouched
 13,jaisalmer,Jaisalmer,fort,India,Rajasthan,13,2,todo,,untouched
 14,ranthambore,Ranthambore,fort,India,Rajasthan,14,27,todo,,untouched
 15,ajanta-caves-q184427,Ajanta Caves,temple,India,Aurangabad district,15,29,todo,,untouched
-16,bhadra-fort-q3544561,Bhadra Fort,fort,India,Ahmedabad Municipal Corporation,16,29,todo,,untouched
+16,bhadra-fort-q3544561,Bhadra Fort,fort,India,Ahmedabad Municipal Corporation,16,29,needs-plan,T1 + constructed (schematic),untouched
 17,ellora-caves-q189616,Ellora Caves,archaeological-site,India,Aurangabad district,17,30,todo,,untouched
 18,humayun-s-tomb-q189648,Humayun's Tomb,tomb,India,Jangpura tehsil,18,30,todo,,untouched
 19,jantar-mantar-q508634,Jantar Mantar,fort,India,Jaipur,19,30,todo,,untouched
@@ -23,7 +23,7 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 22,bhimbetka-rock-shelters-q331603,Bhimbetka rock shelters,archaeological-site,India,Raisen district,22,31,todo,,untouched
 23,pattadakal,Pattadakal monument group,temple,India,Karnataka,23,31,todo,,untouched
 24,elephanta-caves-q649384,Elephanta Caves,other-heritage,India,Raigad district,24,31,todo,,untouched
-25,gagron,Gagron,fort,India,Rajasthan,25,26,todo,,untouched
+25,gagron,Gagron,fort,India,Rajasthan,25,26,needs-plan,T1 + constructed (schematic),untouched
 26,sanchi-q181123,Sanchi,other-heritage,India,Raisen district,26,31,todo,,untouched
 27,dholavira-q9468,Dholavira,archaeological-site,India,Bhachau Taluka,27,31,todo,,untouched
 28,great-bath-mohenjo-daro-q3346415,"Great Bath, Mohenjo-daro",ancient-city,Pakistan,Sindh,28,32,todo,,untouched
@@ -71,7 +71,7 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 70,tughlaqabad,Tughlaqabad,fort,India,Delhi,207,22,todo,,untouched
 71,murud-janjira,Murud-Janjira,fort,India,Maharashtra,208,2,todo,,untouched
 72,qila-mubarak-bathinda,"Qila Mubarak, Bathinda",fort,India,Punjab,209,18,todo,,untouched
-73,allahabad-fort,Allahabad Fort,fort,India,Uttar Pradesh,210,20,todo,,untouched
+73,allahabad-fort,Allahabad Fort,fort,India,Uttar Pradesh,210,20,needs-plan,T1 + constructed (schematic),untouched
 74,bidar,Bidar,fort,India,Karnataka,211,22,todo,,untouched
 75,gingee,Gingee,fort,India,Tamil Nadu,212,3,todo,,untouched
 76,rajgad,Rajgad,fort,India,Maharashtra,213,15,todo,,untouched
