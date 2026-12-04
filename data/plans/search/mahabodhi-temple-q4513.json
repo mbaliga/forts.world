@@ -299,19 +299,6 @@
   "planish": false
  },
  {
-  "title": "File:Abbasid-era stucco mihrab in Mosque of Ibn Tulun, Cairo, 876-79.jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Abbasid-era_stucco_mihrab_in_Mosque_of_Ibn_Tulun%2C_Cairo%2C_876-79.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "w": 3000,
-  "h": 4000,
-  "licence": "CC BY 2.0",
-  "author": "Richard Mortel",
-  "date": "Taken on 1 May 2022, 09:25:40",
-  "desc": "Mosque of Ibn Tulun",
-  "query": "Mahabodhi plan",
-  "open": true,
-  "planish": false
- },
- {
   "title": "File:Soffit of arch with geometric stucco design, Mosque of Ibn Tulun, Cairo, 876-79 (2).jpg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Soffit_of_arch_with_geometric_stucco_design%2C_Mosque_of_Ibn_Tulun%2C_Cairo%2C_876-79_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 3000,
@@ -319,6 +306,19 @@
   "licence": "CC BY 2.0",
   "author": "Richard Mortel",
   "date": "Taken on 1 May 2022, 09:41:17",
+  "desc": "Mosque of Ibn Tulun",
+  "query": "Mahabodhi plan",
+  "open": true,
+  "planish": false
+ },
+ {
+  "title": "File:Abbasid-era stucco mihrab in Mosque of Ibn Tulun, Cairo, 876-79.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Abbasid-era_stucco_mihrab_in_Mosque_of_Ibn_Tulun%2C_Cairo%2C_876-79.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "w": 3000,
+  "h": 4000,
+  "licence": "CC BY 2.0",
+  "author": "Richard Mortel",
+  "date": "Taken on 1 May 2022, 09:25:40",
   "desc": "Mosque of Ibn Tulun",
   "query": "Bodh Gaya plan",
   "open": true,
@@ -676,6 +676,45 @@
   "planish": false
  },
  {
+  "title": "File:Artefacts - ASIBGMG-2S-1 - Bodh Gaya ASI Museum - 01 - Vajrapani - 01.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Artefacts_-_ASIBGMG-2S-1_-_Bodh_Gaya_ASI_Museum_-_01_-_Vajrapani_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "w": 2277,
+  "h": 2750,
+  "licence": "CC BY-SA 4.0",
+  "author": "Sumitsurai",
+  "date": "2023-10-05 13:00:22",
+  "desc": "Vajrapani6th - 7th Cent. CEBodhgayaAcc. No. 71Bodh Gaya ASI Museum",
+  "query": "Bodh Gaya map",
+  "open": true,
+  "planish": false
+ },
+ {
+  "title": "File:Buddhist Sculptures - ASIBGMG-1S-3 - Bodh Gaya ASI Museum - 12 - Tara.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Buddhist_Sculptures_-_ASIBGMG-1S-3_-_Bodh_Gaya_ASI_Museum_-_12_-_Tara.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "w": 2928,
+  "h": 2000,
+  "licence": "CC BY-SA 4.0",
+  "author": "Sumitsurai",
+  "date": "2023-10-05 12:49:13",
+  "desc": "Tara9th - 10th Cent. CEBodhgayaAcc. No. 24Bodh Gaya ASI Museum",
+  "query": "Bodh Gaya map",
+  "open": true,
+  "planish": false
+ },
+ {
+  "title": "File:Artefacts - ASIBGMG-1S-2 - Bodh Gaya ASI Museum - 05 - Buddha - 01.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Artefacts_-_ASIBGMG-1S-2_-_Bodh_Gaya_ASI_Museum_-_05_-_Buddha_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "w": 2356,
+  "h": 2452,
+  "licence": "CC BY-SA 4.0",
+  "author": "Sumitsurai",
+  "date": "2023-10-05 12:43:01",
+  "desc": "Buddha6th - 11th Cent. CEBodhgayaAcc. No. 152Bodh Gaya ASI Museum",
+  "query": "Bodh Gaya map",
+  "open": true,
+  "planish": false
+ },
+ {
   "title": "File:Artefacts - ASIBGMG-1S-1 - Bodh Gaya ASI Museum - 33 - Buddha - 01.jpg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Artefacts_-_ASIBGMG-1S-1_-_Bodh_Gaya_ASI_Museum_-_33_-_Buddha_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 2194,
@@ -702,19 +741,6 @@
   "planish": false
  },
  {
-  "title": "File:Artefacts - ASIBGMG-2S-1 - Bodh Gaya ASI Museum - 11 - Tara - 01.jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Artefacts_-_ASIBGMG-2S-1_-_Bodh_Gaya_ASI_Museum_-_11_-_Tara_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "w": 1958,
-  "h": 2783,
-  "licence": "CC BY-SA 4.0",
-  "author": "Sumitsurai",
-  "date": "2023-10-05 13:00:49",
-  "desc": "Tara9th - 10th Cent. CEBodhgayaAcc. No. 13Bodh Gaya ASI Museum",
-  "query": "Bodh Gaya map",
-  "open": true,
-  "planish": false
- },
- {
   "title": "File:Buddhist Sculptures - ASIBGMG-1S-3 - Bodh Gaya ASI Museum - 09 - Parnasavari.jpg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Buddhist_Sculptures_-_ASIBGMG-1S-3_-_Bodh_Gaya_ASI_Museum_-_09_-_Parnasavari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 2840,
@@ -728,19 +754,6 @@
   "planish": false
  },
  {
-  "title": "File:Artefacts - ASIBGMG-2S-3 - Bodh Gaya ASI Museum - 06 - Bull - 01.jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Artefacts_-_ASIBGMG-2S-3_-_Bodh_Gaya_ASI_Museum_-_06_-_Bull_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "w": 2326,
-  "h": 2206,
-  "licence": "CC BY-SA 4.0",
-  "author": "Sumitsurai",
-  "date": "2023-10-05 13:02:10",
-  "desc": "Bull9th - 10th Cent. CEBodhgayaAcc. No. 1580Bodh Gaya ASI Museum",
-  "query": "Bodh Gaya map",
-  "open": true,
-  "planish": false
- },
- {
   "title": "File:Buddhist Sculptures - ASIBGMG-1S-3 - Bodh Gaya ASI Museum - 05 - Bodhisattva.jpg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Buddhist_Sculptures_-_ASIBGMG-1S-3_-_Bodh_Gaya_ASI_Museum_-_05_-_Bodhisattva.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 2426,
@@ -749,6 +762,19 @@
   "author": "Sumitsurai",
   "date": "2023-10-05 12:48:49",
   "desc": "Bodhisattva8th Cent. CEBodhgayaAcc. No. 1338Bodh Gaya ASI Museum",
+  "query": "Bodh Gaya map",
+  "open": true,
+  "planish": false
+ },
+ {
+  "title": "File:Artefacts - ASIBGMG-1S-1 - Bodh Gaya ASI Museum - 28 - Buddha - 03.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Artefacts_-_ASIBGMG-1S-1_-_Bodh_Gaya_ASI_Museum_-_28_-_Buddha_-_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "w": 2717,
+  "h": 1809,
+  "licence": "CC BY-SA 4.0",
+  "author": "Sumitsurai",
+  "date": "2023-10-05 12:33:31",
+  "desc": "Buddha5th - 9th Cent. CEBodhgayaAcc. No. 1645Bodh Gaya ASI Museum",
   "query": "Bodh Gaya map",
   "open": true,
   "planish": false
@@ -845,40 +871,14 @@
   "planish": false
  },
  {
-  "title": "File:Artefacts - ASIBGMG-1S-1 - Bodh Gaya ASI Museum - 18,19,20 - Vase - 01.jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Artefacts_-_ASIBGMG-1S-1_-_Bodh_Gaya_ASI_Museum_-_18%2C19%2C20_-_Vase_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "w": 2349,
-  "h": 1523,
+  "title": "File:Artefacts - ASIBGMG-2S-2 - Bodh Gaya ASI Museum - 09 - Buddha - 01.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Artefacts_-_ASIBGMG-2S-2_-_Bodh_Gaya_ASI_Museum_-_09_-_Buddha_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "w": 1842,
+  "h": 1963,
   "licence": "CC BY-SA 4.0",
   "author": "Sumitsurai",
-  "date": "2023-10-05 12:33:15",
-  "desc": "Vase5th - 9th Cent. CEBodhgayaAcc. No. 1614,1615,1616Bodh Gaya ASI Museum",
-  "query": "Bodh Gaya map",
-  "open": true,
-  "planish": false
- },
- {
-  "title": "File:Artefacts - ASIBGMG-1S-1 - Bodh Gaya ASI Museum - 27 - Lid - 01.jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Artefacts_-_ASIBGMG-1S-1_-_Bodh_Gaya_ASI_Museum_-_27_-_Lid_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "w": 1804,
-  "h": 1980,
-  "licence": "CC BY-SA 4.0",
-  "author": "Sumitsurai",
-  "date": "2023-10-05 12:32:51",
-  "desc": "Lid5th - 9th Cent. CEBodhgayaAcc. No. 1623Bodh Gaya ASI Museum",
-  "query": "Bodh Gaya map",
-  "open": true,
-  "planish": false
- },
- {
-  "title": "File:Artefacts - ASIBGMG-1S-2 - Bodh Gaya ASI Museum - 08 - Loknath - 01.jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Artefacts_-_ASIBGMG-1S-2_-_Bodh_Gaya_ASI_Museum_-_08_-_Loknath_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "w": 1980,
-  "h": 1716,
-  "licence": "CC BY-SA 4.0",
-  "author": "Sumitsurai",
-  "date": "2023-10-05 12:42:33",
-  "desc": "Loknath9th - 10th Cent. CEBodhgayaAcc. No. 1318Bodh Gaya ASI Museum",
+  "date": "2023-10-05 13:01:23",
+  "desc": "Buddha9th - 10th Cent. CEBodhgayaAcc. No. 197Bodh Gaya ASI Museum",
   "query": "Bodh Gaya map",
   "open": true,
   "planish": false
