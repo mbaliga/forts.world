@@ -1,28 +1,44 @@
-# Chandragiri Fort, Kasaragod: research pass
+# Chandragiri Fort (Tirupati district, Andhra Pradesh): research pass
 
-Alpha-U batch, 2026-11-14. Site id `chandragiri-fort-q3520635`. Tier reached **T1** (status `needs-plan`). Curation: `tools/trace/curation/chandragiri-fort-q3520635.mjs`; trace: `src/levels/chandragiri-fort-q3520635.trace.js`. No plan, survey drawing or dated image was found, so nothing here is traced from a plan and no constructed layer is drawn. Standing rules: no invented heights, no invented gates, present-day roads and buildings on the "today" view.
+Daily run 2026-12-05. Id `chandragiri`. Tier reached **T1 + constructed (schematic)**, status `needs-recentre`. Not the Kerala fort (`chandragiri-fort-q3520635`, untouched). Curation: `tools/trace/curation/chandragiri.mjs`; levels `src/levels/chandragiri-t1.js`, `src/levels/chandragiri-hand.js` (re-exports the old makeFort scene from `pennar-chandragiri.js`).
 
-## Mapped (OpenStreetMap and terrain)
-- OSM way 799197980 (historic=fort, ruins=yes, Wikidata Q3520635) is the outline: 204 x 237 m, 31,111 m2 (7.69 acres). Wikipedia gives "approximately 7.76 acres" for the boundary, so the mapped area agrees within 1%. This is an independent check, not a survey.
-- Sixteen buildings (houses, a club named "fortkochu", Kalanad Old GLPS school), four roads, a farmland zone and a fort marker are mapped around it. No river, sea or trench is mapped in the 1.2 km window.
-- Terrain: Terrarium z15 (about 30 m SRTM-derived), 38 m at the outline centroid against the written 46 m (smoothed relief).
+## Mapped (OSM/terrain)
+- The base trace (`data/traces/chandragiri.trace.json`) is centred on OSM way 1066683872, "Raja Mahal" (historic=castle, castle_type=palace), an irregular footprint about 50 x 17 m at the origin (13.58246 N, 79.30476 E). The grid is only +-200 m (about 400 m square), terrain 208-287 m (Terrarium z15, ~30 m source).
+- It holds the palace, an OSM node "Chandragiri Fort" (historic=fort) at (57, 63) m, roads, and two unnamed buildings about 150 m east (one tagged place_of_worship, ~70 x 35 m; not named in any source, so not identified as the Rani Mahal or a temple).
+- The only mapped wall (OSM way 1066689361, ~1.2 km, x -651..543, y -351..-175 m) lies almost wholly outside the grid, to the south and south-west; it is dropped. So **the trace misses the fort circuit**: it is a palace-area trace, not a fort trace. Roads are clipped to the grid.
+- Re-centred trace needed: centre about 13.5802 N, 79.3043 E (about 250 m south, 50 m west of the origin), radius about 700 m, so the wall, hill and both palaces fall inside.
 
-## Documented in text (Wikipedia, not placed unless stated)
-- Wikipedia: built in the 17th century by Shivappa Nayak of the Keladi Nayakas, at the confluence of the Arabian Sea and the Chandragiri (Payaswini) river, which marked the boundary between Tulunadu and Kolathunadu; about 46 m (150 ft) above sea level.
-- Wikipedia: walls of laterite, some damaged by cannon fire; eight bastions with gun holes, the main one on the north; entrances east and west across a trench; a tunnel visible at the north-east corner; managed by the Kerala State Department of Archaeology.
+## Written sources read
+- Wikipedia, "Chandragiri Fort, Andhra Pradesh" (https://en.wikipedia.org/wiki/Chandragiri_Fort,_Andhra_Pradesh), read 2026-12-05.
+- Live History India, "Chandragiri: The Last Capital of the Vijayanagara Empire" (https://livehistoryindia.com/story/places/the-last-capital-of-vijayanagara).
+- The News Minute, "Photo Essay: Chandragiri - where the Vijayanagara empire breathed its last" (https://www.thenewsminute.com/article/photo-essay-chandragiri-where-vijayanagara-empire-breathed-its-last-46627).
+- Search also returned Britannica "Chandragiri", Incredible India, indianculture.gov.in and others; not fetched. No refusals.
+
+## Documented facts (secondary)
+- Built about 1000 CE (infobox: 11th century) under the Yadavaraya line; granite and lime mortar; rectangular bastions and a steep moat (Wikipedia).
+- Taken by Vijayanagara in 1367 (Wikipedia); capital moved here from Penukonda after Golconda attacks (Live History India gives 1596; Wikipedia no year); 1639 land grant for Fort St George signed by Sriranga Raya (both); Golconda annexed it 1646, then Mysore (Wikipedia).
+- Two carved-pillar gateways about 1 km apart; an inner enclosure with lower and upper fort; moat filled by rain; a reservoir at the foot of a granite hill (Live History India, News Minute).
+- Raja Mahal: three storeys, central durbar hall, Hindu and Islamic influences, stone, brick and lime mortar with no timber, Dravidian-style crowning towers; now an ASI museum. Rani Mahal: smaller, flat roof, commanders' quarters per inscriptions (Wikipedia), commandant's residence (Live History India); now an ASI museum. Eight temples inside the fort.
+- No dimensions, wall heights or gate positions appear in any page read.
 
 ## Inferred
-- The 17th-century era is the mapped outline carried back; the page gives no year.
+- Era 1639 carries the mapped Raja Mahal outline back unchanged (inferred; no earlier plan).
 
-## Conflicts and doubts
-- "About seven acres" in the lead against "approximately 7.76 acres" for the boundary and "roughly 5 acres" for the building; the page does not reconcile them.
-- Tipu Sultan, the British and "Nayaks of Ikkeri" are not in the page read here. Two reference dates read 2026 and look like typos for 2023.
-- This is not the Andhra Pradesh Chandragiri (the old scene in pennar-chandragiri.js); the scene is named "Chandragiri Fort (Kasaragod)" and has its own id.
+## Plans and images found
+- Commons search (`data/plans/search/chandragiri.json`), none downloaded or traced: "Chandragiri Fort - ASI Fort plan.jpg" (SnapMeUp, CC BY-SA 4.0: upper and lower fort plan; not traceable under the licence rules), "ASI Information Board.jpg" and "ASI plaque.jpg" (SnapMeUp, CC BY-SA 4.0), Imperial Gazetteer of India vol. 14 (Hunter, public domain; not read). No plan registered; T1 only.
+
+## Constructed layer basis
+- Raja Mahal on its OSM outline as a schematic block, 12 m assumed (three storeys at 4 m, rule stated), arched openings after the Indo-Saracenic description. Solid, `unreachableOk`.
+- Eras: 1639 (Vijayanagara seat, Fort St George grant) and today.
+
+## Not drawn and why
+- Rampart, bastions, moat, gates, lower/upper fort, Rani Mahal, temples, reservoir: no mapped line or position inside the grid, and no source position. Gate towers need a tie to a mapped gate; none exists.
 
 ## Missing evidence for T2
-- A Kerala State Archaeology Department survey or plan: the eight bastion positions, the east and west entrances, the trench, the tunnel, wall heights, and the river and sea geometry (re-fetch with a wider window).
+- Re-centred trace (above); a registered plan (the ASI plan is CC BY-SA, so needs a licence-clean copy or an ASI/state survey); gate and Rani Mahal positions; wall and palace heights.
 
 ## Sources
-- [Wikipedia: Chandragiri Fort, Kerala](https://en.wikipedia.org/wiki/Chandragiri_Fort,_Kerala) (read 2026-11-14)
-- [OSM way 799197980](https://www.openstreetmap.org/way/799197980)
-- OpenStreetMap contributors (ODbL); Terrarium terrain tiles per AWS Open Data.
+OpenStreetMap contributors (ODbL); Terrarium terrain tiles per AWS Open Data; pages listed above.
+
+## Earlier passes
+`docs/research/chandragiri-pass.md` previously held the Kasaragod (Kerala) Chandragiri note (id `chandragiri-fort-q3520635`, T1, 2026-11-14: OSM way 799197980, 204 x 237 m outline, 17th-century Keladi Nayaka fort, laterite walls, eight bastions, no plan). It concerns a different fort and is summarised here only so it is not lost; its full text is in git history and the Kerala curation file is unchanged.
