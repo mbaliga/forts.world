@@ -166,23 +166,23 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 165,chikkajala-q5097447,Chikkajala,fort,India,Bengaluru Urban district,381,85,needs-plan,T1 + constructed (schematic),untouched
 166,mahuli-fort-q97309169,Mahuli Fort,fort,India,Thane district,387,86,todo,,untouched
 167,visapur-fort-q14238582,Visapur Fort,fort,India,Pune district,395,88,needs-plan,T1 + constructed (schematic),untouched
-168,attur-fort-q15193894,Attur Fort,fort,India,Salem district,400,89,todo,,untouched
+168,attur-fort-q15193894,Attur Fort,fort,India,Salem district,400,89,needs-plan,T1 + constructed (schematic),untouched
 169,ghosalegad-fort-q24950067,Ghosalegad Fort,fort,India,Raigad district,403,89,todo,,untouched
 170,janaki-mandir-q3161830,Janaki Mandir,temple,Nepal,Janakpurdham,406,90,todo,,untouched
 171,narnala-fort-x-ambar-mahal-q97158988,Narnala Fort: x. Ambar Mahal,palace,India,Akola district,413,91,todo,,untouched
 172,raibania-fort-q7283696,Raibania Fort,fort,India,Balasore district,415,92,todo,,untouched
 173,ramnagar-fort-q17085981,Ramnagar Fort,fort,India,Udhampur district,416,92,todo,,untouched
-174,tellicherry-fort-q3523380,Tellicherry Fort,fort,India,Kerala,419,92,todo,,untouched
-175,thanjavur-maratha-palace-q7710416,Thanjavur Maratha Palace,fort,India,Thanjavur district,420,93,todo,,untouched
+174,tellicherry-fort-q3523380,Tellicherry Fort,fort,India,Kerala,419,92,needs-plan,T1 + constructed (schematic),untouched
+175,thanjavur-maratha-palace-q7710416,Thanjavur Maratha Palace,fort,India,Thanjavur district,420,93,needs-plan,T1 + constructed (schematic),untouched
 176,vattakottai-fort-q7917189,Vattakottai Fort,fort,India,Kanniyakumari district,423,93,todo,,untouched
-177,alamparai-fort-q468734,Alamparai Fort,fort,India,Chengalpattu district,424,93,todo,,untouched
-178,antur-fort-q24908268,Antur Fort,fort,India,Kannad taluka,425,94,todo,,untouched
+177,alamparai-fort-q468734,Alamparai Fort,fort,India,Chengalpattu district,424,93,needs-plan,T1 + constructed (schematic),untouched
+178,antur-fort-q24908268,Antur Fort,fort,India,Kannad taluka,425,94,needs-plan,T1 + constructed (schematic),untouched
 179,avchitgad-q4827896,Avchitgad,fort,India,Raigad district,427,94,todo,,untouched
-180,bangarh-q5267600,Bangarh,fort,India,Gangarampur,428,94,todo,,untouched
-181,chandravalli-q5071474,Chandravalli,fort,India,Chitradurga,430,95,todo,,untouched
+180,bangarh-q5267600,Bangarh,fort,India,Gangarampur,428,94,needs-plan,T1 + constructed (schematic),untouched
+181,chandravalli-q5071474,Chandravalli,fort,India,Chitradurga,430,95,needs-plan,T1 + constructed (schematic),untouched
 182,deeg-palace-q5249990,Deeg Palace,palace,India,Deeg,433,95,todo,,untouched
-183,kothaligad-q6433988,Kothaligad,fort,India,Raigad district,439,96,todo,,untouched
-184,krishnagiri-fort-q6437519,Krishnagiri Fort,fort,India,Krishnagiri district,440,97,todo,,untouched
+183,kothaligad-q6433988,Kothaligad,fort,India,Raigad district,439,96,needs-plan,T1 + constructed (schematic),untouched
+184,krishnagiri-fort-q6437519,Krishnagiri Fort,fort,India,Krishnagiri district,440,97,needs-plan,T1 + constructed (schematic),untouched
 185,mahur-fort-q96391538,Mahur Fort,fort,India,Nanded district,444,97,todo,,untouched
 186,malegaon-fort-q38251139,Malegaon Fort,fort,India,Nashik district,445,98,todo,,untouched
 187,mughal-serai-q6932157,Mughal Serai,fort,India,Ludhiana district,447,98,todo,,untouched
