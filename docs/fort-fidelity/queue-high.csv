@@ -66,11 +66,11 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 65,gwalior,Gwalior,fort,India,Madhya Pradesh,186,1,todo,T1,untouched
 66,kalinjar,Kalinjar,fort,India,Uttar Pradesh,193,21,needs-plan,T1 + constructed (schematic),untouched
 67,purana-qila,"Purana Qila, Delhi",fort,India,Delhi,204,11,needs-plan,T1 + constructed (schematic),untouched
-68,shivneri,Shivneri,fort,India,Maharashtra,205,16,todo,,untouched
+68,shivneri,Shivneri,fort,India,Maharashtra,205,16,needs-plan,T1 + constructed (schematic),untouched
 69,nahargarh,Nahargarh,fort,India,Rajasthan,206,27,needs-plan,T1 + constructed (schematic),untouched
 70,tughlaqabad,Tughlaqabad,fort,India,Delhi,207,22,todo,,untouched
 71,murud-janjira,Murud-Janjira,fort,India,Maharashtra,208,2,todo,,untouched
-72,qila-mubarak-bathinda,"Qila Mubarak, Bathinda",fort,India,Punjab,209,18,todo,,untouched
+72,qila-mubarak-bathinda,"Qila Mubarak, Bathinda",fort,India,Punjab,209,18,needs-plan,T1 + constructed (schematic),untouched
 73,allahabad-fort,Allahabad Fort,fort,India,Uttar Pradesh,210,20,needs-plan,T1 + constructed (schematic),untouched
 74,bidar,Bidar,fort,India,Karnataka,211,22,needs-plan,T1 + constructed (schematic),untouched
 75,gingee,Gingee,fort,India,Tamil Nadu,212,3,todo,,untouched
@@ -81,24 +81,24 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 80,vasai,Vasai (Bassein) Fort,fort,India,Maharashtra,217,16,needs-plan,T1 + constructed (schematic),untouched
 81,bekal,Bekal,fort,India,Kerala,218,23,needs-plan,T1 + constructed (schematic),untouched
 82,lohagad,Lohagad,fort,India,Maharashtra,219,25,needs-plan,T1 + constructed (schematic),untouched
-83,asirgarh,Asirgarh,fort,India,Madhya Pradesh,220,13,todo,,untouched
+83,asirgarh,Asirgarh,fort,India,Madhya Pradesh,220,13,needs-plan,T1 + constructed (schematic),untouched
 84,aguada,"Fort Aguada, Goa",fort,India,Goa,221,1,needs-plan,T1,needs-plan
 85,kangra,Kangra,fort,India,Himachal Pradesh,222,12,needs-plan,T1 + constructed (schematic),untouched
 86,panhala,Panhala,fort,India,Maharashtra,223,14,todo,,untouched
 87,daulatabad,Daulatabad (Devagiri),fort,India,Maharashtra,224,2,todo,,untouched
 88,sinhagad,Sinhagad (Kondhana),fort,India,Maharashtra,226,16,needs-plan,T1 + constructed (schematic),untouched
 89,vellore,Vellore,fort,India,Tamil Nadu,227,28,todo,,untouched
-90,warangal,Warangal Fort,fort,India,Telangana,228,20,todo,,untouched
-91,orchha,Orchha,fort,India,Madhya Pradesh,229,14,todo,,untouched
+90,warangal,Warangal Fort,fort,India,Telangana,228,20,needs-plan,T1 + constructed (schematic),untouched
+91,orchha,Orchha,fort,India,Madhya Pradesh,229,14,needs-plan,T1 + constructed (schematic),untouched
 92,torna,Torna (Prachandagad),fort,India,Maharashtra,230,16,todo,,untouched
 93,lohagarh,"Lohagarh, Bharatpur",fort,India,Rajasthan,231,27,needs-plan,T1 + constructed (schematic),untouched
-94,salimgarh,"Salimgarh, Delhi",fort,India,Delhi,232,11,todo,,untouched
+94,salimgarh,"Salimgarh, Delhi",fort,India,Delhi,232,11,needs-plan,T1 + constructed (schematic),untouched
 95,chapora,Chapora,fort,India,Goa,233,1,needs-plan,T1,needs-plan
 96,derawar,Derawar,fort,Pakistan,Punjab (Cholistan),234,7,todo,,untouched
 97,dindigul,Dindigul,fort,India,Tamil Nadu,235,19,needs-plan,T1 + constructed (schematic),untouched
 98,diu,Diu Fort,fort,India,Dadra and Nagar Haveli and Daman and Diu,236,10,todo,,untouched
 99,palakkad,Palakkad (Tipu's Fort),fort,India,Kerala,237,24,needs-plan,T1 + constructed (schematic),untouched
-100,udgir,Udgir,fort,India,Maharashtra,238,26,todo,,untouched
+100,udgir,Udgir,fort,India,Maharashtra,238,26,needs-plan,T1 + constructed (schematic),untouched
 101,barabati,"Barabati, Cuttack",fort,India,Odisha,240,17,needs-plan,T1 + constructed (schematic),untouched
 102,gulbarga,Gulbarga (Kalaburagi),fort,India,Karnataka,241,22,needs-plan,T1 + constructed (schematic),untouched
 103,jhansi,Jhansi,fort,India,Uttar Pradesh,242,21,needs-plan,T1 + constructed (schematic),untouched
@@ -118,7 +118,7 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 117,gooty,Gooty,fort,India,Andhra Pradesh,258,9,needs-plan,T1 + constructed (schematic),untouched
 118,kandhar-nanded,Kandhar,fort,India,Maharashtra,259,24,todo,,untouched
 119,lalbagh,"Lalbagh Fort, Dhaka",fort,Bangladesh,Dhaka,260,11,needs-plan,T1 + constructed (schematic),untouched
-120,ranikot,Ranikot,fort,Pakistan,Sindh,261,8,todo,,untouched
+120,ranikot,Ranikot,fort,Pakistan,Sindh,261,8,needs-plan,T1 + constructed (schematic),untouched
 121,thirumayam,Thirumayam,fort,India,Tamil Nadu,263,28,todo,,untouched
 122,bahu,"Bahu Fort, Jammu",fort,India,Jammu and Kashmir,264,12,needs-plan,T1 + constructed (schematic),untouched
 123,hari-parbat,"Hari Parbat, Srinagar",fort,India,Jammu and Kashmir,265,12,needs-plan,T1 + constructed (schematic),untouched
@@ -134,10 +134,10 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 133,baltit,"Baltit Fort, Hunza",fort,Pakistan,Gilgit-Baltistan,281,5,needs-plan,T1 + constructed (schematic),untouched
 134,khanderi,Khanderi,fort,India,Maharashtra,290,24,todo,,untouched
 135,pratapgad,Pratapgad,fort,India,Maharashtra,292,15,todo,,untouched
-136,bhangarh-fort-q15061692,Bhangarh Fort,fort,India,Alwar district,294,69,todo,,untouched
+136,bhangarh-fort-q15061692,Bhangarh Fort,fort,India,Alwar district,294,69,needs-plan,T1 + constructed (schematic),untouched
 137,nuwakot,Nuwakot Durbar,fort,Nepal,Bagmati,297,4,needs-plan,T1 + constructed (schematic),untouched
 138,salher,Salher,fort,India,Maharashtra,299,15,todo,,untouched
-139,kot-diji,Kot Diji Fort,fort,Pakistan,Sindh,303,7,todo,,untouched
+139,kot-diji,Kot Diji Fort,fort,Pakistan,Sindh,303,7,needs-plan,T1 + constructed (schematic),untouched
 140,shaniwar-wada-q1351060,Shaniwar Wada,fort,India,Pune,304,70,needs-plan,T1 + constructed (schematic),untouched
 141,revdanda,Revdanda (Chaul),fort,India,Maharashtra,310,25,needs-plan,T1 + constructed (schematic),untouched
 142,gorkha,Gorkha Durbar,fort,Nepal,Gandaki,314,4,todo,,untouched

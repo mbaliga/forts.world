@@ -1,0 +1,11 @@
+import shivneriT1 from './shivneri-t1.js';
+import qila_mubarak_bathindaT1 from './qila-mubarak-bathinda-t1.js';
+import asirgarhT1 from './asirgarh-t1.js';
+import warangalT1 from './warangal-t1.js';
+import orchhaT1 from './orchha-t1.js';
+import salimgarhT1 from './salimgarh-t1.js';
+import udgirT1 from './udgir-t1.js';
+import ranikotT1 from './ranikot-t1.js';
+import kot_dijiT1 from './kot-diji-t1.js';
+import bhangarh_fort_q15061692T1 from './bhangarh-fort-q15061692-t1.js';
+export default [shivneriT1, qila_mubarak_bathindaT1, asirgarhT1, warangalT1, orchhaT1, salimgarhT1, udgirT1, ranikotT1, kot_dijiT1, bhangarh_fort_q15061692T1];

@@ -81,6 +81,7 @@ export const LEVELS = [janjira, constructed(janjiraHand, 'Murud-Janjira'), sindh
 import ALPHA_U from './alpha-u.js';
 import ALPHA_X0 from './alpha-x0.js';
 import ALPHA_D1205 from './alpha-d1205.js';
+import ALPHA_D1206 from './alpha-d1206.js';
 import malborkCastle from './malbork-castle-q71279.js';
 import edinburghCastle from './edinburgh-castle-q212065.js';
 import spisCastle from './spis-castle-q205558.js';
@@ -93,7 +94,7 @@ import ksarOuledSoltane from './ksar-ouled-soltane-q2670896.js';
 import matmata from './matmata-troglodyte-village.js';
 import masada from './masada-q186312.js';
 import aitBenhaddou from './ait-benhaddou-q309436.js';
-for (const L of [...ALPHA_U, ...ALPHA_X0, ...ALPHA_D1205]) {
+for (const L of [...ALPHA_U, ...ALPHA_X0, ...ALPHA_D1205, ...ALPHA_D1206]) {
   const i = LEVELS.findIndex((x) => x.id === L.id);
   if (i >= 0) LEVELS[i] = L; else LEVELS.push(L);
 }
