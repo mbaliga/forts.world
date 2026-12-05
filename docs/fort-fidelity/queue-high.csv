@@ -140,29 +140,29 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 139,kot-diji,Kot Diji Fort,fort,Pakistan,Sindh,303,7,needs-plan,T1 + constructed (schematic),untouched
 140,shaniwar-wada-q1351060,Shaniwar Wada,fort,India,Pune,304,70,needs-plan,T1 + constructed (schematic),untouched
 141,revdanda,Revdanda (Chaul),fort,India,Maharashtra,310,25,needs-plan,T1 + constructed (schematic),untouched
-142,gorkha,Gorkha Durbar,fort,Nepal,Gandaki,314,4,todo,,untouched
+142,gorkha,Gorkha Durbar,fort,Nepal,Gandaki,314,4,needs-plan,T1 + constructed (schematic),untouched
 143,nagarjunakonda-q749108,Nagarjunakonda,fort,India,Guntur district,317,73,needs-plan,T1 + constructed (schematic),untouched
 144,rabdentse-q1244570,Rabdentse,fort,India,Gyalshing district,323,74,needs-plan,T1 + constructed (schematic),untouched
 145,mahim-fort-q3633207,Mahim Fort,fort,India,Mumbai City district,328,75,todo,,untouched
-146,pallipuram-fort-q3595357,Pallipuram Fort,fort,India,Kerala,330,75,todo,,untouched
+146,pallipuram-fort-q3595357,Pallipuram Fort,fort,India,Kerala,330,75,needs-plan,T1 + constructed (schematic),untouched
 147,akhnoor-fort-q15178737,Akhnoor Fort,fort,India,Akhnoor,331,75,needs-plan,T1 + constructed (schematic),untouched
 148,arnala-fort-q3778583,Arnala Fort,fort,India,Palghar district,332,75,todo,,untouched
 149,bhismaknagar-ruins-q18177128,Bhismaknagar ruins,fort,India,Lower Dibang Valley district,333,76,needs-plan,T1 + constructed (schematic),untouched
 150,chandragiri-fort-q3520635,Chandragiri Fort,fort,India,Kerala,335,76,todo,,untouched
 151,gawilghur-fort-q932562,Gawilghur Fort,fort,India,Amravati district,336,76,needs-plan,T1 + constructed (schematic),untouched
-152,siri-fort-q12069185,Siri Fort,fort,India,South Delhi district,345,78,todo,,untouched
+152,siri-fort-q12069185,Siri Fort,fort,India,South Delhi district,345,78,needs-plan,"T1 (curated, no constructed layer: nothing sourced to draw)",untouched
 153,feroz-shah-kotla-q1187568,Feroz Shah Kotla,fort,India,Jangpura tehsil,351,79,needs-plan,T1 + constructed (schematic),untouched
 154,st-thomas-fort-q7595554,St Thomas Fort,fort,India,Kerala,355,80,needs-plan,T1 + constructed (schematic),untouched
 155,anchuthengu-fort-q4752774,Anchuthengu Fort,fort,India,Thiruvananthapuram district,359,81,needs-plan,T1 + constructed (schematic),untouched
 156,castella-de-aguada-q5049681,Castella de Aguada,fort,India,Mumbai Suburban district,361,81,needs-plan,T1 + constructed (schematic),untouched
-157,chandraketugarh-q5071385,Chandraketugarh,fort,India,Deganga community development block,363,82,todo,,untouched
-158,devanahalli-fort-q5266481,Devanahalli Fort,fort,India,Bengaluru Urban district,367,82,todo,,untouched
-159,konda-reddy-fort-q17986877,Konda Reddy Fort,fort,India,Kurnool district,368,83,todo,,untouched
+157,chandraketugarh-q5071385,Chandraketugarh,fort,India,Deganga community development block,363,82,needs-plan,T1 + constructed (schematic),untouched
+158,devanahalli-fort-q5266481,Devanahalli Fort,fort,India,Bengaluru Urban district,367,82,needs-plan,T1 + constructed (schematic),untouched
+159,konda-reddy-fort-q17986877,Konda Reddy Fort,fort,India,Kurnool district,368,83,needs-plan,T1 + constructed (schematic),untouched
 160,riwa-fort-q7338999,Riwa Fort,fort,India,Mumbai City district,370,83,todo,,untouched
 161,thirumalai-nayakkar-mahal-q3536592,Thirumalai Nayakkar Mahal,palace,India,Madurai district,374,84,todo,,untouched
-162,akola-fort-q4701516,Akola Fort,fort,India,Akola district,376,84,todo,,untouched
+162,akola-fort-q4701516,Akola Fort,fort,India,Akola district,376,84,needs-plan,T1 + constructed (schematic),untouched
 163,bala-hisar-peshawar,"Bala Hisar, Peshawar",fort,Pakistan,Khyber Pakhtunkhwa,379,6,needs-plan,T1 + constructed (schematic),untouched
-164,buxa-fort-q5003231,Buxa Fort,fort,India,Kalchini community development block,380,85,todo,,untouched
+164,buxa-fort-q5003231,Buxa Fort,fort,India,Kalchini community development block,380,85,needs-plan,"T1 (curated, no constructed layer: nothing sourced to draw)",untouched
 165,chikkajala-q5097447,Chikkajala,fort,India,Bengaluru Urban district,381,85,needs-plan,T1 + constructed (schematic),untouched
 166,mahuli-fort-q97309169,Mahuli Fort,fort,India,Thane district,387,86,todo,,untouched
 167,visapur-fort-q14238582,Visapur Fort,fort,India,Pune district,395,88,needs-plan,T1 + constructed (schematic),untouched
