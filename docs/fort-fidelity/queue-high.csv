@@ -231,7 +231,7 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 230,budhanilkantha-temple-q1001415,Budhanilkantha Temple,temple,Nepal,Budhanilkantha,585,126,todo,,untouched
 231,fort-sadras-cemetery-q97479671,Fort Sadras Cemetery,fort,India,Sadras,590,127,todo,,untouched
 232,garh-palace-jhalawar-q130857616,"Garh Palace, Jhalawar",fort,India,Jhalawar district,592,127,todo,T1 + constructed (schematic),untouched
-233,gulganj-fort-q97101031,Gulganj Fort,fort,India,Chhatarpur district,594,127,todo,,untouched
+233,gulganj-fort-q97101031,Gulganj Fort,fort,India,Chhatarpur district,594,127,todo,T1 + constructed (schematic),untouched
 234,kans-quila-q97124420,Kans Quila,fort,India,Mathura,606,130,todo,T1 + constructed (schematic),untouched
 235,nagaur-fort-q97119606,Nagaur Fort,fort,India,Nagaur district,618,132,todo,T1 + constructed (schematic),untouched
 236,nanded-fort-q96394830,Nanded Fort,fort,India,Nanded district,619,132,todo,T1 + constructed (schematic),untouched
@@ -239,20 +239,20 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 238,rajpat-q56425578,Rajpat,fort,India,Dinhata I community development block,627,134,todo,,untouched
 239,rayakottai-fort-q97481100,Rayakottai Fort,fort,India,Krishnagiri district,629,134,todo,T1 + constructed (schematic),untouched
 240,thiagadurgam-fort-q31379708,Thiagadurgam Fort,fort,India,Kallakurichi district,644,137,todo,,untouched
-241,adilabad-fort-q41651989,Adilabad Fort,fort,India,South East Delhi district,657,140,todo,,untouched
+241,adilabad-fort-q41651989,Adilabad Fort,fort,India,South East Delhi district,657,140,todo,T1 + constructed (schematic),untouched
 242,ancient-mound-at-jajmau-q97124178,Ancient mound at Jajmau,fort,India,Kanpur Nagar District,660,141,todo,,untouched
 243,bardi-fort-q97101432,Bardi Fort,fort,India,Singrauli district,667,142,todo,,untouched
-244,bellamkonda-fort-q97016557,Bellamkonda Fort,fort,India,Guntur district,668,142,todo,,untouched
-245,bhudargarh-q97340184,Bhudargarh,fort,India,Kolhapur district,671,143,todo,,untouched
-246,chandrapur-fort-wall-q97147923,Chandrapur Fort Wall,fort,India,Chandrapur,673,143,todo,,untouched
+244,bellamkonda-fort-q97016557,Bellamkonda Fort,fort,India,Guntur district,668,142,todo,T1 + constructed (schematic),untouched
+245,bhudargarh-q97340184,Bhudargarh,fort,India,Kolhapur district,671,143,todo,T1 + constructed (schematic),untouched
+246,chandrapur-fort-wall-q97147923,Chandrapur Fort Wall,fort,India,Chandrapur,673,143,todo,T1 + constructed (schematic),untouched
 247,devra-ka-kila-q97100898,Devra ka Kila,fort,India,Chhatarpur district,681,145,todo,,untouched
-248,dhar-durg-q97101060,Dhar Durg,fort,India,Dhar district,682,145,todo,,untouched
-249,dongartal-fort-q97148059,Dongartal Fort,fort,India,Nagpur district,684,145,todo,,untouched
+248,dhar-durg-q97101060,Dhar Durg,fort,India,Dhar district,682,145,todo,T1 + constructed (schematic),untouched
+249,dongartal-fort-q97148059,Dongartal Fort,fort,India,Nagpur district,684,145,todo,T1 + constructed (schematic),untouched
 250,excavated-site-in-chandor-q56458970,Excavated site in Chandor,fort,India,South Goa District,686,146,todo,,untouched
-251,fatehgarh-fort-q24943841,Fatehgarh Fort,fort,India,Ajmer district,687,146,todo,,untouched
+251,fatehgarh-fort-q24943841,Fatehgarh Fort,fort,India,Ajmer district,687,146,todo,T1 + constructed (schematic),untouched
 252,fort-q97945579,Fort,fort,India,Bhind district,689,146,todo,,untouched
 253,fort-dhamoni-q97946007,Fort Dhamoni,fort,India,Sagar district,690,147,todo,,untouched
-254,ganjam-fort-q60398686,Ganjam  Fort,fort,India,Ganjam district,691,147,todo,,untouched
+254,ganjam-fort-q60398686,Ganjam  Fort,fort,India,Ganjam district,691,147,todo,T1 + constructed (schematic),untouched
 255,ghudsal-sheopur-fort-q97101425,Ghudsal Sheopur Fort,fort,India,Sheopur district,693,147,todo,,untouched
 256,great-tank-palace-and-harem-sarkhej-roza-q87788262,"Great Tank, Palace and Harem, Sarkhej Roza",palace,India,Ahmedabad district,695,148,todo,,untouched
 257,gurramkonda-mahal-q17284856,Gurramkonda Mahal,palace,India,Gurramkonda mandal,698,148,todo,,untouched
