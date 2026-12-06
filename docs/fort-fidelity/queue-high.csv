@@ -177,20 +177,20 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 176,vattakottai-fort-q7917189,Vattakottai Fort,fort,India,Kanniyakumari district,423,93,todo,,untouched
 177,alamparai-fort-q468734,Alamparai Fort,fort,India,Chengalpattu district,424,93,needs-plan,T1 + constructed (schematic),untouched
 178,antur-fort-q24908268,Antur Fort,fort,India,Kannad taluka,425,94,needs-plan,T1 + constructed (schematic),untouched
-179,avchitgad-q4827896,Avchitgad,fort,India,Raigad district,427,94,todo,,untouched
+179,avchitgad-q4827896,Avchitgad,fort,India,Raigad district,427,94,todo,T1 + constructed (schematic),untouched
 180,bangarh-q5267600,Bangarh,fort,India,Gangarampur,428,94,needs-plan,T1 + constructed (schematic),untouched
 181,chandravalli-q5071474,Chandravalli,fort,India,Chitradurga,430,95,needs-plan,T1 + constructed (schematic),untouched
 182,deeg-palace-q5249990,Deeg Palace,palace,India,Deeg,433,95,todo,,untouched
 183,kothaligad-q6433988,Kothaligad,fort,India,Raigad district,439,96,needs-plan,T1 + constructed (schematic),untouched
 184,krishnagiri-fort-q6437519,Krishnagiri Fort,fort,India,Krishnagiri district,440,97,needs-plan,T1 + constructed (schematic),untouched
 185,mahur-fort-q96391538,Mahur Fort,fort,India,Nanded district,444,97,todo,,untouched
-186,malegaon-fort-q38251139,Malegaon Fort,fort,India,Nashik district,445,98,todo,,untouched
+186,malegaon-fort-q38251139,Malegaon Fort,fort,India,Nashik district,445,98,todo,T1 + constructed (schematic),untouched
 187,mughal-serai-q6932157,Mughal Serai,fort,India,Ludhiana district,447,98,needs-plan,T1 + constructed (schematic),untouched
 188,namakkal-fort-q15260872,Namakkal Fort,fort,India,Namakkal district,448,98,todo,,untouched
 189,new-palace-kolhapur-q7503478,"New Palace, Kolhapur",palace,India,Kolhapur,450,99,todo,,untouched
 190,shergarh-fort-q97119184,Shergarh Fort,fort,India,Rohtas district,457,100,needs-plan,T1 + constructed (schematic),untouched
 191,talagad-q19807538,Talagad,fort,India,Raigad district,460,101,todo,,untouched
-192,timangarh-fort-q7804561,Timangarh Fort,fort,India,Karauli district,462,101,todo,,untouched
+192,timangarh-fort-q7804561,Timangarh Fort,fort,India,Karauli district,462,101,todo,T1 + constructed (schematic),untouched
 193,balapur-fort-q4850070,Balapur Fort,fort,India,Akola district,474,103,needs-plan,T1 + constructed (schematic),untouched
 194,ballal-dhipi-q56380554,Ballal Dhipi,fort,India,Nabadwip community development block,476,104,needs-plan,T1 + constructed (schematic),untouched
 195,bharatgad-q55605342,Bharatgad,fort,India,Sindhudurg district,478,104,todo,,untouched
@@ -230,14 +230,14 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 229,ausa-fort-q20639861,Ausa Fort,fort,India,Latur district,577,124,needs-plan,T1 + constructed (schematic),untouched
 230,budhanilkantha-temple-q1001415,Budhanilkantha Temple,temple,Nepal,Budhanilkantha,585,126,todo,,untouched
 231,fort-sadras-cemetery-q97479671,Fort Sadras Cemetery,fort,India,Sadras,590,127,todo,,untouched
-232,garh-palace-jhalawar-q130857616,"Garh Palace, Jhalawar",fort,India,Jhalawar district,592,127,todo,,untouched
+232,garh-palace-jhalawar-q130857616,"Garh Palace, Jhalawar",fort,India,Jhalawar district,592,127,todo,T1 + constructed (schematic),untouched
 233,gulganj-fort-q97101031,Gulganj Fort,fort,India,Chhatarpur district,594,127,todo,,untouched
-234,kans-quila-q97124420,Kans Quila,fort,India,Mathura,606,130,todo,,untouched
-235,nagaur-fort-q97119606,Nagaur Fort,fort,India,Nagaur district,618,132,todo,,untouched
-236,nanded-fort-q96394830,Nanded Fort,fort,India,Nanded district,619,132,todo,,untouched
+234,kans-quila-q97124420,Kans Quila,fort,India,Mathura,606,130,todo,T1 + constructed (schematic),untouched
+235,nagaur-fort-q97119606,Nagaur Fort,fort,India,Nagaur district,618,132,todo,T1 + constructed (schematic),untouched
+236,nanded-fort-q96394830,Nanded Fort,fort,India,Nanded district,619,132,todo,T1 + constructed (schematic),untouched
 237,rajgarh-fort-q97119406,Rajgarh Fort,fort,India,Alwar district,625,134,todo,,untouched
 238,rajpat-q56425578,Rajpat,fort,India,Dinhata I community development block,627,134,todo,,untouched
-239,rayakottai-fort-q97481100,Rayakottai Fort,fort,India,Krishnagiri district,629,134,todo,,untouched
+239,rayakottai-fort-q97481100,Rayakottai Fort,fort,India,Krishnagiri district,629,134,todo,T1 + constructed (schematic),untouched
 240,thiagadurgam-fort-q31379708,Thiagadurgam Fort,fort,India,Kallakurichi district,644,137,todo,,untouched
 241,adilabad-fort-q41651989,Adilabad Fort,fort,India,South East Delhi district,657,140,todo,,untouched
 242,ancient-mound-at-jajmau-q97124178,Ancient mound at Jajmau,fort,India,Kanpur Nagar District,660,141,todo,,untouched
