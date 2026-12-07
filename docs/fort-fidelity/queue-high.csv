@@ -273,15 +273,15 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 272,pratapagiri-fort-q97143063,Pratapagiri Fort,fort,India,Karimnagar district,746,158,todo,,untouched
 273,raja-vishal-ka-garh-q19343066,Raja Vishal ka Garh,fort,India,Vaishali district,747,158,needs-plan,T1 + constructed (schematic),untouched
 274,rangna-fort-q97142815,Rangna Fort,fort,India,Kolhapur district,750,158,needs-plan,T1 + constructed (schematic),untouched
-275,ratanpur-fort-q19633176,Ratanpur Fort,fort,India,Bilaspur district,753,159,todo,,untouched
-276,ruins-of-kattabomman-fort-q97144558,Ruins of Kattabomman Fort,fort,India,Thoothukudi district,754,159,todo,,untouched
-277,shergarh-fort-q97119488,Shergarh Fort,fort,India,Dholpur district,762,161,todo,,untouched
+275,ratanpur-fort-q19633176,Ratanpur Fort,fort,India,Bilaspur district,753,159,needs-plan,T1 + constructed (schematic),untouched
+276,ruins-of-kattabomman-fort-q97144558,Ruins of Kattabomman Fort,fort,India,Thoothukudi district,754,159,needs-plan,T1 + constructed (schematic),untouched
+277,shergarh-fort-q97119488,Shergarh Fort,fort,India,Dholpur district,762,161,needs-plan,T1 + constructed (schematic),untouched
 278,shergarh-ka-kila-atru-q141120377,Shergarh Ka Kila Atru,fort,India,Baran district,763,161,todo,,untouched
-279,siddavatam-fort-q17351089,Siddavatam Fort,fort,India,YSR  Kadapa district,764,161,todo,,untouched
+279,siddavatam-fort-q17351089,Siddavatam Fort,fort,India,YSR  Kadapa district,764,161,needs-plan,T1 + constructed (schematic),untouched
 280,siwana-fort-q97119434,Siwana Fort,fort,India,Siwana,767,162,todo,,untouched
 281,tipagad-q60787172,Tipagad,fort,India,Gadchiroli district,771,163,todo,,untouched
 282,udayagiri-fort-q18170624,Udayagiri Fort,fort,India,Udayagiri,776,164,todo,,untouched
-283,vijayaraghavgadh-fort-q97101185,Vijayaraghavgadh Fort,fort,India,Katni district,779,164,todo,,untouched
+283,vijayaraghavgadh-fort-q97101185,Vijayaraghavgadh Fort,fort,India,Katni district,779,164,needs-plan,T1 + constructed (schematic),untouched
 284,vijaygarh-fort-q97692160,Vijaygarh Fort,fort,India,Sonbhadra district,780,164,todo,,untouched
 285,zanana-mahal-mandore-q140685051,Zanana Mahal Mandore,palace,India,Jodhpur district,782,165,todo,,untouched
 286,aadegaon-fort-q97101439,Aadegaon Fort,fort,India,Seoni district,783,165,todo,,untouched

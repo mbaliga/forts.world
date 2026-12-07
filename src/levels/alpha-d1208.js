@@ -3,4 +3,9 @@ import north_eastern_corner_of_the_outer_rampart_of_the_q97481267T1 from './nort
 import old_fort_and_temples_lanji_q116878170T1 from './old-fort-and-temples-lanji-q116878170-t1.js';
 import raja_vishal_ka_garh_q19343066T1 from './raja-vishal-ka-garh-q19343066-t1.js';
 import rangna_fort_q97142815T1 from './rangna-fort-q97142815-t1.js';
-export default [hajiganjT1, north_eastern_corner_of_the_outer_rampart_of_the_q97481267T1, old_fort_and_temples_lanji_q116878170T1, raja_vishal_ka_garh_q19343066T1, rangna_fort_q97142815T1];
+import ratanpur_fort_q19633176T1 from './ratanpur-fort-q19633176-t1.js';
+import ruins_of_kattabomman_fort_q97144558T1 from './ruins-of-kattabomman-fort-q97144558-t1.js';
+import shergarh_fort_q97119488T1 from './shergarh-fort-q97119488-t1.js';
+import siddavatam_fort_q17351089T1 from './siddavatam-fort-q17351089-t1.js';
+import vijayaraghavgadh_fort_q97101185T1 from './vijayaraghavgadh-fort-q97101185-t1.js';
+export default [hajiganjT1, north_eastern_corner_of_the_outer_rampart_of_the_q97481267T1, old_fort_and_temples_lanji_q116878170T1, raja_vishal_ka_garh_q19343066T1, rangna_fort_q97142815T1, ratanpur_fort_q19633176T1, ruins_of_kattabomman_fort_q97144558T1, shergarh_fort_q97119488T1, siddavatam_fort_q17351089T1, vijayaraghavgadh_fort_q97101185T1];
