@@ -256,7 +256,7 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 255,ghudsal-sheopur-fort-q97101425,Ghudsal Sheopur Fort,fort,India,Sheopur district,693,147,todo,T1 + constructed (schematic),untouched
 256,great-tank-palace-and-harem-sarkhej-roza-q87788262,"Great Tank, Palace and Harem, Sarkhej Roza",palace,India,Ahmedabad district,695,148,todo,,untouched
 257,gurramkonda-mahal-q17284856,Gurramkonda Mahal,palace,India,Gurramkonda mandal,698,148,todo,,untouched
-258,hajiganj,Hajiganj Fort,fort,Bangladesh,Narayanganj,700,17,todo,,untouched
+258,hajiganj,Hajiganj Fort,fort,Bangladesh,Narayanganj,700,17,needs-plan,T1 + constructed (schematic),untouched
 259,hingalajgadh-durg-q97101204,Hingalajgadh Durg,fort,India,Mandsaur district,701,149,todo,T1 + constructed (schematic),untouched
 260,khetri-fort-q110749731,Khetri Fort,fort,India,Jhunjhunu district,712,151,todo,T1 + constructed (schematic),untouched
 261,kishangarh-fort-jaisalmer-q140478848,Kishangarh Fort Jaisalmer,fort,India,Jaisalmer district,713,151,todo,T1 + constructed (schematic),untouched
@@ -266,13 +266,13 @@ order,site_id,name,type,country,region,significance_rank,ledger_batch,ledger_sta
 265,modpar-fort-q98871210,Modpar Fort,fort,India,Devbhumi Dwarka district,731,155,todo,,untouched
 266,nagardhan-fort-q97340396,Nagardhan Fort,fort,India,Nagpur district,733,155,todo,T1 + constructed (schematic),untouched
 267,nizamat-fort-south-gate-q56380249,Nizamat Fort South Gate,fort,India,Murshidabad,739,156,todo,,untouched
-268,north-eastern-corner-of-the-outer-rampart-of-the-q97481267,North Eastern Corner Of The Outer Rampart Of The Old Fort At Arcot,fort,India,Ranipet district,740,156,todo,,untouched
-269,old-fort-and-temples-lanji-q116878170,"Old fort and temples, Lanji",fort,India,Balaghat district,741,157,todo,,untouched
+268,north-eastern-corner-of-the-outer-rampart-of-the-q97481267,North Eastern Corner Of The Outer Rampart Of The Old Fort At Arcot,fort,India,Ranipet district,740,156,needs-plan,T1 + constructed (schematic),untouched
+269,old-fort-and-temples-lanji-q116878170,"Old fort and temples, Lanji",fort,India,Balaghat district,741,157,needs-plan,T1 + constructed (schematic),untouched
 270,pauni-fort-bhandara-q97147875,"Pauni Fort, Bhandara",fort,India,Bhandara district,744,157,todo,,untouched
 271,pavagadh-fort-and-temples-q63323097,Pavagadh fort and temples,fort,India,Halol Taluka,745,157,todo,,untouched
 272,pratapagiri-fort-q97143063,Pratapagiri Fort,fort,India,Karimnagar district,746,158,todo,,untouched
-273,raja-vishal-ka-garh-q19343066,Raja Vishal ka Garh,fort,India,Vaishali district,747,158,todo,,untouched
-274,rangna-fort-q97142815,Rangna Fort,fort,India,Kolhapur district,750,158,todo,,untouched
+273,raja-vishal-ka-garh-q19343066,Raja Vishal ka Garh,fort,India,Vaishali district,747,158,needs-plan,T1 + constructed (schematic),untouched
+274,rangna-fort-q97142815,Rangna Fort,fort,India,Kolhapur district,750,158,needs-plan,T1 + constructed (schematic),untouched
 275,ratanpur-fort-q19633176,Ratanpur Fort,fort,India,Bilaspur district,753,159,todo,,untouched
 276,ruins-of-kattabomman-fort-q97144558,Ruins of Kattabomman Fort,fort,India,Thoothukudi district,754,159,todo,,untouched
 277,shergarh-fort-q97119488,Shergarh Fort,fort,India,Dholpur district,762,161,todo,,untouched
