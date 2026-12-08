@@ -20,3 +20,6 @@ A plan naming the gates (Navlakha, Hathi Pol, Ganesh Pol, Andheri), the Hammir M
 - OpenStreetMap contributors (ODbL), fetched by the fetch-geometry Action.
 - Terrarium terrain tiles per AWS Open Data.
 - Wikimedia Commons search results in `data/plans/search/ranthambore.json` (candidates only; licences not yet verified).
+
+## Addendum 2026-12-09 (written descriptions)
+Written text read 2026-12-09 (Wikiwand mirror https://wikiwand.com/en/Ranthambore_Fort; ASI form https://ignca.gov.in/asi_reports/rjsmp_047.pdf): 944 founding, 700 ft above plain, 102 ha; 1192 Ghurid, 1226 Iltutmish, 1301 Alauddin Khalji, Akbar 1568 (page, citation needed); Jaipur 17th c.; Suraj Pol faces south, 16th c. (ASI form; its coordinates are garbled and differ from Wikipedia). Missing: rampart length/height, other gates, bastions. No constructed layer built.

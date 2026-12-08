@@ -20,3 +20,6 @@ A survey plan dated by phase (Mughal, Sikh, British) to place the Alamgiri and M
 - OpenStreetMap contributors (ODbL), fetched by the fetch-geometry Action.
 - Terrarium terrain tiles per AWS Open Data.
 - Wikimedia Commons search results in `data/plans/search/lahore-fort.json` (candidates only; licences not yet verified).
+
+## Addendum 2026-12-09 (written descriptions)
+Written text read 2026-12-09 (Wikiwand mirror https://mobileapps.wikiwand.com/en/Lahore_Fort, Britannica https://britannica.com/topic/Lahore-Fort): site over 20 ha, 21 monuments; 11th-century mud fort; Akbar 1566 brick and red sandstone; Shah Jahan Shish Mahal, Naulakha, marble mosque; Alamgiri Gate by Aurangzeb facing Badshahi Mosque; Elephant Gate to private quarters; Ranjit Singh additions; East India Company from 1849. Missing: wall height/thickness, Masti Gate and tower positions, a phase plan. No constructed layer built.
