@@ -227,7 +227,7 @@ const loadMeta = () => META ? Promise.resolve(META) : getJSON(DATA + 'meta.json'
 const loadCountry = (slug) => COUNTRY.has(slug) ? Promise.resolve(COUNTRY.get(slug)) : getJSON(DATA + 'c/' + slug + '.json').then((c) => { c.byId = new Map(c.sites.map((s) => [s.id ?? s.i, s])); c.sites.forEach((s) => hint.set(s.i, slug)); COUNTRY.set(slug, c); return c; });
 function loadShard(n) { if (!shardP.has(n)) shardP.set(n, getJSON(DATA + META.shards[n].f).then((rows) => { for (const e of rows) { e.key = norm(e[1] + ' ' + e[2]); e.tok = e.key.split(' '); } return rows; })); return shardP.get(n); }
 function renderCounter() {
-  const m = META; document.getElementById('counter').innerHTML = [[m.total, 'sites'], [m.withModel, 'in 3D'], [m.countries.length, 'countries'], [m.whc, 'World Heritage']].map(([n, l], i) => `${i ? '<i>|</i>' : ''}<span><b>${nf(n)}</b> ${l}</span>`).join('');
+  const m = META; document.getElementById('counter').innerHTML = [[m.total, 'registered'], [m.withModel, 'modelled'], [m.countries.length, 'countries'], [m.whc, 'World Heritage']].map(([n, l], i) => `${i ? '<i>|</i>' : ''}<span><b>${nf(n)}</b> ${l}</span>`).join('');
 }
 
 // ---------- search: prefix on name tokens first, then fuzzy; shard 0 holds the best-known sites and answers first ----------
