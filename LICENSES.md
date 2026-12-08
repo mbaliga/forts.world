@@ -48,3 +48,5 @@ These were part of the earlier IN-RTS experiment and stay there. Do not add them
 - No CC BY-SA or NC pixels in anything shipped, and nothing from Unsplash or Pexels.
 - Do not trace OpenStreetMap into data released under another licence.
 - Record the licence of every new image or dataset where it is stored (`manifest.json` for plans) and add a row above.
+
+`data/wiki-entities/`: people, powers, events, structures and objects tied to register sites, read from Wikidata (CC0) by `tools/wiki/fetch-entities.mjs`. Labels, descriptions, dates and statements only; images are kept as Commons file names (link targets), never as pixels.

@@ -1,0 +1,39 @@
+name: fetch-entities
+# People, powers, events, structures and objects that Wikidata ties to the register's sites (tools/wiki/fetch-entities.mjs).
+# Push-triggered like the other fetches: line 1 of data/wiki-entities/REQUEST.txt = countries (ISO2 comma list, or "all"),
+# line 2 (optional) = "redo" to fetch countries again even when their file exists. One file per country is committed.
+on:
+  push:
+    branches: [dev]
+    paths: ['data/wiki-entities/REQUEST.txt']
+  workflow_dispatch:
+    inputs:
+      countries: {description: "ISO2 comma list, or all", default: "IN"}
+      redo: {description: "type redo to fetch again", default: ""}
+permissions: {contents: write}
+concurrency: {group: fetch-entities, cancel-in-progress: false}
+jobs:
+  fetch:
+    runs-on: ${{ fromJSON(vars.RUNNER_LABELS || '["ubuntu-latest"]') }}
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Fetch
+        env: {IN_C: "${{ inputs.countries }}", IN_R: "${{ inputs.redo }}"}
+        run: |
+          C="$IN_C"; R="$IN_R"
+          [ -z "$C" ] && C="$(sed -n 1p data/wiki-entities/REQUEST.txt | tr -d ' \r')"
+          [ -z "$R" ] && R="$(sed -n 2p data/wiki-entities/REQUEST.txt | tr -d ' \r')"
+          echo "$C" | grep -Eq '^([A-Za-z]{2})(,[A-Za-z]{2})*$|^all$' || { echo "bad country list"; exit 1; }
+          [ "$R" = "redo" ] || R=""
+          node tools/wiki/fetch-entities.mjs "$C" $R
+      - name: Commit (retry on push races)
+        if: always()
+        run: |
+          git config user.name "fetch-entities"; git config user.email "actions@users.noreply.github.com"
+          git add data/wiki-entities ':!data/wiki-entities/REQUEST.txt'
+          git diff --cached --quiet && exit 0
+          git commit -m "data: wiki entities [skip ci]"
+          for i in 1 2 3 4 5 6; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((RANDOM % 20 + 5)); done; exit 1

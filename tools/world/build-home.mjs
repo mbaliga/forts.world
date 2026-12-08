@@ -4,9 +4,10 @@
 //   sites.json    sites with a founding year: [lon, lat, year, approx(0|1), kind, name, cc, sitelinks]
 //   undated.json  sites without one, column-wise: { lon:[], lat:[] (both x1000), kind:[], name:[], cc:[], links:[] }
 //   land-110m.json, countries-110m.json  copied from world-atlas (Natural Earth, public domain)
+//   survey.json   the state of the survey, counted from the ledger, the research passes, the plans and the run notes
 // The relief grids (dem10.png, dem30.png) are committed in web/home; see web/home/README.md.
 // Kinds: 0 castle, 1 fort, 2 fortification, 3 ruin. Rows from OpenStreetMap stay ODbL: keep the attribution on the page.
-import { createReadStream, mkdirSync, writeFileSync, copyFileSync } from 'node:fs';
+import { createReadStream, mkdirSync, writeFileSync, copyFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createGunzip } from 'node:zlib';
 import { createInterface } from 'node:readline';
 import { createRequire } from 'node:module';
@@ -50,3 +51,46 @@ writeFileSync(path.join(out, 'undated.json'), JSON.stringify(und));
 const require = createRequire(import.meta.url), atlas = path.dirname(require.resolve('world-atlas/package.json'));
 for (const f of ['land-110m.json', 'countries-110m.json']) copyFileSync(path.join(atlas, f), path.join(out, f));
 console.log(`dated ${dated.length}, undated ${und.lon.length} -> ${out}`);
+
+// ---------- survey.json: what the programme actually holds, counted, never typed by hand ----------
+// Evidence classes, from the ledger's tier_reached (docs/fort-fidelity/STANDARD.md):
+//   plan      traced from a measured plan or survey drawing (T2 and plan-validated T1)
+//   curated   researched by hand: sourced outline, dated eras, a research pass (other T1 rows)
+//   outline   automatic model on a mapped outline, nothing checked by a person
+//   terrain   position and terrain only, no outline mapped
+//   none      catalogued, no model
+function evidenceClass(tier) {
+  if (/^T2|plan-validated/.test(tier)) return 'plan';
+  if (tier === 'T1 (auto, outline)') return 'outline';
+  if (tier === 'T1 (location-only)') return 'terrain';
+  if (tier) return 'curated';
+  return 'none';
+}
+const ledgerPath = 'docs/fort-fidelity/ledger.csv';
+if (existsSync(ledgerPath)) {
+  const lines = readFileSync(ledgerPath, 'utf8').split('\n'); const lh = Object.fromEntries(parseCsvLine(lines[0]).map((k, i) => [k, i]));
+  const blank = () => ({ plan: 0, curated: 0, outline: 0, terrain: 0, none: 0 });
+  const world = blank(), byCountry = {}, wanted = []; let total = 0, excluded = 0;
+  for (let i = 1; i < lines.length; i++) { if (!lines[i]) continue; const f = parseCsvLine(lines[i]);
+    if (f[lh.status] === 'excluded') { excluded++; continue; }
+    const c = evidenceClass(f[lh.tier_reached] || ''); total++; world[c]++;
+    (byCountry[f[lh.country]] ||= blank())[c]++;
+    // "T2 needs: ..." in a hand-written note is a named gap: the record that would move this site up a tier
+    const note = f[lh.notes_or_branch] || '', m = /T2 needs:?\s*([^.]{12,170}?)(?:\.\s+docs\/|\.\s*$|\.\s|$)/.exec(note);
+    if (m && (c === 'curated' || c === 'plan') && !/regex|none researched/.test(m[1])) wanted.push({ id: f[lh.site_id], name: f[lh.name], country: f[lh.country], need: m[1].trim() });
+  }
+  const countries = Object.entries(byCountry).map(([name, v]) => ({ name, total: Object.values(v).reduce((a, b) => a + b, 0), ...v })).sort((a, b) => b.total - a.total);
+  const dir = 'docs/fort-fidelity';
+  const log = readdirSync(dir).filter((f) => /^run-\d{4}-\d\d-\d\d.*\.md$/.test(f)).sort().reverse().slice(0, 8).map((f) => {
+    const txt = readFileSync(path.join(dir, f), 'utf8'), h = /^#\s*(.+)$/m.exec(txt), date = /^run-(\d{4}-\d\d-\d\d)/.exec(f)[1];
+    const title = (h ? h[1] : f).replace(/^Daily run \d{4}-\d\d-\d\d\s*/, '').replace(/^\((.+?)\):\s*/, '').trim();
+    const sect = (name) => { const s = new RegExp('^##\\s*' + name + '[^\\n]*\\n([\\s\\S]*?)(?=\\n## |$)', 'm').exec(txt); return s ? s[1].trim().split('\n')[0] : ''; };
+    const built = sect('Built').split(/,\s*/).filter((x) => /^[a-z0-9-]+/.test(x)).length;
+    return { date, file: f, title, built, notDone: sect('Not done').slice(0, 400) };
+  });
+  const passes = existsSync('docs/research') ? readdirSync('docs/research').filter((f) => /-pass\.md$/.test(f)).length : 0;
+  const plans = existsSync('data/plans') ? readdirSync('data/plans', { withFileTypes: true }).filter((d) => d.isDirectory()).length : 0;
+  const survey = { asOf: log[0]?.date || null, mapped: dated.length + und.lon.length, ledger: total, excluded, world, countries: countries.slice(0, 40), india: byCountry.India || blank(), passes, plans, wanted: wanted.slice(0, 60), log };
+  writeFileSync(path.join(out, 'survey.json'), JSON.stringify(survey));
+  console.log(`survey: ledger ${total}, plan ${world.plan}, curated ${world.curated}, outline ${world.outline}, terrain ${world.terrain}, none ${world.none}; ${passes} passes, ${plans} plan sets, ${wanted.length} named gaps, ${log.length} run notes`);
+}

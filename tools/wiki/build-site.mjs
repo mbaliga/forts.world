@@ -6,6 +6,7 @@
 //   meta.json          countries, dictionaries, shard list, featured sites, counts
 //   idx-<n>.json       search entries, most notable first, each shard under 4 MB
 //   c/<country>.json   the page records for every site of that country
+//   e/<CC>.json        people, events, powers, objects and structures tied to that country's sites (data/wiki-entities, Wikidata CC0)
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import vm from 'node:vm';
 import { pathToFileURL } from 'node:url';
 const root = path.resolve(new URL('../..', import.meta.url).pathname);
@@ -92,7 +93,7 @@ for (const r of ledger) {
   const tier = r.tier_reached || D?.tier || '';
   const rec = { i: r.site_id, n: r.name, la: +(+r.lat).toFixed(5), lo: +(+r.lon).toFixed(5), ad: (W?.admin || r.region || '').trim(), k: kinds.i(kind), t: tiers.i(tier), s: r.status };
   if (W?.native && W.native !== r.name) rec.nat = W.native;
-  if (qid) rec.q = qid; if (W?.id) rec.w = W.id; const osm = osmOf(r) || (W?.osm ? { w: 'way/', n: 'node/', r: 'relation/' }[W.osm[0]] + W.osm.slice(1) : ''); if (osm) rec.o = osm;
+  if (qid || W?.qid) rec.q = qid || W.qid; if (W?.id) rec.w = W.id; const osm = osmOf(r) || (W?.osm ? { w: 'way/', n: 'node/', r: 'relation/' }[W.osm[0]] + W.osm.slice(1) : ''); if (osm) rec.o = osm;
   const sl = +(W?.sitelinks || 0); if (sl) rec.sl = sl;
   if (W) { if (W.inception) rec.inc = W.inception; if (W.classes) rec.cls = W.classes.split('|').slice(0, 8); if (W.designations) rec.des = W.designations.split('|'); if (W.whc_id) { rec.whc = W.whc_id; if (unesco.has(W.whc_id)) rec.wy = unesco.get(W.whc_id); } }
   const note = r.notes_or_branch; if (note && !/^(world;|type=)/.test(note)) rec.nt = clip(note, 1400);
@@ -101,6 +102,53 @@ for (const r of ledger) {
   if (F) { rec.ft = F.group; if (F.top20) rec.top = F.top20; if (D?.notes?.length) rec.bn = D.notes; if (F.level) { rec.h3 = F.level; nHand++; }
     const eras = (F.file && levelEras(F.file)) || (AGRA_ERAS[r.site_id] ? AGRA_ERAS[r.site_id].map(([y, l]) => ({ y, l })) : null) || (D?.eras?.length ? D.eras : null); if (eras) rec.er = eras; }
   countries.get(cc).recs.push(rec);
+}
+
+// ---------- people, events, powers, objects, structures (data/wiki-entities/<CC>.json.gz, fetched by tools/wiki/fetch-entities.mjs) ----------
+// A thing is on a site's page only through a Wikidata statement, and the statement is shown with it. Dynasties and wars that
+// are named by a statement but were not fetched themselves get a stub (label and description) so their members can be listed.
+const EDIR = path.join(root, 'data/wiki-entities'); const entMeta = [];
+if (fs.existsSync(EDIR)) {
+  fs.mkdirSync(path.join(OUT, 'e'), { recursive: true });
+  const siteByQ = new Map(); for (const c of countries.values()) for (const x of c.recs) if (x.q) { if (!siteByQ.has(x.q)) siteByQ.set(x.q, []); siteByQ.get(x.q).push(x); }
+  const v0 = (x) => (Array.isArray(x) && typeof x[1] === 'object' && !Array.isArray(x[1]) ? x[0] : x), qs = (C, p) => (C[p] || []).map(v0).filter((x) => typeof x === 'string' && /^Q\d+$/.test(x));
+  const first = (C, p) => { const x = (C[p] || []).map(v0).find((y) => typeof y === 'string'); return x || ''; };
+  for (const f of fs.readdirSync(EDIR).filter((x) => /^[A-Z]{2}\.json\.gz$/.test(x)).sort()) {
+    const E = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(EDIR, f))).toString('utf8')); const cc = E.cc, ent = {}, lab = {};
+    const need = new Set(); const ref = (a) => { a.forEach((q) => need.add(q)); return a; };
+    // an event stays only if Wikidata classes it as a military or political event of the kind a fort's history is made of;
+    // festivals, photo drives and present-day incidents recorded at the same address are left out
+    const MIL = /battle|siege|war\b|warfare|conflict|campaign|capture|conquest|invasion|sack|massacre|rebellion|revolt|mutiny|uprising|treaty|coronation|expedition|blockade|bombardment|surrender|raid/i;
+    for (const [id, e] of Object.entries(E.ent)) { const C = e.c || {}; if (e.k === 'other') continue;
+      if (e.k === 'power' && qs(C, 'P31').some((q) => /municipality|city|town|village|settlement|barangay/i.test((E.lab[q] || E.ent[q] || {}).l || ''))) continue; // a namesake place given as a founder is an error at the source
+      if (e.k === 'event' && !qs(C, 'P31').some((q) => MIL.test((E.lab[q] || E.ent[q] || {}).l || ''))) continue;
+      const o = { k: e.k, l: e.l }; if (e.n) o.n = e.n; if (e.d) o.d = e.d; if (e.wp) o.wp = e.wp;
+      const y = e.k === 'person' ? [first(C, 'P569'), first(C, 'P570')] : e.k === 'event' ? [first(C, 'P585') || first(C, 'P580'), first(C, 'P582')] : [first(C, 'P571'), first(C, 'P576')]; if (y[0] || y[1]) o.y = y;
+      const put = (key, p, n = 8) => { const a = ref(qs(C, p).slice(0, n)); if (a.length) o[key] = a; };
+      put('in', 'P31', 3);
+      if (e.k === 'person') { put('f', 'P53'); put('ti', 'P97'); put('oc', 'P106', 4); put('fa', 'P22', 1); put('mo', 'P25', 1); put('ch', 'P40', 12); put('sp', 'P26');
+        const pos = (C.P39 || []).slice(0, 8).map((x) => (Array.isArray(x) && typeof x[1] === 'object' ? [x[0], x[1].s || '', x[1].e || ''] : [x, '', ''])).filter((x) => /^Q\d+$/.test(x[0])); if (pos.length) { o.o = pos; ref(pos.map((x) => x[0])); } }
+      if (e.k === 'event') { put('po', 'P361', 4); put('pa', 'P710', 10); put('w', 'P1346', 4); }
+      if (e.k === 'object' || e.k === 'work') { put('co', 'P195', 3); put('ma', 'P186', 4); const inv = first(C, 'P217'); if (inv) o.inv = inv; }
+      if (e.k === 'power') { put('cap', 'P36', 3); }
+      put('pre', 'P1365', 3); put('suc', 'P1366', 3);
+      const img = first(C, 'P18'); if (img) o.img = img;
+      ent[id] = o; }
+    // links to sites on the register; when two statements tie the same thing to a site, the more specific one is shown
+    const PRI = ['P112', 'P88', 'P84', 'P127', 'P466', 'P793', 'P1344', 'P825', 'P138', 'P361', 'P189', 'P119', 'P20', 'P19', 'P551', 'P276', 'P1071'];
+    const perSite = new Map(); let nLinks = 0;
+    for (const [sq, p, t, dir] of [...E.links].sort((x, y) => PRI.indexOf(x[1]) - PRI.indexOf(y[1]))) { const e = ent[t]; if (!e) continue; for (const rec of siteByQ.get(sq) || []) { if ((e.st ||= []).some((x) => x[0] === rec.i)) continue; e.st.push([rec.i, p, dir]); if (!perSite.has(rec)) perSite.set(rec, []); perSite.get(rec).push([p, dir, t]); nLinks++; } }
+    for (const id of Object.keys(ent)) if (!ent[id].st) delete ent[id];
+    for (const [rec, a] of perSite) { const seen = new Set(); a.sort((x, y) => PRI.indexOf(x[0]) - PRI.indexOf(y[0])); rec.rl = a.filter(([, , t]) => ent[t] && !seen.has(t) && seen.add(t)).slice(0, 80); rec.ec = cc; }
+    // stubs for dynasties (P53) and wars (P361 of an event), so a page can list their members
+    const stub = (q, k) => { if (ent[q]) return; const L = E.lab[q] || E.ent[q]; if (!L) return; ent[q] = { k, l: L.l, stub: 1 }; if (L.d) ent[q].d = L.d; if (L.n) ent[q].n = L.n; };
+    for (const e of Object.values(ent)) { if (e.stub) continue; (e.f || []).forEach((q) => stub(q, 'power')); if (e.k === 'event') (e.po || []).forEach((q) => { const L = E.lab[q] || E.ent[q]; if (L && MIL.test(L.l + ' ' + (L.d || '')) && !/^(Category|list of)/i.test(L.l)) stub(q, 'event'); }); }
+    for (const q of need) if (!ent[q]) { const L = E.lab[q] || E.ent[q]; if (L) lab[q] = L.l; }
+    const count = {}; for (const e of Object.values(ent)) count[e.k] = (count[e.k] || 0) + 1;
+    const cname = [...countries.values()].find((c) => c.recs.some((x) => x.ec === cc))?.name || cc;
+    fs.writeFileSync(path.join(OUT, 'e', cc + '.json'), JSON.stringify({ cc, country: cname, fetched: E.fetched.slice(0, 10), ent, lab }));
+    entMeta.push({ cc, country: cname, slug: slug(cname), fetched: E.fetched.slice(0, 10), count, links: nLinks, sites: perSite.size });
+  }
 }
 // ---------- write ----------
 const cl = [...countries.values()].sort((a, b) => b.recs.length - a.recs.length || a.name.localeCompare(b.name)); const cIdx = new Map(cl.map((c, i) => [c.name, i]));
@@ -115,7 +163,7 @@ const shards = []; let cur = [], bytes = 0; const LIM = 3.5e6;
 const flush = () => { if (!cur.length) return; const f = `idx-${shards.length}.json`; fs.writeFileSync(path.join(OUT, f), JSON.stringify(cur)); shards.push({ f, n: cur.length }); cur = []; bytes = 0; };
 for (const e of entries) { const s = JSON.stringify(e).length + 1; if (bytes + s > LIM) flush(); cur.push(e); bytes += s; } flush();
 const feat = [...featured.entries()].filter(([id]) => ledger.some((r) => r.site_id === id)).sort((a, b) => a[1].order - b[1].order).map(([id, F]) => { const c = cl.find((x) => x.recs.some((y) => y.i === id)); const x = c.recs.find((y) => y.i === id); return { id, n: x.n, c: c.slug, g: F.group, top: F.top20 || 0, h3: F.level || '' }; });
-const meta = { built: new Date().toISOString().slice(0, 10), total: ledger.length, withModel: n3d, handBuilt: nHand, countries: cl.map((c) => ({ slug: c.slug, name: c.name, n: c.recs.length, m: c.recs.filter((x) => x.m).length })), kinds: kinds.list(), tiers: tiers.list(), shards, featured: feat, srcs: srcTable, whc: ledger.filter((r) => 0).length };
+const meta = { built: new Date().toISOString().slice(0, 10), total: ledger.length, withModel: n3d, handBuilt: nHand, countries: cl.map((c) => ({ slug: c.slug, name: c.name, n: c.recs.length, m: c.recs.filter((x) => x.m).length })), kinds: kinds.list(), tiers: tiers.list(), shards, featured: feat, srcs: srcTable, ent: entMeta, whc: ledger.filter((r) => 0).length };
 meta.whc = new Set(cl.flatMap((c) => c.recs.filter((x) => x.whc).map((x) => x.whc))).size;
 fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify(meta));
 let files = 0, big = 0, bigName = '', total = 0; const walk = (d) => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) walk(p); else { const s = fs.statSync(p).size; files++; total += s; if (s > big) { big = s; bigName = path.relative(OUT, p); } } } }; walk(OUT);
