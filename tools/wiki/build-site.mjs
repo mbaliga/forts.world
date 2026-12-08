@@ -9,6 +9,7 @@
 //   e/<CC>.json        people, events, powers, objects and structures tied to that country's sites (data/wiki-entities, Wikidata CC0)
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import vm from 'node:vm';
 import { pathToFileURL } from 'node:url';
+import { planPlate } from '../world/plan-plate.mjs';
 const root = path.resolve(new URL('../..', import.meta.url).pathname);
 const OUT = path.resolve(process.argv[2] || path.join(root, 'web/wiki/data'));
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(path.join(OUT, 'c'), { recursive: true });
@@ -150,6 +151,13 @@ if (fs.existsSync(EDIR)) {
     entMeta.push({ cc, country: cname, slug: slug(cname), fetched: E.fetched.slice(0, 10), count, links: nLinks, sites: perSite.size });
   }
 }
+// ---------- plates: the plan as modelled, for every site a person has worked on, and the public-domain plans held for it ----------
+let nPlates = 0;
+for (const c of countries.values()) for (const x of c.recs) { const t = tiers.list()[x.t] || ''; if (!x.m || !(x.ft || (t && !/^T1 \((auto|location)/.test(t)))) continue;
+  const f = path.join(tdir, x.i + '.trace.json'); if (!fs.existsSync(f)) continue; try { const p = planPlate(JSON.parse(fs.readFileSync(f, 'utf8'))); if (p) { x.pl = p; nPlates++; } } catch {} }
+const archFile = path.join(root, 'web/home/img/archive/index.json'); const archive = fs.existsSync(archFile) ? JSON.parse(fs.readFileSync(archFile, 'utf8')) : [];
+for (const c of countries.values()) for (const x of c.recs) { const a = archive.filter((y) => y.site === x.i); if (a.length) x.ar = a.map(({ site, ...r }) => r); }
+console.log(` plates: ${nPlates} plans as modelled, ${archive.length} archive images`);
 // ---------- write ----------
 const cl = [...countries.values()].sort((a, b) => b.recs.length - a.recs.length || a.name.localeCompare(b.name)); const cIdx = new Map(cl.map((c, i) => [c.name, i]));
 const entries = [];
@@ -162,7 +170,7 @@ entries.sort((a, b) => b[10] - a[10] || b[9] - a[9] || a[1].localeCompare(b[1]))
 const shards = []; let cur = [], bytes = 0; const LIM = 3.5e6;
 const flush = () => { if (!cur.length) return; const f = `idx-${shards.length}.json`; fs.writeFileSync(path.join(OUT, f), JSON.stringify(cur)); shards.push({ f, n: cur.length }); cur = []; bytes = 0; };
 for (const e of entries) { const s = JSON.stringify(e).length + 1; if (bytes + s > LIM) flush(); cur.push(e); bytes += s; } flush();
-const feat = [...featured.entries()].filter(([id]) => ledger.some((r) => r.site_id === id)).sort((a, b) => a[1].order - b[1].order).map(([id, F]) => { const c = cl.find((x) => x.recs.some((y) => y.i === id)); const x = c.recs.find((y) => y.i === id); return { id, n: x.n, c: c.slug, g: F.group, top: F.top20 || 0, h3: F.level || '' }; });
+const feat = [...featured.entries()].filter(([id]) => ledger.some((r) => r.site_id === id)).sort((a, b) => a[1].order - b[1].order).map(([id, F]) => { const c = cl.find((x) => x.recs.some((y) => y.i === id)); const x = c.recs.find((y) => y.i === id); return { id, n: x.n, c: c.slug, g: F.group, top: F.top20 || 0, h3: F.level || '', ...(F.group === 'rebuilt' && x.pl ? { pl: x.pl } : {}), ...(x.nat ? { nat: x.nat } : {}) }; });
 const meta = { built: new Date().toISOString().slice(0, 10), total: ledger.length, withModel: n3d, handBuilt: nHand, countries: cl.map((c) => ({ slug: c.slug, name: c.name, n: c.recs.length, m: c.recs.filter((x) => x.m).length })), kinds: kinds.list(), tiers: tiers.list(), shards, featured: feat, srcs: srcTable, ent: entMeta, whc: ledger.filter((r) => 0).length };
 meta.whc = new Set(cl.flatMap((c) => c.recs.filter((x) => x.whc).map((x) => x.whc))).size;
 fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify(meta));

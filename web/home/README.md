@@ -17,6 +17,9 @@ python3 -m http.server -d web/home 8777
 - `survey.json`: the state of the survey shown on the front page, counted from `docs/fort-fidelity/ledger.csv` (sites by
   evidence class, world and India), the research passes, the plan sets, the named gaps ("T2 needs" in hand-written ledger
   notes) and the run notes. Nothing on the front page about the programme is typed by hand.
+- `plans.json`: the plan of each hand-rebuilt fort as its trace holds it (`tools/world/plan-plate.mjs`), drawn on the plates.
+- `img/archive/` (committed): public-domain historic plans and views from `data/plans`, with captions in `index.json`
+  (`python3 tools/world/build-archive.py`, by hand when `data/plans` changes). The strip pairs them with the present model.
 - `dem10.png`, `dem30.png` (committed): relief grids for the contours, ETOPO1 via Fatiando a Terra (CC BY 4.0, see
   `LICENSES.md`). Rows run north to south from 90° to -90°, columns west to east from -180° to 180°, both ends
   included; each pixel holds metres + 32768 as red (high byte) and green (low byte).

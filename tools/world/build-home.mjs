@@ -4,6 +4,7 @@
 //   sites.json    sites with a founding year: [lon, lat, year, approx(0|1), kind, name, cc, sitelinks]
 //   undated.json  sites without one, column-wise: { lon:[], lat:[] (both x1000), kind:[], name:[], cc:[], links:[] }
 //   land-110m.json, countries-110m.json  copied from world-atlas (Natural Earth, public domain)
+//   plans.json    the plan of each hand-rebuilt fort as its model holds it (tools/world/plan-plate.mjs), for the plates
 //   survey.json   the state of the survey, counted from the ledger, the research passes, the plans and the run notes
 // The relief grids (dem10.png, dem30.png) are committed in web/home; see web/home/README.md.
 // Kinds: 0 castle, 1 fort, 2 fortification, 3 ruin. Rows from OpenStreetMap stay ODbL: keep the attribution on the page.
@@ -12,6 +13,7 @@ import { createGunzip } from 'node:zlib';
 import { createInterface } from 'node:readline';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { planPlate } from './plan-plate.mjs';
 
 const out = process.argv[2] || 'web/home/data';
 mkdirSync(out, { recursive: true });
@@ -94,3 +96,9 @@ if (existsSync(ledgerPath)) {
   writeFileSync(path.join(out, 'survey.json'), JSON.stringify(survey));
   console.log(`survey: ledger ${total}, plan ${world.plan}, curated ${world.curated}, outline ${world.outline}, terrain ${world.terrain}, none ${world.none}; ${passes} passes, ${plans} plan sets, ${wanted.length} named gaps, ${log.length} run notes`);
 }
+
+// ---------- plans.json: the hand-rebuilt forts, each drawn from its own trace ----------
+const PLATES = ['murud-janjira', 'sindhudurg', 'daulatabad', 'golconda', 'gingee', 'gwalior', 'chittorgarh', 'kumbhalgarh', 'mehrangarh', 'jaisalmer', 'agra-fort', 'allahabad-fort'];
+const plans = {}; for (const id of PLATES) { const f = `data/traces/${id}.trace.json`; if (!existsSync(f)) continue; const T = JSON.parse(readFileSync(f, 'utf8')); const p = planPlate(T); if (p) { p.tier = T.tier || ''; plans[id] = p; } }
+writeFileSync(path.join(out, 'plans.json'), JSON.stringify(plans));
+console.log(`plans: ${Object.keys(plans).length} of ${PLATES.length} (${(JSON.stringify(plans).length / 1024).toFixed(0)} kB)`);

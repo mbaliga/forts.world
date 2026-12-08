@@ -5,7 +5,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Cinzel:wght@600;700&family=Marcellus&family=Amiri:wght@400;700&family=Cormorant+SC:wght@500;700&family=Rozha+One&family=Tiro+Devanagari+Hindi&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+Brahmi&family=Noto+Serif+Tamil:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Geist+Mono:wght@400;500&family=Cinzel:wght@600;700&family=Marcellus&family=Amiri:wght@400;700&family=Cormorant+SC:wght@500;700&family=Rozha+One&family=Tiro+Devanagari+Hindi&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+Brahmi&family=Noto+Serif+Tamil:wght@500&display=swap">
 <style>
 @property --panel { syntax: '<color>'; inherits: true; initial-value: #14181a; }
 @property --panel2 { syntax: '<color>'; inherits: true; initial-value: #1b2023; }
@@ -16,8 +16,9 @@
 /* Two registers. Until you pick a fort or a viewpoint the map is a sterile lens: monotone land, terrain contours, forts as points,
    people's known worlds as stacked layers. Picking something brings in that culture's palette, type and ornament, on its card only. */
 :root {
-  --paper: #f3f3f0; --sea: #e7eae9; --land: #fafaf8; --coast: rgba(22,25,26,.28); --ink: #16191a; --mute: #5d6669; --faint: #9aa2a4;
-  --line: rgba(22,25,26,.12); --glass: rgba(250,250,248,.72); --fog: rgba(231,234,233,.82); --halo: rgba(250,250,248,.9); --dot: rgba(22,25,26,.62);
+  --paper: #f4f0e7; --sea: #e9e6dc; --land: #fbf8f1; --coast: rgba(40,32,22,.3); --ink: #1d1a15; --mute: #675f52; --faint: #a39a8a;
+  --line: rgba(40,32,22,.14); --glass: rgba(251,248,241,.74); --fog: rgba(233,230,220,.82); --halo: rgba(251,248,241,.9); --dot: rgba(40,32,22,.62);
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
   --panel: #14181a; --panel2: #1b2023; --on: #eef1f1; --onmute: #9aa4a6; --trim: #6b767a; --trim2: #d9dfe0; --pattern: none; --chromefont: "Geist";
   --sans: "Geist", "Helvetica Neue", Arial, system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -83,7 +84,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hero .counter { position: absolute; z-index: 3; top: 18px; left: max(16px, env(safe-area-inset-left, 0px)); }
 .word { margin: 0; font: 600 clamp(44px, 7.4vw, 100px)/.92 var(--sans); letter-spacing: -.045em; }
 .word span { color: var(--faint); }
-.thesis { margin: 0; font: 400 clamp(17px, 1.8vw, 21px)/1.4 var(--sans); max-width: 25ch; color: var(--mute); text-wrap: balance; }
+.thesis { margin: 0; font: 400 clamp(19px, 2vw, 24px)/1.32 var(--serif); max-width: 27ch; color: var(--ink); text-wrap: balance; }
 .menu { display: grid; width: min(320px, 100%); }
 .menu a { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 2px; text-decoration: none; font: 500 15px/1 var(--sans); border-bottom: 1px solid var(--line); }
 .menu a.go { padding: 13px 18px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); margin-bottom: 6px; }
@@ -95,7 +96,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .seen .m { font: 400 12px var(--mono); color: var(--onmute); }
 
 .section { padding-block: 72px 6px; display: grid; gap: 20px; }
-.section h2 { margin: 0; font: 600 clamp(26px, 3.2vw, 40px)/1.1 var(--sans); letter-spacing: -.03em; text-wrap: balance; max-width: 26ch; }
+.section h2 { margin: 0; font: 500 clamp(28px, 3.5vw, 44px)/1.08 var(--serif); letter-spacing: -.018em; text-wrap: balance; max-width: 24ch; }
 .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px; }
 .grid3 h3 { margin: 0 0 6px; font: 600 16px/1.3 var(--sans); }
 .grid3 p { margin: 0; color: var(--mute); }
@@ -159,6 +160,35 @@ footer.site .credits { padding-block: 0 36px; color: var(--mute); font: 400 12px
   .wantrow { grid-template-columns: 1fr; }
 }
 
+/* plates: each rebuilt fort wears its builders' palette, and is drawn from its own model */
+.rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; margin-top: 6px; }
+.rcard { display: grid; grid-template-rows: auto 1fr; text-decoration: none; overflow: hidden; padding: 20px 16px 14px !important; gap: 10px; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+.rcard:hover { transform: translateY(-3px); }
+.rcard .rplan { aspect-ratio: 1 / 1; display: grid; place-items: center; color: var(--on); }
+.rcard .rplan svg, .fig .rplan svg { width: 100%; height: 100%; display: block; }
+.rcard b { font: 700 19px/1.15 var(--display); color: var(--on); }
+.rcard .s2 { font: 400 16px/1.3 var(--script); color: var(--trim2); }
+.rcard .nm { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.rcard .chips { margin-top: 8px; } .rcard .chip { border-color: color-mix(in srgb, var(--trim) 60%, transparent); color: var(--on); }
+.rcard .m { display: block; margin-top: 8px; font: 400 11px/1.4 var(--mono); color: var(--onmute); }
+.pl-ground { fill: currentColor; fill-opacity: .07; stroke: currentColor; } .pl-wall { fill: none; stroke: currentColor; stroke-linejoin: round; }
+.pl-bd { fill: currentColor; fill-opacity: .82; } .pl-water { fill: var(--trim2, currentColor); fill-opacity: .38; } .pl-rd { fill: none; stroke: currentColor; stroke-opacity: .32; } .pl-cl { fill: none; stroke: currentColor; stroke-opacity: .6; }
+.pl-t { fill: currentColor; font-family: var(--mono); font-weight: 500; }
+/* the archive strip: what was drawn then, beside what is modelled now */
+#archive { display: block; } #archive .strip { margin-top: 22px; }
+.strip { display: flex; gap: 22px; overflow-x: auto; padding: 6px max(16px, calc((100vw - 1240px) / 2 + 16px)) 18px; scroll-snap-type: x proximity; scroll-padding-left: max(16px, calc((100vw - 1240px) / 2 + 16px)); scrollbar-width: thin; }
+.fig { flex: none; margin: 0; display: grid; gap: 10px; scroll-snap-align: start; align-content: start; }
+.fig .frame { height: clamp(300px, 46vh, 460px); background: #efe7d6; border-radius: 3px; box-shadow: 0 1px 0 rgba(40,32,22,.2), 0 14px 34px -18px rgba(40,32,22,.45); overflow: hidden; }
+.fig .frame img { height: 100%; width: 100%; object-fit: cover; display: block; }
+.fig .frame.model { aspect-ratio: 1 / 1; background: var(--land); color: var(--ink); padding: 14px; box-sizing: border-box; box-shadow: inset 0 0 0 1px var(--line); }
+.fig figcaption { font: 400 12px/1.5 var(--mono); color: var(--mute); width: 0; min-width: 100%; overflow-wrap: anywhere; } .fig figcaption b { display: block; font: 500 15px/1.3 var(--serif); color: var(--ink); margin-bottom: 2px; }
+.fig figcaption a { text-underline-offset: 3px; }
+.fig .then { color: var(--faint); letter-spacing: .1em; text-transform: uppercase; font-size: 10.5px; display: block; margin-bottom: 4px; }
+
+@media (max-width: 600px) {
+  .rgrid { grid-template-columns: 1fr 1fr; gap: 10px; } .rcard { padding: 18px 10px 10px !important; } .rcard b { font-size: 15px; } .rcard .s2 { display: none; } .rcard .chip { font-size: 10px; padding: 4px 6px; } .rcard .m { display: none; }
+  .fig .frame { height: 300px; }
+}
 /* ---------- time map ---------- */
 .mapview { position: fixed; inset: 0; z-index: 40; background: var(--sea); overflow: hidden; }
 .mapview > canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
@@ -345,6 +375,18 @@ html, body { overflow-x: clip; }
     <div class="seen plate frieze" id="seen"><img id="seenImg" alt="" src="img/people/today.webp"><span class="label" style="color:var(--onmute)">Seen by</span><b id="seenWho">You, today</b><span class="s2" id="seenScript"></span><span class="m" id="seenWhere">2026</span></div>
   </section>
 
+  <section class="wrap section" id="recon">
+    <span class="label">Reconstructions</span>
+    <h2>Twelve forts rebuilt by hand, each at the dated periods its sources allow.</h2>
+    <div class="rgrid" id="wonders"></div>
+  </section>
+
+  <section class="section" id="archive">
+    <div class="wrap" style="display:grid;gap:20px"><span class="label">From the record</span>
+    <h2>Each model starts from what was drawn and measured at the time.</h2></div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Historic plans and views beside the present models"></div>
+  </section>
+
   <section class="wrap section" id="survey">
     <div class="sechead"><span class="label">State of the survey <i id="asOf"></i></span>
       <div class="scope" role="tablist" aria-label="Scope"><button role="tab" aria-selected="true" data-scope="world">World</button><button role="tab" aria-selected="false" data-scope="india">India</button></div></div>
@@ -369,12 +411,6 @@ html, body { overflow-x: clip; }
       <li>Images and textures are public domain only. Wikipedia is linked, never copied.</li>
     </ol>
     <p class="more"><a href="https://github.com/mbaliga/forts.world/blob/main/docs/fort-fidelity/STANDARD.md" target="_blank" rel="noopener">The reconstruction standard</a> <span>/</span> <a href="https://github.com/mbaliga/forts.world/blob/main/docs/fort-fidelity/WORKFLOW.md" target="_blank" rel="noopener">The workflow</a> <span>/</span> <a href="https://github.com/mbaliga/forts.world/tree/main/docs/research" target="_blank" rel="noopener">Research passes</a></p>
-  </section>
-
-  <section class="wrap section" id="recon">
-    <span class="label">Reconstructions</span>
-    <h2>Forts rebuilt by hand, each at the dated periods its sources allow.</h2>
-    <div class="wonders" id="wonders"></div>
   </section>
 
   <section class="wrap section" id="log">
@@ -408,7 +444,7 @@ html, body { overflow-x: clip; }
   <footer class="site">
     <div class="wrap cols">
       <div><h4>The record</h4><ul><li><a href="#map">Time map</a></li><li><a href="/wiki/">Register</a></li><li><a href="/atlas/">Atlas of every site</a></li><li><a href="/search/">Fort search</a></li><li><a href="/ten-forts.html" target="_blank" rel="noopener">Walk a fort</a></li></ul></div>
-      <div><h4>The programme</h4><ul><li><a href="#survey">State of the survey</a></li><li><a href="#method">Method</a></li><li><a href="#log">Field log</a></li><li><a href="#wanted">Records wanted</a></li></ul></div>
+      <div><h4>The programme</h4><ul><li><a href="#archive">From the record</a></li><li><a href="#survey">State of the survey</a></li><li><a href="#method">Method</a></li><li><a href="#log">Field log</a></li><li><a href="#wanted">Records wanted</a></li></ul></div>
       <div><h4>Open source</h4><ul><li><a href="https://github.com/mbaliga/forts.world" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://github.com/mbaliga/forts.world/blob/main/LICENSES.md" target="_blank" rel="noopener">Licences</a></li><li><a href="https://github.com/mbaliga/forts.world/blob/main/NOTICE" target="_blank" rel="noopener">Attribution</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:feedback@forts.world">feedback@forts.world</a></li><li><a href="mailto:sales@forts.world">sales@forts.world</a></li><li><a href="#support">Sustaining the work</a></li></ul></div>
     </div>
@@ -952,7 +988,32 @@ async function load() {
 
 // ---------- landing ----------
 const hero = new Lens(document.getElementById('heroMap'), { tilt: .82 });
-document.getElementById('wonders').innerHTML = RECON.map(([n, , , m, id, , sc]) => `<a class="wonder" ${id ? `href="${SITE}/ten-forts.html?fort=${id}" target="_blank" rel="noopener"` : 'href="#map"'}><span class="n">${n}<small>${sc}</small></span><span class="chips">${m.map((x) => `<span class="chip">${x[0]}</span>`).join('')}${id ? '' : '<span class="chip">in progress</span>'}</span></a>`).join('');
+// a plan plate: the fort as its model holds it, with a scale bar and north, in the ink of whatever it sits on
+function planSVG(p) {
+  const [x0, y0, x1, y1] = p.b, w = x1 - x0, h = y1 - y0, S = Math.max(w, h), u = S / 260, pad = S * .02;
+  const bar = [25, 50, 100, 200, 250, 500, 1000, 2000].reduce((a, v) => (v <= S / 3.2 ? v : a), 25), bx = x0 + pad * 2, by = y1 - pad * 2;
+  const L = (cls, d, sw) => d ? `<path class="${cls}" d="${d}"${sw ? ` stroke-width="${(sw * u).toFixed(2)}"` : ''}/>` : '';
+  return `<svg viewBox="${x0 - pad} ${y0 - pad} ${w + pad * 2} ${h + pad * 2}" role="img" aria-label="Plan as modelled">${L('pl-water', p.wa)}${L('pl-ground', p.o, 1.1)}${L('pl-rd', p.rd, .55)}${L('pl-cl', p.cl, .8)}${L('pl-bd', p.bd)}${L('pl-wall', p.w, 2)}
+  <path class="pl-wall" stroke-width="${(1 * u).toFixed(2)}" d="M${bx} ${by - 3 * u}V${by}H${bx + bar}V${by - 3 * u}"/><text class="pl-t" font-size="${(8 * u).toFixed(1)}" x="${bx + bar + 4 * u}" y="${by}">${bar >= 1000 ? bar / 1000 + ' km' : bar + ' m'}</text>
+  <path class="pl-bd" d="M${x1 - pad * 3} ${y0 + pad * 2}l${4 * u} ${12 * u}h${-8 * u}z"/><text class="pl-t" font-size="${(8 * u).toFixed(1)}" text-anchor="middle" x="${x1 - pad * 3}" y="${y0 + pad * 2 + 22 * u}">N</text></svg>`;
+}
+const reconId = (n) => n.toLowerCase().replace(/[^a-z]+/g, '-');
+function paintRecon(PL = {}) {
+  const el = document.getElementById('wonders');
+  el.innerHTML = RECON.map(([n, , , m, id, cult, sc]) => { const p = PL[reconId(n)];
+    return `<a class="rcard plate frieze" data-cult="${cult}" ${id ? `href="${SITE}/ten-forts.html?fort=${id}" target="_blank" rel="noopener"` : `href="/wiki/#/site/${reconId(n)}"`}><div class="rplan">${p ? planSVG(p) : '<span class="m">No plan traced yet</span>'}</div><div><div class="nm"><b>${n}</b><span class="s2">${sc}</span></div><span class="chips">${m.map((x) => `<span class="chip">${x[0]}</span>`).join('')}</span><span class="m">${id ? 'Walk it' : 'In progress'}${p ? ' / plan as modelled' : ''}</span></div></a>`; }).join('');
+  el.querySelectorAll('.rcard').forEach((c) => applyCulture(c.dataset.cult, c));
+}
+paintRecon();
+Promise.all([fetch(DATA + 'plans.json').then((r) => r.json()).catch(() => ({})), fetch('img/archive/index.json').then((r) => r.json()).catch(() => [])]).then(([PL, AR]) => {
+  paintRecon(PL);
+  const order = ['gwalior-4', 'gwalior-1', 'murud-janjira-1', 'sindhudurg-1', 'galle-1', 'hampi-q26732-1', 'gwalior-3', 'chittorgarh-1'], by = new Map(AR.map((a) => [a.f.replace('.webp', ''), a]));
+  const names = Object.fromEntries(RECON.map((r) => [reconId(r[0]), r[0]])); let h = '', last = '';
+  const model = (site) => PL[site] ? `<figure class="fig"><div class="frame model rplan">${planSVG(PL[site])}</div><figcaption><span class="then">Now / as modelled</span><b>${names[site] || site}</b>Drawn from the model: mapped outline, walls, buildings and water. No heights or gates are added that a source does not give. <a href="/wiki/#/site/${site}">Its page in the register</a></figcaption></figure>` : '';
+  for (const k of order) { const a = by.get(k); if (!a) continue; if (last && last !== a.site) h += model(last); last = a.site;
+    h += `<figure class="fig"><div class="frame" style="aspect-ratio:${a.w}/${a.h}"><img loading="lazy" src="img/archive/${a.f}" width="${a.w}" height="${a.h}" alt="${a.title.replace(/"/g, '&quot;')}"></div><figcaption><span class="then">${a.year ? a.year + ' / ' : ''}${a.role}</span><b>${a.title}</b>${[a.author !== 'Unknown' ? a.author : '', a.holder].filter(Boolean).join(' / ')}<br><a href="${a.page}" target="_blank" rel="noopener">${a.licence}, Wikimedia Commons</a></figcaption></figure>`; }
+  h += model(last); const st = document.getElementById('strip'); if (h) st.innerHTML = h; else document.getElementById('archive').hidden = true;
+});
 // ---------- the survey, the field log and the wanted list: all read from data/survey.json (built from the ledger) ----------
 const CLASSES = [['plan', 'Traced from a plan', 'Walls, gates and buildings placed from a survey drawing or a historic plan.'],
   ['curated', 'Researched by hand', 'A sourced outline, dated periods and a written research pass.'],

@@ -50,3 +50,5 @@ These were part of the earlier IN-RTS experiment and stay there. Do not add them
 - Record the licence of every new image or dataset where it is stored (`manifest.json` for plans) and add a row above.
 
 `data/wiki-entities/`: people, powers, events, structures and objects tied to register sites, read from Wikidata (CC0) by `tools/wiki/fetch-entities.mjs`. Labels, descriptions, dates and statements only; images are kept as Commons file names (link targets), never as pixels.
+
+`web/home/img/archive/`: reduced web copies of the plans and views in `data/plans` whose manifest records Public domain, No restrictions or CC0 (`tools/world/build-archive.py`); each keeps its author, holder and Commons page in `index.json` and is credited where shown. Fonts: Newsreader (SIL OFL 1.1), loaded from Google Fonts.

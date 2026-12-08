@@ -7,12 +7,12 @@
 <meta name="description" content="A wiki of forts and historical sites: what is known about each, what the 3D model contains, and where every fact comes from.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Geist+Mono:wght@400;500&display=swap">
 <style>
 /* tokens and chrome copied from web/home/index.html so the two pages read as one site */
 :root {
-  --paper: #f3f3f0; --sea: #e7eae9; --land: #fafaf8; --coast: rgba(22,25,26,.28); --ink: #16191a; --mute: #5d6669; --faint: #9aa2a4;
-  --line: rgba(22,25,26,.12); --glass: rgba(250,250,248,.72); --dot: rgba(22,25,26,.62);
+  --paper: #f4f0e7; --sea: #e9e6dc; --land: #fbf8f1; --coast: rgba(40,32,22,.3); --ink: #1d1a15; --mute: #675f52; --faint: #a39a8a; --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --line: rgba(40,32,22,.14); --glass: rgba(250,250,248,.72); --dot: rgba(22,25,26,.62);
   --sans: "Geist", "Helvetica Neue", Arial, system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
   color-scheme: light;
@@ -53,8 +53,8 @@ footer.site .credits { padding-block: 0 36px; color: var(--mute); font: 400 12px
 
 /* ---------- wiki ---------- */
 main { padding-block: 36px 0; min-height: 70vh; }
-h1 { margin: 0; font: 600 clamp(30px, 4.6vw, 54px)/1.05 var(--sans); letter-spacing: -.035em; text-wrap: balance; }
-h2 { margin: 44px 0 14px; font: 600 clamp(20px, 2.2vw, 26px)/1.15 var(--sans); letter-spacing: -.02em; }
+h1 { margin: 0; font: 500 clamp(34px, 5vw, 60px)/1.03 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
+h2 { margin: 44px 0 14px; font: 500 clamp(23px, 2.5vw, 30px)/1.15 var(--serif); letter-spacing: -.012em; }
 h3 { margin: 22px 0 6px; font: 600 15px/1.3 var(--sans); }
 p { margin: 0 0 12px; max-width: 68ch; } .mute { color: var(--mute); } .faint { color: var(--faint); } .mono { font-family: var(--mono); }
 .crumbs { font: 400 12px var(--mono); color: var(--mute); margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 4px 8px; }
@@ -143,6 +143,21 @@ svg.map circle.me2 { fill: var(--ink); }
 .trow b { font-weight: 500; } .trow .nat { font-weight: 400; color: var(--mute); margin-left: 6px; } .trow small { grid-column: 2 / -1; color: var(--mute); font-size: 13px; }
 .trow:hover b { text-decoration: underline; text-underline-offset: 3px; } .trow i { font-style: normal; color: var(--faint); }
 @media (max-width: 600px) { .thing, .trow { grid-template-columns: 1fr auto; } .thing .rel, .trow .when { grid-column: 1 / -1; } .thing small, .trow small { grid-column: 1 / -1; } }
+.pl-ground { fill: currentColor; fill-opacity: .07; stroke: currentColor; } .pl-wall { fill: none; stroke: currentColor; stroke-linejoin: round; }
+.pl-bd { fill: currentColor; fill-opacity: .82; } .pl-water { fill: #6f93a0; fill-opacity: .4; } .pl-rd { fill: none; stroke: currentColor; stroke-opacity: .3; } .pl-cl { fill: none; stroke: currentColor; stroke-opacity: .6; }
+.pl-t { fill: currentColor; font-family: var(--mono); font-weight: 500; }
+.strip { display: flex; gap: 22px; overflow-x: auto; padding: 4px 0 16px; margin-top: 26px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.fig { flex: none; margin: 0; display: grid; gap: 10px; scroll-snap-align: start; align-content: start; }
+.fig .frame { height: clamp(260px, 42vh, 420px); background: #efe7d6; border-radius: 3px; box-shadow: 0 1px 0 rgba(40,32,22,.2), 0 14px 34px -18px rgba(40,32,22,.45); overflow: hidden; }
+.fig .frame img { height: 100%; width: 100%; object-fit: cover; display: block; }
+.fig .frame.model { aspect-ratio: 1 / 1; background: var(--land); color: var(--ink); padding: 14px; box-sizing: border-box; box-shadow: inset 0 0 0 1px var(--line); }
+.fig .frame.model svg { width: 100%; height: 100%; display: block; }
+.fig figcaption { font: 400 12px/1.5 var(--mono); color: var(--mute); width: 0; min-width: 100%; overflow-wrap: anywhere; } .fig figcaption b { display: block; font: 500 15px/1.3 var(--serif); color: var(--ink); margin-bottom: 2px; }
+.fig .then { color: var(--faint); letter-spacing: .1em; text-transform: uppercase; font-size: 10.5px; display: block; margin-bottom: 4px; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 22px 18px; }
+.pcard { text-decoration: none; display: grid; gap: 8px; min-width: 0; align-content: start; } .pcard .pp { aspect-ratio: 1 / 1; background: var(--land); box-shadow: inset 0 0 0 1px var(--line); border-radius: 3px; padding: 10px; box-sizing: border-box; color: var(--ink); overflow: hidden; min-width: 0; transition: box-shadow .3s ease; }
+.pcard:hover .pp { box-shadow: inset 0 0 0 1px var(--ink); } .pcard .pp svg { width: 100%; height: 100%; display: block; }
+.pcard b { font: 500 16px/1.2 var(--serif); } .pcard small { display: block; color: var(--mute); font-size: 13px; }
 .empty { padding: 18px 0; color: var(--mute); }
 .srcs td:first-child { overflow-wrap: anywhere; }
 .nt { font-size: 13.5px; color: var(--mute); max-width: 74ch; }
@@ -273,7 +288,8 @@ async function viewHome() {
   <p class="sub">${nf(m.total)} sites in ${m.countries.length} countries. Each page says what is known, what the 3D model contains, and where every fact comes from. We do not copy Wikipedia; we link it.</p>
   <div style="margin-top:26px">${searchHTML()}</div>
   <h2>Featured</h2><p class="mute">The twelve forts rebuilt by hand, and the world's twenty most acclaimed, each with a richer page.</p>
-  <div class="rows">${[...reb, ...top].map(fl).join('')}</div>
+  <div class="pgrid">${reb.map((f) => `<a class="pcard" href="#/site/${encodeURIComponent(f.id)}"><div class="pp">${f.pl ? planSVG(f.pl) : ''}</div><div><b>${esc(f.n)}</b>${f.nat ? `<small>${esc(f.nat)}</small>` : ''}</div></a>`).join('')}</div>
+  <div class="rows" style="margin-top:26px">${top.map(fl).join('')}</div>
   ${(m.ent || []).length ? `<h2>People, powers and events</h2><p class="mute">Founders, rulers, dynasties, sieges, structures and finds, each tied to a site by a recorded statement.</p><div class="rows">${(() => { const t = {}; for (const c of m.ent) for (const [k, n] of Object.entries(c.count)) t[k] = (t[k] || 0) + n; return Object.entries(KINDS).filter(([k]) => t[k]).map(([k, v]) => `<a class="row" href="#/${v[1]}"><b>${v[0]}</b><span>${nf(t[k])}</span></a>`).join('') + '<a class="row" href="#/rulers"><b>Rulers and office-holders</b><span></span></a>'; })()}</div>` : ''}
   <h2>Countries</h2>
   <div class="rows">${m.countries.slice(0, 24).map((c) => `<a class="row" href="#/country/${c.slug}"><b>${esc(c.name)}</b><span>${nf(c.n)}</span></a>`).join('')}</div>
@@ -386,8 +402,10 @@ async function viewSite(id) {
   for (const p of s.ra || []) srows.push(['Research pass: ' + p.t, 'Apache-2.0', 'https://github.com/mbaliga/forts.world/blob/main/docs/research/' + p.f]);
   const sources = `<table class="srcs"><thead><tr><th>Source</th><th>Licence</th><th>Link</th></tr></thead><tbody>${srows.map(([t, l, u]) => `<tr><td>${esc(t)}</td><td class="num">${esc(l)}</td><td>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">link</a>` : ''}</td></tr>`).join('')}</tbody></table>`;
   const otags = s.ot ? Object.entries(s.ot).map(([k, v]) => `<tr><td class="num">${esc(k)}</td><td>${esc(v)}</td></tr>`).join('') : '';
+  const plates = s.pl || s.ar ? `<div class="strip">${s.pl ? `<figure class="fig"><div class="frame model">${planSVG(s.pl)}</div><figcaption><span class="then">Now / as modelled</span><b>Plan held in the model</b>Outline, walls, buildings and water as traced. Heights and gates without a source are not drawn.</figcaption></figure>` : ''}${(s.ar || []).map((a) => `<figure class="fig"><div class="frame" style="aspect-ratio:${a.w}/${a.h}"><a href="/img/archive/${a.f}" target="_blank" rel="noopener"><img loading="lazy" src="/img/archive/${a.f}" width="${a.w}" height="${a.h}" alt="${esc(a.title)}"></a></div><figcaption><span class="then">${a.year ? esc(a.year) + ' / ' : ''}${esc(a.role)}</span><b>${esc(a.title)}</b>${esc([a.author !== 'Unknown' ? a.author : '', a.holder].filter(Boolean).join(' / '))}<br>${link(a.page, a.licence + ', Wikimedia Commons')}</figcaption></figure>`).join('')}</div>` : '';
   $app.innerHTML = `<div class="crumbs"><a href="#/">Register</a> / <a href="#/country/${slug}">${esc(cname)}</a>${s.ad ? ' / <span>' + esc(s.ad) + '</span>' : ''}</div>
   <h1>${esc(s.n)}</h1>${s.nat && s.nat !== s.n ? `<div class="native">${esc(s.nat)}</div>` : ''}<div class="chips">${chips}</div><div class="actions">${actions}</div>
+  ${plates}
   <div class="two"><div><h2>Identity</h2><dl class="facts">${facts}</dl>${des.length ? `<h2>Designations</h2><ul style="margin:0;padding-left:18px">${des.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}</div>
   <div><h2>Location</h2><div id="mp"></div></div></div>
   <h2>Evidence and the 3D model</h2>${model}${eras}
@@ -397,6 +415,14 @@ async function viewSite(id) {
   <p class="cap" style="margin-top:14px">Sources are listed because every fact on this page is copied from one of them. Map data © OpenStreetMap contributors (ODbL); Wikidata is CC0; our text is Apache-2.0.</p>`;
   mapHTML(s, data).then((h) => { const el = document.getElementById('mp'); if (el) el.innerHTML = h; });
   siteThings(s).then((h) => { const el = document.getElementById('things'); if (el) el.innerHTML = h; }).catch(() => {});
+}
+function planSVG(p) {
+  const [x0, y0, x1, y1] = p.b, w = x1 - x0, h = y1 - y0, S = Math.max(w, h), u = S / 260, pad = S * .02;
+  const bar = [25, 50, 100, 200, 250, 500, 1000, 2000].reduce((a, v) => (v <= S / 3.2 ? v : a), 25), bx = x0 + pad * 2, by = y1 - pad * 2;
+  const L = (cls, d, sw) => d ? `<path class="${cls}" d="${d}"${sw ? ` stroke-width="${(sw * u).toFixed(2)}"` : ''}/>` : '';
+  return `<svg viewBox="${x0 - pad} ${y0 - pad} ${w + pad * 2} ${h + pad * 2}" role="img" aria-label="Plan as modelled">${L('pl-water', p.wa)}${L('pl-ground', p.o, 1.1)}${L('pl-rd', p.rd, .55)}${L('pl-cl', p.cl, .8)}${L('pl-bd', p.bd)}${L('pl-wall', p.w, 2)}
+  <path class="pl-wall" stroke-width="${(1 * u).toFixed(2)}" d="M${bx} ${by - 3 * u}V${by}H${bx + bar}V${by - 3 * u}"/><text class="pl-t" font-size="${(8 * u).toFixed(1)}" x="${bx + bar + 4 * u}" y="${by}">${bar >= 1000 ? bar / 1000 + ' km' : bar + ' m'}</text>
+  <path class="pl-bd" d="M${x1 - pad * 3} ${y0 + pad * 2}l${4 * u} ${12 * u}h${-8 * u}z"/><text class="pl-t" font-size="${(8 * u).toFixed(1)}" text-anchor="middle" x="${x1 - pad * 3}" y="${y0 + pad * 2 + 22 * u}">N</text></svg>`;
 }
 // ---------- people, powers, events, objects: Wikidata statements only (data/e/<CC>.json) ----------
 const ENT = new Map();
