@@ -20,3 +20,7 @@ A plan with the wall circuit, Teen Darwaza, Char Darwaza, granaries and the Pava
 - OpenStreetMap contributors (ODbL), fetched by the fetch-geometry Action.
 - Terrarium terrain tiles per AWS Open Data.
 - Wikimedia Commons search results in `data/plans/search/panhala.json` (candidates only; licences not yet verified).
+
+
+## Addendum 2026-12-10 (evidence attempt, no constructed layer)
+Wikipedia could not be fetched this run (permission not granted to the unattended fetch); the Maharashtra Tourism page was read only through a model-extracted summary, so its facts are unverified. It gives: a 12th-century Shilahara foundation, later Yadava, Bahmani, Adil Shahi (bastions, underground water) and Maratha use, a circumference of 14 km, and names Teen Darwaza, Sajja Kothi, Andhar Bavadi (a three-storey well) and Ambarkhana. No wall height, thickness, gate or bastion position was found. A constructed layer would be invention, so none is drawn. Missing: ASI or survey plan, wall heights, gate and bastion positions, a verbatim Wikipedia or Gazetteer text.

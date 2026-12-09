@@ -19,3 +19,7 @@ Any plan or survey with the machis, gates, temple and cisterns; an OSM outline; 
 ## Sources
 - OpenStreetMap contributors (ODbL), fetched by the fetch-geometry Action.
 - Terrarium terrain tiles per AWS Open Data.
+
+
+## Addendum 2026-12-10 (evidence attempt, no constructed layer)
+Wikipedia could not be fetched this run; the Maharashtra Tourism page was read only through a model-extracted summary (unverified). It gives: elevation 1,403 m, Shivaji's capture in 1646, Mughal control 1665 to 1670, and names Bini Darwaza, Kothi Darwaza, Zunjar Machi, Budhla Machi and a Menghai temple. No wall, gate or bastion dimensions or positions. No constructed layer is drawn. Missing: a fort plan (the Maratha-fort trekking maps are not open-licence), wall heights, gate positions, a verbatim source.
