@@ -23,3 +23,6 @@ A survey plan dated by phase (Mughal, Sikh, British) to place the Alamgiri and M
 
 ## Addendum 2026-12-09 (written descriptions)
 Written text read 2026-12-09 (Wikiwand mirror https://mobileapps.wikiwand.com/en/Lahore_Fort, Britannica https://britannica.com/topic/Lahore-Fort): site over 20 ha, 21 monuments; 11th-century mud fort; Akbar 1566 brick and red sandstone; Shah Jahan Shish Mahal, Naulakha, marble mosque; Alamgiri Gate by Aurangzeb facing Badshahi Mosque; Elephant Gate to private quarters; Ranjit Singh additions; East India Company from 1849. Missing: wall height/thickness, Masti Gate and tower positions, a phase plan. No constructed layer built.
+
+## Addendum 2026-12-11 (constructed layer)
+Sources read via web-fetch (secondary): Madain Project, Archnet site 2746, Britannica, Wikiwand. Documented: Akbar 1566 brick-masonry rebuild over the 11th-century mud fort; Masti Gate = Bab Akbari on the east flank; Alamgiri Gate at the west end by Aurangzeb (about 1674, heading label only) with fluted bastions and domed pavilions. Not stated anywhere: wall height, thickness, bastion count. Drawn (schematic, tinted): rampart 12 m assumed on the OSM outline, gate cut + tower pair at the Masti node, Alamgiri gate + towers at an assumed point on the west edge. Archnet's 365 x 304 m disagrees with the OSM outline (about 538 x 491 m); unresolved.
