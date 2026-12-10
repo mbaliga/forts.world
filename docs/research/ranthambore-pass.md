@@ -23,3 +23,6 @@ A plan naming the gates (Navlakha, Hathi Pol, Ganesh Pol, Andheri), the Hammir M
 
 ## Addendum 2026-12-09 (written descriptions)
 Written text read 2026-12-09 (Wikiwand mirror https://wikiwand.com/en/Ranthambore_Fort; ASI form https://ignca.gov.in/asi_reports/rjsmp_047.pdf): 944 founding, 700 ft above plain, 102 ha; 1192 Ghurid, 1226 Iltutmish, 1301 Alauddin Khalji, Akbar 1568 (page, citation needed); Jaipur 17th c.; Suraj Pol faces south, 16th c. (ASI form; its coordinates are garbled and differ from Wikipedia). Missing: rampart length/height, other gates, bastions. No constructed layer built.
+
+## Addendum 2026-12-11 (constructed layer)
+Read (secondary): UNESCO/ICOMOS nomination document 153036, Tutorialspoint architecture page, Wikiwand. Documented: circumference wall 5.4 km (OSM wall 5.67 km), fort area 102 ha, loopholed walls, four gates named by UNESCO (Naulakha, Hathi, Ganesh, Andheri) vs seven by Tutorialspoint (adds Delhi, Satpol, Suraj); Alauddin Khalji took it in 1301; Akbar 1568/1569. Not stated: wall height, thickness, tower positions. Wikipedia fetch timed out. Drawn schematic: 9 m rampart (assumed), two gate openings with tower pairs at OSM city_gate nodes. Not drawn: palaces, Battis Khamba, tanks, gate names.
