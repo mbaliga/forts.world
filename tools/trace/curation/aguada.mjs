@@ -32,6 +32,15 @@ export default function curate(T, h) {
   carryOver(T, '1864', [...fabric, 'building-4'], { note: 'present mapped line assumed unchanged since 1864; no earlier plan was found',
     modify: { 'building-4': { ev: 'mapped', conf: 0.75, name: 'Old lighthouse tower · mapped footprint, 1864 date contested', note: 'footprint is the present mapped ruin; the lighthouse is dated 1864 by DGLL, Wikipedia and The Goan, while ASI calls the date unknown' } } });
 
+
+  // Constructed layer (schematic): only the rampart, on the mapped outline. The sources conflict on plan form (square with three bastions and a gate at the fourth corner per The Goan and Gomantak Times; star-shaped per ASI), so no bastion or gate is drawn.
+  const AO = h.byId('outline');
+  T.constructed = [
+    { id: 'c-wall', kind: 'wall', path: AO.poly, closed: true, thick: 4, merlon: true, src: 'inferred', ev: 'schematic', conf: 0.1, eras: ['1612', '1864'], h: { v: 8, src: 'inferred', note: 'no rampart height is documented; 8 m is an assumed laterite curtain height, deeper ditch (5.2 m, ASI) not included' },
+      name: 'Citadel rampart on the mapped outline · schematic, 8 m assumed', basis: 'ASI Goa Circle and The Goan (secondary): the upper fort was completed in 1612 as a laterite citadel above a dry moat on three sides. The mapped outline (OSM relation 6411420) covers only about 12,500 m2 of the roughly 95,768 m2 ASI gives, so this rampart is a partial, assumed line.' },
+  ];
+
+  for (const id of ['sea-0', 'wall-21']) { const m = h.byId(id); if (m) { m.unreachableOk = true; m.unreachableNote = 'the point falls where the closed schematic rampart of the constructed view blocks the way; in the plain views it can be reached.'; } }
   T.eras = [
     { id: '1612', year: 1612, label: 'Fortaleza Real completed', short: '1612', lens: 'none',
       summary: 'The upper fort has just been finished above the Mandovi mouth, after the Dutch attack of 1604.',
