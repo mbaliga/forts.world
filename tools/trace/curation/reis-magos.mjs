@@ -2,6 +2,7 @@
 // The hand level (src/levels/reis-magos-hand.js) is kept; its provisional stair, pavilions, gate and church mass are NOT carried here
 // because they are invented placements. Only mapped lines and documented dates are drawn.
 import { carryOver } from './_common.mjs';
+// Constructed layer (2026-12-14): a minimal schematic rampart on the mapped wall line only; see the ERAS comment below.
 
 export const TIER = 'T1';
 export const STATUS = 'outline+walls';
@@ -23,6 +24,14 @@ export default function curate(T, h) {
   carryOver(T, '1707', [...base, 'building-8'], { note: 'present mapped line assumed unchanged since 1707; no earlier plan was found',
     modify: { 'building-8': { name: 'Reis Magos Church · footprint carried back, inferred (church dated 1550 by Wikipedia; the present building\'s date is not established)' } } });
 
+  // Constructed layer (schematic, minimal). Basis: Wikipedia "Reis Magos" and goa.gov.in: "sturdy laterite walls studded with typically Portuguese turrets", 33 guns, one bastion.
+  // No wall height, thickness, turret count or position is given by either source, so only the wall is drawn, on the mapped perimeter wall line (OSM way 194550880); no turret, bastion, gate or gun is placed.
+  const W = h.byId('outline-wall'), RS = 'Wikipedia "Reis Magos" and Goa Government forts page (secondary, read 2026-12-14)';
+  T.constructed = [
+    { id: 'c-wall', kind: 'wall', path: W.path, closed: true, thick: 2.5, merlon: true, src: 'inferred', ev: 'schematic', conf: 0.1, eras: ['1551', '1707'], replaces: ['outline-wall'], h: { v: 6, src: 'inferred', note: 'no height is given by any source read; 6 m is an assumed curtain height for a small laterite river fort, lower than the 7 m used for the larger sea fort at Korlai' },
+      name: 'Perimeter wall on the mapped line · schematic, 6 m assumed', basis: `${RS}: the fort is surrounded by sturdy laterite walls with Portuguese turrets. The wall is drawn on the mapped perimeter wall line (OSM way 194550880), the only wall geometry; its true course, thickness and height are not documented. Turrets, the single bastion, gate and 33 guns are not drawn: no count or position is given.` },
+  ];
+  for (const id of ['building-8']) { const m = h.byId(id); if (m) { m.unreachableOk = true; m.unreachableNote = 'the closed schematic rampart of the constructed view may enclose or block this point; in the plain views it can be reached.'; } }
   T.eras = [
     { id: '1551', year: 1551, label: 'Fort of 1551', short: '1551', lens: 'none',
       summary: 'The Portuguese fort has just been raised to guard the narrowest point of the Mandovi mouth.',
