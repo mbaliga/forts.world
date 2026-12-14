@@ -28,3 +28,6 @@ Alpha-U batch, 2026-11-14. Site id `arnala-fort-q3778583`. Tier reached **T1** (
 - [Wikipedia: Arnala Fort](https://en.wikipedia.org/wiki/Arnala_Fort) (read 2026-11-14)
 - [OSM relation 6538186](https://www.openstreetmap.org/relation/6538186), [way 122375460](https://www.openstreetmap.org/way/122375460), [way 22825793](https://www.openstreetmap.org/way/22825793)
 - OpenStreetMap contributors (ODbL); Terrarium terrain tiles per AWS Open Data.
+
+## Addendum 2026-12-15 (evidence attempt, no constructed layer)
+Wikipedia (Arnala fort, stored copy) read through a fetch agent. Stated: 10 bastions with one standing (none named or placed); main entrance faces approximately north; roughly 3 m wide path along the outer walls; octagonal freshwater reservoir inside; Portuguese Martello tower at the west end and a second ~550 m south; rebuilt 1737 on Bajirao I's order. No wall height, thickness, bastion position or Maratha-fort dimensions. A schematic wall or bastion ring would be invention, so none is drawn. Missing: ASI or survey plan, wall heights, bastion positions, gate position on the outline.

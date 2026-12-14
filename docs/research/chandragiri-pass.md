@@ -42,3 +42,6 @@ OpenStreetMap contributors (ODbL); Terrarium terrain tiles per AWS Open Data; pa
 
 ## Earlier passes
 `docs/research/chandragiri-pass.md` previously held the Kasaragod (Kerala) Chandragiri note (id `chandragiri-fort-q3520635`, T1, 2026-11-14: OSM way 799197980, 204 x 237 m outline, 17th-century Keladi Nayaka fort, laterite walls, eight bastions, no plan). It concerns a different fort and is summarised here only so it is not lost; its full text is in git history and the Kerala curation file is unchanged.
+
+## Addendum 2026-12-15 (identity warning)
+The ledger row chandragiri-fort-q3520635 is the Kerala fort (Kasaragod). The Wikipedia page "Chandragiri Fort, Andhra Pradesh" is a different fort and its facts (Raja Mahal, Vijayanagara dates) must not be applied to this row. No Kerala-fort source with heights was read; no constructed layer drawn.
