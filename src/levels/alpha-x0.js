@@ -11,4 +11,5 @@ import sigiriyaT1 from './sigiriya-t1.js';
 import derawarT1 from './derawar-t1.js';
 import allahabadT1 from './allahabad-fort-t1.js';
 import tornaT1 from './torna-t1.js';
-export default [derawarT1, allahabadT1, tornaT1, sigiriyaT1, lahoreT1, ranthamboreT1, galleT1, mehrangarhT1, tughlaqabadT1, panhalaT1, velloreT1];
+import attockT1 from './attock-t1.js';
+export default [attockT1, derawarT1, allahabadT1, tornaT1, sigiriyaT1, lahoreT1, ranthamboreT1, galleT1, mehrangarhT1, tughlaqabadT1, panhalaT1, velloreT1];
