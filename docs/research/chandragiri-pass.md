@@ -45,3 +45,8 @@ OpenStreetMap contributors (ODbL); Terrarium terrain tiles per AWS Open Data; pa
 
 ## Addendum 2026-12-15 (identity warning)
 The ledger row chandragiri-fort-q3520635 is the Kerala fort (Kasaragod). The Wikipedia page "Chandragiri Fort, Andhra Pradesh" is a different fort and its facts (Raja Mahal, Vijayanagara dates) must not be applied to this row. No Kerala-fort source with heights was read; no constructed layer drawn.
+
+## Constructed layer (2026-12-18, schematic)
+Sources read (secondary): Wikipedia "Chandragiri Fort, Kerala", ancient-history-sites.com, Kerala Tourism. Documented: built 17th c. by Shivappa Nayak; laterite walls, some cannon-damaged; boundary about 7.76 acres; eight bastions (round per Kerala Tourism) with gun holes, main one facing north; entrances east and west leading into a trench that surrounds the fort on three sides; tunnel at the north-east corner (Kerala Tourism puts it only "inside"); barracks. None gives a wall height, thickness or any dimension.
+Drawn (eras nayak and today, `~built`): a 6 m rampart (assumed) on the mapped outline; eight bastions at regular spacing with the main one on the northernmost vertex (8 m assumed; positions otherwise not evidence); east and west openings at assumed edge midpoints.
+Not drawn: the trench, the tunnel, barracks and interior ruins, gun holes, wall thickness, any later (Tipu/British) phase (no dates on the pages read).

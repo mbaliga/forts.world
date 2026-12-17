@@ -24,3 +24,8 @@ Alpha-U batch, 2026-11-14. Site id `madikeri-fort-q6727744`. Tier reached **T1**
 - [Wikipedia: Madikeri Fort](https://en.wikipedia.org/wiki/Madikeri_Fort) (read 2026-11-14)
 - [OSM relation 6432140](https://www.openstreetmap.org/relation/6432140)
 - OpenStreetMap contributors (ODbL); Terrarium terrain tiles per AWS Open Data.
+
+## Constructed layer (2026-12-18, schematic)
+Sources read (secondary): Wikipedia "Madikeri Fort", ancient-history-sites.com, Onmanorama. Documented: built second half of 17th c. by Mudduraja; rebuilt in granite by Tipu Sultan (renamed Jaffarabad); Dodda Vira Rajendra took it 1790; palace renovated 1812-14; British additions 1834; St Mark's Church 1859 in the south-east corner; two stone elephants at the north-east entry. No wall height, thickness, bastion, moat or gate count is given anywhere (Onmanorama adds only "granite and mud").
+Drawn (eras 1812 and today, `~built`): a 6 m rampart (assumed) on the mapped outline; one opening at the north-east-most outline vertex (assumed position for the "north-east entry").
+Not drawn: bastions, any other gate, moat, the palace footprint, the elephant statues, the Omkareshwara temple wall as fortification, wall thickness; Mudduraja-era (pre-Tipu) form unknown.
