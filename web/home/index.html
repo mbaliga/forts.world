@@ -3,6 +3,7 @@
 <title>forts.world: an open survey of the world's fortifications</title>
 <meta name="description" content="An open survey of the world's fortifications: where each stands, what survives, and how much the evidence lets us rebuild. Documented and conjectural reconstruction kept apart, with sources.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<script src="/shared/site.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Geist+Mono:wght@400;500&family=Cinzel:wght@600;700&family=Marcellus&family=Amiri:wght@400;700&family=Cormorant+SC:wght@500;700&family=Rozha+One&family=Tiro+Devanagari+Hindi&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+Brahmi&family=Noto+Serif+Tamil:wght@500&display=swap">
@@ -343,41 +344,60 @@ html, body { overflow-x: clip; }
   .mbottom canvas { height: 46px; } .year { font-size: 22px; } .play { width: 32px; height: 32px; } .drop { width: 36px; height: 36px; }
 }
 </style>
+<link rel="stylesheet" href="/shared/site.css">
+<style>
+/* Night additions for the home page */
+.hero .counter { display: none; }
+.word.say { font: 600 clamp(38px, 4.8vw, 64px)/1 var(--sans); letter-spacing: -.035em; max-width: 13ch; text-wrap: balance; }
+.word.say em { font-style: normal; color: var(--accent, var(--ink)); }
+.menu a.go { background: var(--accent, var(--ink)); color: var(--fw-accent-ink, var(--paper)); }
+.figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 34px; padding-block: 34px 4px; border-bottom: 1px solid var(--line); }
+.fig-n { font: 500 clamp(30px, 3.6vw, 46px)/1 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.fig-l { margin-top: 10px; color: var(--mute); font-size: 13.5px; line-height: 1.4; max-width: 24ch; }
+.fig-bar { height: 6px; margin-top: 14px; background: repeating-linear-gradient(135deg, var(--mute) 0 1px, transparent 1px 5px); opacity: .7; }
+.fig-bar i { display: block; height: 100%; background: var(--accent, var(--ink)); min-width: 2px; }
+.walks { display: grid; margin-top: 4px; }
+.walk { display: grid; grid-template-columns: minmax(170px, 260px) 1fr auto; gap: 8px 28px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.walk b { font: 600 20px/1.2 var(--sans); letter-spacing: -.01em; } .walk .w-p { display: block; margin-top: 4px; font: 400 12px var(--mono); color: var(--mute); }
+.walk p { margin: 0; color: var(--mute); max-width: 62ch; }
+.walk .w-go { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.walk .w-go a { padding: 9px 15px; border-radius: 999px; text-decoration: none; font: 500 13.5px var(--sans); white-space: nowrap; border: 1px solid var(--line); }
+.walk .w-go a.fp { background: var(--accent, var(--ink)); color: var(--fw-accent-ink, var(--paper)); border-color: transparent; }
+.fund { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px 48px; align-items: end; padding: 36px 0 6px; border-top: 1px solid var(--line); }
+.fund p { margin: 0; color: var(--mute); max-width: 60ch; } .fund .fw-cta { justify-self: start; }
+@media (max-width: 900px) { .figs { grid-template-columns: 1fr 1fr; } .walk { grid-template-columns: 1fr; } .walk .w-go { justify-content: flex-start; } .fund { grid-template-columns: 1fr; } }
+</style>
 
-<header class="nav">
-  <div class="wrap">
-    <div style="display:grid;gap:5px"><a class="wordmark big" href="#">forts<span>.</span>world</a><div class="counter" data-counter></div></div>
-    <nav class="links" aria-label="Main">
-      <a class="t" href="#map">Time map</a>
-      <a class="t" href="/wiki/">Register</a>
-      <a class="t hide-m" href="#survey">Survey</a>
-      <a class="t hide-m" href="#method">Method</a>
-      <a class="t hide-m" href="#log">Field log</a>
-      <a class="t" href="https://github.com/mbaliga/forts.world" target="_blank" rel="noopener" title="forts.world on GitHub" style="display:inline-flex;gap:7px;align-items:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="hide-xs">GitHub</span></a>
-      <button class="ibtn icon" data-theme-toggle aria-label="Switch light or dark" title="Light / dark"></button>
-      <a class="cta" href="#wanted">Send a record</a>
-    </nav>
-  </div>
-</header>
+<header data-fwbar data-active="home"></header>
 
 <main id="home">
   <section class="hero" aria-label="forts.world">
     <canvas id="heroMap" aria-hidden="true"></canvas>
     <div class="title wrap">
-      <h1 class="word">forts<span>.</span>world</h1>
+      <h1 class="word say">The world's forts, <em>rebuilt from the record.</em></h1>
       <p class="thesis">An open survey of the world's fortifications: where each stands, what survives of it, and how much the evidence lets us rebuild.</p>
       <nav class="menu" aria-label="Start">
         <a class="go" href="#map">Open the time map <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3l5 5-5 5"/></svg></a>
-        <a href="/wiki/">Read the register <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3l5 5-5 5"/></svg></a>
-        <a href="#recon">Walk a reconstruction <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3l5 5-5 5"/></svg></a>
+        <a href="#walk">Walk inside a fort <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3l5 5-5 5"/></svg></a>
+        <a href="/wiki/">Read the wiki <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3l5 5-5 5"/></svg></a>
       </nav>
     </div>
     <div class="seen plate frieze" id="seen"><img id="seenImg" alt="" src="img/people/today.webp"><span class="label" style="color:var(--onmute)">Seen by</span><b id="seenWho">You, today</b><span class="s2" id="seenScript"></span><span class="m" id="seenWhere">2026</span></div>
   </section>
 
+  <section class="wrap" aria-label="The survey in numbers">
+    <div class="figs" data-figures></div>
+  </section>
+
+  <section class="wrap section" id="walk">
+    <span class="label">Walk inside</span>
+    <h2>Three forts, rebuilt building by building.</h2>
+    <div class="walks" id="walks"></div>
+  </section>
+
   <section class="wrap section" id="recon">
     <span class="label">Reconstructions</span>
-    <h2>Twelve forts rebuilt by hand, each at the dated periods its sources allow.</h2>
+    <h2 id="reconHead">Forts rebuilt by hand, each at the dated periods its sources allow.</h2>
     <div class="rgrid" id="wonders"></div>
   </section>
 
@@ -432,24 +452,19 @@ html, body { overflow-x: clip; }
 
   <section class="wrap section" id="support">
     <span class="label">Sustaining the work</span>
-    <h2>The data and the code stay open. Installations and prints pay for the survey.</h2>
+    <h2>The data and the code stay open. Help pay for the survey.</h2>
     <div class="grid3">
       <div id="tables"><h3>Touch tables</h3><p>The time map and the reconstructions on a table, for historic sites and museum galleries.</p></div>
       <div id="shop"><h3>Printed models</h3><p>Desk-sized prints of the rebuilt forts, from a plain study piece to a painted one.</p></div>
       <div><h3>Model licences</h3><p>Free for personal, school and research use. Studios, publishers and games pay.</p></div>
     </div>
-    <div class="mail"><code>sales@forts.world</code><button type="button" class="ibtn" data-copy="sales@forts.world">Copy</button></div>
+    <div class="fund">
+      <p>A measured survey of one fort takes archive research, measuring on site and careful drawing. Funding one puts that fort's plan, walls and buildings into the open record for good.</p>
+      <a class="fw-cta" href="/support/#fund">Fund a survey</a>
+    </div>
   </section>
 
-  <footer class="site">
-    <div class="wrap cols">
-      <div><h4>The record</h4><ul><li><a href="#map">Time map</a></li><li><a href="/wiki/">Register</a></li><li><a href="/atlas/">Atlas of every site</a></li><li><a href="/search/">Fort search</a></li><li><a href="/ten-forts.html" target="_blank" rel="noopener">Walk a fort</a></li></ul></div>
-      <div><h4>The programme</h4><ul><li><a href="#archive">From the record</a></li><li><a href="#survey">State of the survey</a></li><li><a href="#method">Method</a></li><li><a href="#log">Field log</a></li><li><a href="#wanted">Records wanted</a></li></ul></div>
-      <div><h4>Open source</h4><ul><li><a href="https://github.com/mbaliga/forts.world" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://github.com/mbaliga/forts.world/blob/main/LICENSES.md" target="_blank" rel="noopener">Licences</a></li><li><a href="https://github.com/mbaliga/forts.world/blob/main/NOTICE" target="_blank" rel="noopener">Attribution</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="mailto:feedback@forts.world">feedback@forts.world</a></li><li><a href="mailto:sales@forts.world">sales@forts.world</a></li><li><a href="#support">Sustaining the work</a></li></ul></div>
-    </div>
-    <div class="wrap credits"><span>Sites: Wikidata (CC0) / © OpenStreetMap contributors (ODbL) / Natural Earth / Relief: ETOPO1 (NOAA) via Fatiando a Terra, CC BY 4.0</span><span>Code Apache-2.0</span></div>
-  </footer>
+  <footer data-fwfoot></footer>
 </main>
 
 <section class="mapview" id="mapview" hidden aria-label="Time map">
@@ -665,9 +680,13 @@ const chord = () => { blip(523, .05); setTimeout(() => blip(784, .08), 60); };
 
 // ---------- counter ----------
 const COUNTS = [[143209, 'mapped'], [82611, 'registered'], [196, 'researched'], [8, 'from plans']];
+// the same counts, large, under the hero: each with a textured bar for its share of the register
+const FIG_LABEL = { mapped: 'fortified sites on the time map', registered: 'sites on the register', researched: 'researched by hand, with dated periods', 'from plans': 'traced from a measured plan' };
 function runCounters() {
   document.querySelectorAll('[data-counter]').forEach((el) => { el.innerHTML = COUNTS.map(([n, l], i) => `${i ? '<i>|</i>' : ''}<span><b data-n="${n}">0</b> ${l}</span>`).join(''); });
-  const bs = document.querySelectorAll('[data-counter] b'), t0 = performance.now(), dur = reduce ? 0 : 1700;
+  const top = Math.max(1, ...COUNTS.map((c) => c[0]));
+  document.querySelectorAll('[data-figures]').forEach((el) => { el.innerHTML = COUNTS.map(([n, l]) => `<div><div class="fig-n" data-n="${n}">0</div><div class="fig-bar" aria-hidden="true"><i style="width:${(n / top * 100).toFixed(2)}%"></i></div><div class="fig-l">${FIG_LABEL[l] || l}</div></div>`).join(''); });
+  const bs = document.querySelectorAll('[data-counter] b, [data-figures] .fig-n'), t0 = performance.now(), dur = reduce ? 0 : 1700;
   const step = (now) => { const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
     bs.forEach((b) => { b.textContent = Math.round(+b.dataset.n * e).toLocaleString('en-US'); }); if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
@@ -998,6 +1017,17 @@ function planSVG(p) {
   <path class="pl-bd" d="M${x1 - pad * 3} ${y0 + pad * 2}l${4 * u} ${12 * u}h${-8 * u}z"/><text class="pl-t" font-size="${(8 * u).toFixed(1)}" text-anchor="middle" x="${x1 - pad * 3}" y="${y0 + pad * 2 + 22 * u}">N</text></svg>`;
 }
 const reconId = (n) => n.toLowerCase().replace(/[^a-z]+/g, '-');
+// the three forts modelled furthest, building by building: a first-person entry for each
+const FLAGS = [['janjira-hand', 'Murud, Maharashtra, India', 'An island fort off the Konkan coast. Its 18 bastions, two gates, mosque and magazine are traced from the 1771 Werner and Dalrymple plan; heights are assumed and labelled.'],
+  ['sindhudurg-hand', 'Malvan, Maharashtra, India', 'A sea fort on a rock off Malvan. The wall line, the cavalier and six blocks are traced from Watson\'s 1765 chart; the gate position is assumed.'],
+  ['gwalior-hand', 'Gwalior, Madhya Pradesh, India', 'A hilltop fort above the city. Its gates and palaces are traced from Cunningham\'s 1908 plan; the tanks and temples are not drawn yet.']];
+function paintWalks() {
+  const el = document.getElementById('walks'); if (!el) return;
+  el.innerHTML = FLAGS.map(([id, place, text]) => { const r = RECON.find((x) => x[4] === id); if (!r) return '';
+    return `<div class="walk"><div><b>${r[0]}</b><span class="w-p">${place}</span><span class="w-p">${r[3].map((x) => x[0]).join(' › ')}</span></div><p>${text}</p>
+      <div class="w-go"><a class="fp" href="${SITE}/ten-forts.html?fort=${id}&mode=walk" target="_blank" rel="noopener">Walk in first person</a><a href="/wiki/#/site/${reconId(r[0])}">Its page</a></div></div>`; }).join('');
+}
+paintWalks();
 function paintRecon(PL = {}) {
   const el = document.getElementById('wonders');
   el.innerHTML = RECON.map(([n, , , m, id, cult, sc]) => { const p = PL[reconId(n)];
@@ -1034,6 +1064,7 @@ fetch(DATA + 'survey.json').then((r) => r.json()).then((S) => {
   document.querySelectorAll('.scope button').forEach((b) => b.addEventListener('click', () => { blip(700, .04); paintSurvey(S, b.dataset.scope); }));
   document.getElementById('facts').innerHTML = `<span><b>${nf(S.mapped)}</b> sites on the map</span><span><b>${nf(S.passes)}</b> research passes written</span><span><b>${nf(S.plans)}</b> plan sets held</span><span><b>${nf(S.excluded)}</b> entries excluded as not fortifications</span>`;
   COUNTS.splice(0, COUNTS.length, [S.mapped, 'mapped'], [S.ledger, 'registered'], [S.world.curated + S.world.plan, 'researched'], [S.world.plan, 'from plans']);
+  if (S.authored) document.getElementById('reconHead').textContent = `${nf(S.authored)} forts rebuilt by hand so far, each at the dated periods its sources allow. ${RECON.filter((r) => r[4]).length} of them can be walked online now.`;
   if (typeof countersRun !== 'undefined' && countersRun) runCounters();
   const GH = 'https://github.com/mbaliga/forts.world/blob/dev/docs/fort-fidelity/';
   document.getElementById('loglist').innerHTML = S.log.slice(0, 6).map((l) => `<a class="logrow" href="${GH}${l.file}" target="_blank" rel="noopener"><time datetime="${l.date}">${fmt(new Date(l.date + 'T00:00:00Z'))}</time><b>${l.title.replace(/^./, (c) => c.toUpperCase())}</b><span>run note</span></a>`).join('');

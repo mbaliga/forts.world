@@ -4,9 +4,10 @@
 --k1:#e0705a;--k2:#6bb0d4;--k3:#a39d8c;--k4:#d3b24a}}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{display:grid;grid-template-columns:360px 1fr;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:15px/1.4 "Geist",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.layout{flex:1;min-height:0;display:grid;grid-template-columns:360px 1fr}
 #panel{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--bg)}
-header{padding:16px 16px 4px}
+#panel>header{padding:16px 16px 4px}
 h1{font-size:20px;margin:0;font-weight:650;letter-spacing:-.01em}
 .sub{margin:2px 0 0;color:var(--mute);font-size:13px}
 .box{padding:8px 16px 10px;border-bottom:1px solid var(--line)}
@@ -31,4 +32,10 @@ footer{padding:10px 16px;font-size:11.5px;color:var(--mute);border-top:1px solid
 .leaflet-popup-content b{font-size:15px}
 .leaflet-popup-content .m{color:#666;font-size:12.5px}
 .leaflet-popup-content a{color:#8a3b12}
-@media (max-width:760px){body{grid-template-columns:1fr;grid-template-rows:46vh 1fr}#panel{border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:760px){.layout{grid-template-columns:1fr;grid-template-rows:46vh 1fr}#panel{border-right:0;border-bottom:1px solid var(--line)}}
+/* Night: dim the light map tiles so the map sits with the rest of the site */
+:root[data-theme=dark] #map{background:#151b1f}
+:root[data-theme=dark] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.85)}
+:root[data-theme=dark] .leaflet-popup-content-wrapper,:root[data-theme=dark] .leaflet-popup-tip{background:#151b1f;color:#e9edee}
+:root[data-theme=dark] .leaflet-popup-content .m{color:#9aa4a6}
+:root[data-theme=dark] .leaflet-popup-content a{color:#e0a458}

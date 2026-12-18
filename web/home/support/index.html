@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Support the survey · forts.world</title>
+<meta name="description" content="Fund a measured survey of a fort, send a plan or photograph, or bring the time map to a museum. forts.world keeps its data and code open.">
+<script src="/shared/site.js"></script>
+<link rel="stylesheet" href="/shared/site.css">
+<style>
+  html, body { margin: 0; background: var(--fw-bg); color: var(--fw-ink); font: 400 15px/1.6 var(--fw-sans); -webkit-font-smoothing: antialiased; }
+  section { scroll-margin-top: 80px; }
+</style>
+</head>
+<body>
+<header data-fwbar data-active="support"></header>
+<main class="fw-page">
+  <span class="fw-kicker">Support the survey</span>
+  <h1>Help put the world's forts on the record.</h1>
+  <p class="fw-lede">Every fort on forts.world is rebuilt only as far as its plans, surveys and dated photographs allow. Most have none yet. A measured survey changes that for good, and it stays open for anyone to use.</p>
+
+  <section id="fund">
+    <h2>Fund a survey of one fort</h2>
+    <p>A survey turns a fort from an outline into a model you can walk through, building by building. Each one covers:</p>
+    <div class="fw-rows">
+      <div class="fw-row"><span class="fw-step">› Archive</span><p>Searching libraries and archives for every plan, map and dated photograph of the fort.</p></div>
+      <div class="fw-row"><span class="fw-step">› Field</span><p>Measuring the walls, gates and buildings on site, with drone photographs where they are allowed.</p></div>
+      <div class="fw-row"><span class="fw-step">› Drawing</span><p>Drawing a measured plan, and dating each change between its periods from the sources.</p></div>
+      <div class="fw-row"><span class="fw-step">› Open model</span><p>Publishing the plan, the model and the sources under open licences, credited to the people who made it possible.</p></div>
+    </div>
+    <p class="fw-note">The amounts and a way to give online are being set up. To fund a survey now, or to ask what one would cost, write to us.</p>
+    <div class="fw-mail"><code>feedback@forts.world</code><button type="button" class="fw-btn" data-copy="feedback@forts.world">Copy</button></div>
+  </section>
+
+  <section id="record">
+    <h2>Send a record</h2>
+    <p>If you hold a measured plan, a survey drawing, a dated photograph or a correction for any site, send it. It is credited on the site's page and stays under the licence you name.</p>
+    <div class="fw-mail"><code>feedback@forts.world</code><button type="button" class="fw-btn" data-copy="feedback@forts.world">Copy</button></div>
+  </section>
+
+  <section id="work">
+    <h2>Work with us</h2>
+    <div class="fw-rows">
+      <div class="fw-row"><b>Touch tables</b><p>The time map and the reconstructions on a table, for historic sites and museum galleries.</p></div>
+      <div class="fw-row"><b>Printed models</b><p>Desk-sized prints of the rebuilt forts, from a plain study piece to a painted one.</p></div>
+      <div class="fw-row"><b>Model licences</b><p>Free for personal, school and research use. Studios, publishers and games pay.</p></div>
+    </div>
+    <div class="fw-mail"><code>sales@forts.world</code><button type="button" class="fw-btn" data-copy="sales@forts.world">Copy</button></div>
+  </section>
+</main>
+<footer data-fwfoot></footer>
+<script>
+document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1600); } catch { b.textContent = 'Select and copy'; }
+}));
+</script>
+</body>
+</html>
