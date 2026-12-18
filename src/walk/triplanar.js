@@ -1,0 +1,81 @@
+// World-space (triplanar) PBR material for the walk. Geometry needs no UVs: albedo, normal and roughness are
+// projected from the three world axes and blended by the surface normal, so masonry courses stay level on every
+// wall and the texel density is the same everywhere. Extras baked into the shader:
+//   macro variation   a low-frequency tint so a 4 m tile does not visibly repeat over a 300 m wall;
+//   tide line         stone below about 1.8 m (sea level is 0) is darker, wetter and greener, as on the real fort;
+//   evidence tint     when uEvidence is on, surfaces marked "assumed" are washed amber (see main.js).
+import * as THREE from 'three';
+
+export const SHARED = { uEvidence: { value: 0 }, uMacro: { value: null }, uTime: { value: 0 } };
+
+export function triplanar(set, o = {}) {
+  const m = new THREE.MeshStandardMaterial({
+    map: set.map, normalMap: set.normalMap, roughnessMap: set.roughMap,
+    roughness: o.roughness ?? 1, metalness: o.metalness ?? 0, color: o.color ?? 0xffffff,
+    side: o.side ?? THREE.FrontSide, envMapIntensity: o.env ?? 1.35,
+  });
+  const scale = 1 / set.size, assumed = o.assumed ? 1 : 0, tide = o.tide ?? 1, mscale = o.macroScale ?? 0.045;
+  m.userData.assumed = !!o.assumed;
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uEvidence = SHARED.uEvidence; sh.uniforms.uMacro = SHARED.uMacro;
+    sh.uniforms.uTri = { value: scale }; sh.uniforms.uAssumed = { value: assumed }; sh.uniforms.uTide = { value: tide };
+    sh.uniforms.uMScale = { value: mscale };
+    // the material has a map, so three defines USE_UV and friends; we keep them but ignore vUv
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWPos; varying vec3 vWNrm;')
+      .replace('#include <worldpos_vertex>', `#include <worldpos_vertex>
+        vec4 wpT = modelMatrix * vec4(transformed, 1.0);
+        #ifdef USE_INSTANCING
+          wpT = modelMatrix * instanceMatrix * vec4(transformed, 1.0);
+        #endif
+        vWPos = wpT.xyz;
+        vec3 nT = objectNormal;
+        #ifdef USE_INSTANCING
+          nT = mat3(instanceMatrix) * nT;
+        #endif
+        vWNrm = normalize(mat3(modelMatrix) * nT);`);
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', `#include <common>
+        varying vec3 vWPos; varying vec3 vWNrm;
+        uniform float uTri, uAssumed, uEvidence, uTide, uMScale; uniform sampler2D uMacro;
+        vec3 triW(vec3 n) { vec3 w = pow(abs(n), vec3(6.0)); return w / (w.x + w.y + w.z); }
+        vec4 triS(sampler2D t, vec3 p, vec3 w) {
+          return texture2D(t, p.zy * vec2(1.0, 1.0)) * w.x + texture2D(t, p.xz) * w.y + texture2D(t, p.xy) * w.z;
+        }`)
+      .replace('#include <map_fragment>', `
+        vec3 triP = vWPos * uTri; vec3 triWt = triW(vWNrm);
+        vec4 sampledDiffuseColor = triS(map, triP, triWt);
+        vec2 mac = texture2D(uMacro, vWPos.xz * uMScale).rg;
+        float macV = mix(0.78, 1.18, mac.r) * mix(0.92, 1.06, texture2D(uMacro, vWPos.xz * uMScale * 7.3 + vWPos.y * 0.05).g);
+        sampledDiffuseColor.rgb *= macV;
+        // tide line: wet, dark and algae-green near the sea
+        float wet = uTide * (1.0 - smoothstep(0.4, 1.9, vWPos.y + (mac.g - 0.5) * 0.8)) * (1.0 - triWt.y * 0.6);
+        sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, sampledDiffuseColor.rgb * vec3(0.45, 0.52, 0.42), wet);
+        diffuseColor *= sampledDiffuseColor;
+        diffuseColor.rgb = mix(diffuseColor.rgb, mix(diffuseColor.rgb, vec3(0.95, 0.62, 0.22), 0.55), uEvidence * uAssumed);`)
+      .replace('#include <roughnessmap_fragment>', `
+        float roughnessFactor = roughness;
+        vec4 texelRoughness = triS(roughnessMap, triP, triWt);
+        roughnessFactor *= texelRoughness.g;
+        roughnessFactor = mix(roughnessFactor, 0.28, wet * 0.85);`)
+      .replace('#include <normal_fragment_maps>', `
+        {
+          vec3 w = triWt; vec3 an = sign(vWNrm);
+          vec3 tx = triS(normalMap, triP, vec3(1.0, 0.0, 0.0)).xyz * 2.0 - 1.0;
+          vec3 ty = texture2D(normalMap, triP.xz).xyz * 2.0 - 1.0;
+          vec3 tz = texture2D(normalMap, triP.xy).xyz * 2.0 - 1.0;
+          tx = texture2D(normalMap, triP.zy).xyz * 2.0 - 1.0;
+          // whiteout-style reorientation of each planar normal into world space
+          vec3 nX = normalize(vec3(tx.z * an.x, tx.y, tx.x));
+          vec3 nY = normalize(vec3(ty.x, ty.z * an.y, ty.y));
+          vec3 nZ = normalize(vec3(tz.x, tz.y, tz.z * an.z));
+          vec3 wn = normalize(mix(vWNrm, normalize(nX * w.x + nY * w.y + nZ * w.z), 0.85));
+          normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);
+          #ifdef DOUBLE_SIDED
+            normal *= faceDirection;
+          #endif
+        }`);
+  };
+  m.customProgramCacheKey = () => `tri-${scale}-${assumed}-${tide}-${mscale}`;
+  return m;
+}
