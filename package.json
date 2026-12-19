@@ -13,7 +13,8 @@
     "audit:terrarium": "node tools/terrarium-png-audit.mjs",
     "import:dem": "node tools/import-strategic-dem.mjs",
     "import:mapzen-terrain": "node tools/import-mapzen-terrain.mjs",
-    "import:hydrorivers": "node tools/import-hydrorivers.mjs"
+    "import:hydrorivers": "node tools/import-hydrorivers.mjs",
+    "build:walk": "node build-walk.mjs"
   },
   "keywords": [],
   "license": "Apache-2.0",
@@ -21,7 +22,8 @@
   "dependencies": {
     "esbuild": "0.24.2",
     "maplibre-gl": "5.9.0",
-    "three": "0.159.0"
+    "three": "0.159.0",
+    "three-mesh-bvh": "0.8.3"
   },
   "type": "module",
   "private": true,
