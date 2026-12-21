@@ -16,4 +16,5 @@ import golcondaT1 from './golconda-t1.js';
 import sheikhupuraT1 from './sheikhupura-fort-q18357797-t1.js';
 import diuT1 from './diu-t1.js';
 import thirumayamT1 from './thirumayam-t1.js';
-export default [sheikhupuraT1, diuT1, thirumayamT1, golcondaT1, attockT1, derawarT1, allahabadT1, tornaT1, sigiriyaT1, lahoreT1, ranthamboreT1, galleT1, mehrangarhT1, tughlaqabadT1, panhalaT1, velloreT1];
+import lakhpatT1 from './lakhpat-fort-q98871090-t1.js';
+export default [lakhpatT1, sheikhupuraT1, diuT1, thirumayamT1, golcondaT1, attockT1, derawarT1, allahabadT1, tornaT1, sigiriyaT1, lahoreT1, ranthamboreT1, galleT1, mehrangarhT1, tughlaqabadT1, panhalaT1, velloreT1];
