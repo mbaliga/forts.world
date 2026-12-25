@@ -1,4 +1,4 @@
-# Walk assets run 1
+# Walk assets run 2
 
 Poly Haven textures listed: 878
 
@@ -15,6 +15,6 @@ Poly Haven textures listed: 878
 
 ## Reference photos
 
-- **murud-janjira**: 10 photos (Fort Janjira Unconquered.JPG; Murud Janjira Fort top view, Maharashtra.jpg; Janjira Fort - outerside.JPG; Murud Janjira fort Maharashtra.jpg; Janjira fort beauty.jpg; Janjira Fort bastions 3.jpg; Janjira Fort Sunset.JPG; Entrance to Janjira Fort..JPG; Janjira fort As seen from Murud coast.JPG; Janjira fort 01.jpg)
-- **sindhudurg**: 0 photos ()
-- **gwalior**: 3 photos (Hathi Pol Gate Gwalior Fort.jpg; Hathi Pol Gate, Man Mandir Palace, -Gwalior-.jpg; Man Singh Palace, Gwalior Fort, Madhya Pradesh.jpg)
+- **murud-janjira**: 0 photos ()
+- **sindhudurg**: 10 photos (Sindhudurg Fort, Back Wall.jpg; Queen's beach (Sindhudurg fort) (5363549355).jpg; Sindhudurg View.jpg; SINDHUDURG FORT.jpg; Sindhudurg fort , sindhudurg.jpg; Entrance of Sindhudurg fort (5363545571).jpg; Approaching Sindhudurg fort (5363542961).jpg; Lookout point on Sindhudurg fort (5363547379).jpg; Perimeter wall of Sindhudurg fort (5363547999).jpg; Sindhudurg Fort Entrance.JPG)
+- **gwalior**: 10 photos (Hathi Pol Gate, Man Mandir Palace, -Gwalior-.jpg; Man Mandir palace.jpg; Man Mandir Palace 01.jpg; Man Mandir Palace 03.jpg; Man Mandir Palace 02.jpg; Carved Face Outer Court Yard Man Mandir, Gwalior.jpg; Man mandir Palace Gate at Fort Gwalior - panoramio.jpg; Inner courtyard of Man Mandir Palace, Gwalior Fort.jpg; Turreted walls of Man Mandir Palace, Gwalior Fort.jpg; Interior of Man Mandir, Gwalior.jpg)
