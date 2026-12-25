@@ -1,4 +1,4 @@
-# Walk assets run 4
+# Walk assets run 5
 
 Poly Haven textures listed: 878
 
@@ -15,6 +15,6 @@ Poly Haven textures listed: 878
 
 ## Reference photos
 
-- **murud-janjira**: 0 photos ()
-- **sindhudurg**: 0 photos ()
-- **gwalior**: 0 photos ()
+- **murud-janjira**: 12 photos (Palace remains, Murud-Janjira.JPG; Central Palace, Murud-Janjira.JPG; Ruins of central palace, Murud-Janjira.JPG; A palace building, Murud-Janjira.JPG; Building near palace, Murud-Janjira.JPG; Palace ruins, Murud-Janjira.jpg; Palace details, Murud-Janjira.jpg; Central Palace 2, Murud-Janjira.JPG; Palace details 4, Murud-Janjira.jpg; Palace details 11, Murud-Janjira.jpg; Palace details 12, Murud-Janjira.jpg; Palace details 9, Murud-Janjira.jpg)
+- **sindhudurg**: 12 photos (Sindhudurga fort entrance.jpg; Sindhudurga fort in sea.jpg; Sindhudurga fort sea face.jpg; Sindhudurga Fort-Arabian Sea..JPG; Sindhudurga fort.jpg; Great Egrets at the Arabian Sea Shore near Sindhudurga Fort,Malwan.jpg; Sindhudurga.jpg; Sindhudurg Fort West wall.jpg; Small island at malvan sea.jpg; Leaving Malvan jetty for Sindhudurg fort (5363541711).jpg; Malvan fort iin sea.jpg; Malvan fort.jpg)
+- **gwalior**: 12 photos (Gwalior fort view 003 (15).jpg; Gwalior fort side view 001.jpg; Gwalior fort view 003 (4).jpg; Gwalior fort piller view 003.jpg; Gwalior Fort, 1844.jpg; Sculpture of Gajasimha, Gwalior Fort, Madhya Pradesh, India.jpg; Gwalior fort, 1842.jpg; Fort of Gwalior, 1865.jpg; Gwalior Fort - Morning View.jpg; Gwalior Fort, Madhya Pradesh.jpg; Gwalior Fort 2011-08-14 - way to fort 3.jpg; Gwalior fort swarna.jpg)
