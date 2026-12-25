@@ -17,7 +17,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 20}
-      - run: sudo apt-get install -y -qq imagemagick >/dev/null 2>&1 || true
       - run: node tools/walk/fetch-assets.mjs
       - uses: actions/upload-artifact@v4
         with:
