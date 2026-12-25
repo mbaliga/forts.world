@@ -1,0 +1,10 @@
+{
+ "id": "jaigarh",
+ "lat": 26.981713,
+ "lon": 75.844702,
+ "radiusM": 1800,
+ "osm": true,
+ "tiles": 20,
+ "fetched": "2026-12-25T22:05:57.787Z",
+ "licence": "OSM ODbL; Terrarium per AWS Open Data docs"
+}
