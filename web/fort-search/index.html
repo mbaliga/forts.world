@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fort Search</title>
+<title>Search · forts.world</title>
+<script src="/shared/site.js"></script>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/shared/site.css">
 </head>
 <body>
+<header data-fwbar data-active="search"></header>
+<div class="layout">
 <aside id="panel">
   <header>
-    <h1>Fort Search</h1>
+    <h1>Search every fort</h1>
     <p class="sub"><span id="count">Loading…</span></p>
   </header>
   <div class="box">
@@ -28,6 +32,7 @@
   <footer>Wikidata (CC0) and © OpenStreetMap contributors (ODbL). “Notable” = a Wikipedia article, a heritage designation or World Heritage listing; “map-only” = mapped in OSM as a castle, fort or ruin.</footer>
 </aside>
 <main id="map" aria-label="Map"></main>
+</div>
 <script src="vendor/leaflet.js"></script>
 <script src="app.js"></script>
 </body>

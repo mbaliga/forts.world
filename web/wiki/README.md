@@ -17,9 +17,19 @@ python3 -m http.server -d web 8000             # then open http://localhost:8000
 | `meta.json` | countries and counts, the kind and tier dictionaries, the source table, the shard list, the featured sites |
 | `idx-<n>.json` | search entries `[id, name, native, country, area, kind, lat, lon, tier, 3D (0 none, 1 model, 2 walkable), sitelinks]`, best known first, each under 4 MB |
 | `c/<country>.json` | the page record of every site in that country |
+| `e/<CC>.json` | people, dynasties and powers, events, structures, objects and works tied to that country's sites, from `data/wiki-entities/<CC>.json.gz` |
 
 About 175 files in all: one per country, never one per site, because Cloudflare Pages allows 20,000 files of at most 25 MiB.
 The build fails if a search shard passes 5 MB or any file passes 20 MiB.
+
+## People, powers and events
+
+Routes `#/record`, `#/people`, `#/rulers`, `#/powers`, `#/events`, `#/structures`, `#/objects`, `#/works`, `#/figures` and `#/e/<CC>/<Q>`.
+Every relation is one Wikidata statement, shown with the property it records (founded by, commissioned by, buried here, took place here,
+part of this site, found here). `tools/wiki/fetch-entities.mjs <CC,...|all>` reads them; the `fetch-entities` workflow runs it when
+`data/wiki-entities/REQUEST.txt` changes. Events are kept only when Wikidata classes them as military or political history; a
+dynasty or war named by a statement but not fetched itself gets a stub page that lists its members. India is fetched; other
+countries appear once their file exists.
 
 ## What a page may say
 

@@ -507,13 +507,13 @@
   "planish": false
  },
  {
-  "title": "File:Stupas, White Deer Temple, Picture6.jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Stupas%2C_White_Deer_Temple%2C_Picture6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "title": "File:Stupas, White Deer Temple, Picture2.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Stupas%2C_White_Deer_Temple%2C_Picture2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 4000,
   "h": 3000,
   "licence": "CC BY 3.0",
   "author": "Huangdan2060",
-  "date": "2020-04-08 15:20:35",
+  "date": "2020-04-08 15:19:14",
   "desc": "Stupas in White Deer Temple. White Deer Temple is a Buddhist temple located in Yiyang, Hunan, China.",
   "query": "Polonnaruwa plan",
   "open": true,
@@ -598,6 +598,19 @@
   "planish": false
  },
  {
+  "title": "File:Jayanthipura, Polonnaruwa, Sri Lanka - panoramio (6).jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Jayanthipura%2C_Polonnaruwa%2C_Sri_Lanka_-_panoramio_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "w": 3648,
+  "h": 2736,
+  "licence": "CC BY 3.0",
+  "author": "Daibo Taku",
+  "date": "Taken on 22 January 2012",
+  "desc": "Jayanthipura, Polonnaruwa, Sri Lanka",
+  "query": "Polonnaruwa map",
+  "open": true,
+  "planish": false
+ },
+ {
   "title": "File:Jayanthipura, Polonnaruwa, Sri Lanka - panoramio (7).jpg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Jayanthipura%2C_Polonnaruwa%2C_Sri_Lanka_-_panoramio_%287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 3648,
@@ -611,8 +624,8 @@
   "planish": false
  },
  {
-  "title": "File:Jayanthipura, Polonnaruwa, Sri Lanka - panoramio (12).jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Jayanthipura%2C_Polonnaruwa%2C_Sri_Lanka_-_panoramio_%2812%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "title": "File:Jayanthipura, Polonnaruwa, Sri Lanka - panoramio (19).jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Jayanthipura%2C_Polonnaruwa%2C_Sri_Lanka_-_panoramio_%2819%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 3648,
   "h": 2736,
   "licence": "CC BY 3.0",
@@ -624,21 +637,8 @@
   "planish": false
  },
  {
-  "title": "File:Jayanthipura, Polonnaruwa, Sri Lanka - panoramio (13).jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Jayanthipura%2C_Polonnaruwa%2C_Sri_Lanka_-_panoramio_%2813%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "w": 2736,
-  "h": 3648,
-  "licence": "CC BY 3.0",
-  "author": "Daibo Taku",
-  "date": "Taken on 22 January 2012",
-  "desc": "Jayanthipura, Polonnaruwa, Sri Lanka",
-  "query": "Polonnaruwa map",
-  "open": true,
-  "planish": false
- },
- {
-  "title": "File:Jayanthipura, Polonnaruwa, Sri Lanka - panoramio (19).jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Jayanthipura%2C_Polonnaruwa%2C_Sri_Lanka_-_panoramio_%2819%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "title": "File:Jayanthipura, Polonnaruwa, Sri Lanka - panoramio (22).jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Jayanthipura%2C_Polonnaruwa%2C_Sri_Lanka_-_panoramio_%2822%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 3648,
   "h": 2736,
   "licence": "CC BY 3.0",
@@ -845,6 +845,19 @@
   "planish": false
  },
  {
+  "title": "File:Royal Court, Polonnaruwa 15.JPG",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Royal_Court%2C_Polonnaruwa_15.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "w": 2592,
+  "h": 1944,
+  "licence": "CC BY-SA 3.0",
+  "author": "Cherubino",
+  "date": "2013-05-04 14:28:04",
+  "desc": "Royal Court, Polonnaruwa",
+  "query": "Polonnaruwa map",
+  "open": true,
+  "planish": false
+ },
+ {
   "title": "File:Royal Palace, Polonnaruwa 01.JPG",
   "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Royal_Palace%2C_Polonnaruwa_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 2592,
@@ -852,6 +865,19 @@
   "licence": "CC BY-SA 3.0",
   "author": "Cherubino",
   "date": "2013-05-04 14:15:50",
+  "desc": "Royal Palace, Polonnaruwa",
+  "query": "Polonnaruwa map",
+  "open": true,
+  "planish": false
+ },
+ {
+  "title": "File:Royal Palace, Polonnaruwa 02.JPG",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Royal_Palace%2C_Polonnaruwa_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "w": 2592,
+  "h": 1944,
+  "licence": "CC BY-SA 3.0",
+  "author": "Cherubino",
+  "date": "2013-05-04 14:15:56",
   "desc": "Royal Palace, Polonnaruwa",
   "query": "Polonnaruwa map",
   "open": true,
@@ -884,6 +910,19 @@
   "planish": false
  },
  {
+  "title": "File:Royal Palace, Polonnaruwa 05.JPG",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Royal_Palace%2C_Polonnaruwa_05.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "w": 2592,
+  "h": 1944,
+  "licence": "CC BY-SA 3.0",
+  "author": "Cherubino",
+  "date": "2013-05-04 14:16:47",
+  "desc": "Royal Palace, Polonnaruwa",
+  "query": "Polonnaruwa map",
+  "open": true,
+  "planish": false
+ },
+ {
   "title": "File:Royal Palace, Polonnaruwa 07.JPG",
   "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Royal_Palace%2C_Polonnaruwa_07.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 2592,
@@ -897,26 +936,13 @@
   "planish": false
  },
  {
-  "title": "File:Royal Palace, Polonnaruwa 08.JPG",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Royal_Palace%2C_Polonnaruwa_08.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "title": "File:Royal Palace, Polonnaruwa 13.JPG",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Royal_Palace%2C_Polonnaruwa_13.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 2592,
   "h": 1944,
   "licence": "CC BY-SA 3.0",
   "author": "Cherubino",
-  "date": "2013-05-04 14:18:58",
-  "desc": "Royal Palace, Polonnaruwa",
-  "query": "Polonnaruwa map",
-  "open": true,
-  "planish": false
- },
- {
-  "title": "File:Royal Palace, Polonnaruwa 10.JPG",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Royal_Palace%2C_Polonnaruwa_10.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "w": 2592,
-  "h": 1944,
-  "licence": "CC BY-SA 3.0",
-  "author": "Cherubino",
-  "date": "2013-05-04 14:19:32",
+  "date": "2013-05-04 14:21:28",
   "desc": "Royal Palace, Polonnaruwa",
   "query": "Polonnaruwa map",
   "open": true,
@@ -936,39 +962,13 @@
   "planish": false
  },
  {
-  "title": "File:Boddhisathwa statue (Polonnaruwa) 02.jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Boddhisathwa_statue_%28Polonnaruwa%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "w": 1944,
-  "h": 2592,
-  "licence": "CC BY-SA 3.0",
-  "author": "Cherubino",
-  "date": "2013-05-04 14:41:33",
-  "desc": "Boddhisathwa statue in Dalada Maluwa, Polonnaruwa",
-  "query": "Polonnaruwa map",
-  "open": true,
-  "planish": false
- },
- {
-  "title": "File:Royal Court, Polonnaruwa 02.JPG",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Royal_Court%2C_Polonnaruwa_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "title": "File:Royal Court, Polonnaruwa 05.JPG",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Royal_Court%2C_Polonnaruwa_05.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 2592,
   "h": 1944,
   "licence": "CC BY-SA 3.0",
   "author": "Cherubino",
-  "date": "2013-05-04 14:13:54",
-  "desc": "Royal Court, Polonnaruwa",
-  "query": "Polonnaruwa map",
-  "open": true,
-  "planish": false
- },
- {
-  "title": "File:Royal Court, Polonnaruwa 15.JPG",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Royal_Court%2C_Polonnaruwa_15.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "w": 2592,
-  "h": 1944,
-  "licence": "CC BY-SA 3.0",
-  "author": "Cherubino",
-  "date": "2013-05-04 14:28:04",
+  "date": "2013-05-04 14:25:38",
   "desc": "Royal Court, Polonnaruwa",
   "query": "Polonnaruwa map",
   "open": true,

@@ -36,6 +36,12 @@ export default function curate(T, h) {
   const c = h.ground(0, 0);
   console.error(`gandikota: DEM ground at the window centre ${Number.isFinite(c) ? c.toFixed(1) : 'n/a'} m`);
 
+
+  // Constructed layer (schematic): the mapped city_wall ways are given an assumed height. Wikipedia (secondary) gives about 8 km of fortification but no height, thickness, tower or gate position.
+  const GW = ['wall-3', 'wall-5', 'wall-47', 'wall-48', 'wall-66', 'wall-4'].filter((i) => T.elements.some((e) => e.id === i));
+  T.constructed = GW.map((i) => { const w = T.elements.find((e) => e.id === i); return ({ id: `c-${i}`, kind: 'wall', path: w.path, closed: false, thick: 3, merlon: true, src: 'inferred', ev: 'schematic', conf: 0.1, eras: ['today'], replaces: [i], h: { v: 8, src: 'inferred', note: 'no height is documented; 8 m is an assumed curtain height for a granite hill-and-river fort' },
+    name: `Fort wall (mapped line ${i}) · schematic, 8 m assumed`, basis: 'Wikipedia "Gandikota" (secondary): a 12th-century fort on the Penna gorge, later enlarged by the Pemmasani Nayakas, with about 8 km of fortification. The line is an OSM city_wall way; the 11 mapped ways do not close and no tower or gate is mapped, so none is drawn.' }); });
+
   T.eras = [
     { id: 'today', year: 'Today', label: 'Ruined fort above the Penna', short: 'Ruin', lens: 'none',
       summary: 'The ruined hill fort on the right bank of the Penna gorge, with eleven mapped wall fragments, the Madhavaraya and Ranganatha temples, the Jama Masjid, ponds and ruins.',

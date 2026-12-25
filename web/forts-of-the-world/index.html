@@ -1,5 +1,8 @@
-<title>Forts of the World</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Every fort · forts.world</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<script src="/shared/site.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -109,12 +112,22 @@ a.btn { text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
+<link rel="stylesheet" href="/shared/site.css">
+<style>
+/* the shared header sits above the atlas, which fills the rest of the window */
+body { display: flex; flex-direction: column; }
+.fwbar { flex: none; }
+.app { flex: 1; min-height: 0; height: auto; }
+:root { --f-ui: var(--fw-sans); --f-mono: var(--fw-mono); }
+.head h1 { font-weight: 600; font-stretch: 100%; letter-spacing: -.02em; }
+</style>
 
+<header data-fwbar data-active="forts"></header>
 <div class="app">
   <aside class="panel" id="panel">
     <button class="sheet-handle" id="handle" aria-label="Show or hide the list"></button>
     <div class="head">
-      <div class="brand"><h1>Forts of the World</h1></div>
+      <div class="brand"><h1>Every fort in the world</h1></div>
       <div class="tally" id="tally"><span>Loading the gazetteer…</span></div>
       <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
         <input id="q" type="search" placeholder="Search by name, place or country" autocomplete="off" aria-label="Search forts"></label>

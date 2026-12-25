@@ -1,5 +1,5 @@
 // Curation for Chapora (batch 1). Evidence and conflicts: docs/research/chapora-pass.md.
-import { carryOver } from './_common.mjs';
+import { carryOver, bastionRing } from './_common.mjs';
 
 export const TIER = 'T1';
 export const STATUS = 'outline-only';
@@ -18,6 +18,17 @@ export default function curate(T, h) {
   carryOver(T, '1617', keep, { note: 'present mapped line assumed unchanged since 1617; no earlier plan was found' });
   carryOver(T, '1717', keep, { note: 'present mapped line assumed unchanged since 1717; no earlier plan was found' });
 
+
+  // Constructed layer (schematic): written descriptions only (Goa Government page, Wikipedia); no plan position for any wall, bastion or gate.
+  const O = h.byId('outline'), CS = 'Wikipedia "Chapora Fort" and the Goa Government page (secondary)';
+  T.constructed = [
+    { id: 'c-wall', kind: 'wall', path: O.poly, closed: true, thick: 3, merlon: true, src: 'inferred', ev: 'schematic', conf: 0.1, eras: ['1617', '1717'], h: { v: 6, src: 'inferred', note: 'no height is documented; 6 m is an assumed laterite curtain height' },
+      name: 'Laterite wall on the mapped perimeter · schematic, 6 m assumed', basis: `${CS}: a red-laterite wall follows the higher slopes with no dry ditch. It is drawn on the OSM perimeter (relation 15959326), a site outline and not a wall survey.` },
+    ...bastionRing({ path: O.poly, spacing: 70, r: 5, h: 8, hNote: 'assumed 2 m above the 6 m curtain', eras: ['1717'],
+      basis: `${CS}: irregular bastions with cylindrical turrets and large embrasures (Wikipedia, attributed to the 1717 rebuild). Their number and positions are not documented; round bastions every 70 m are a schematic guess.` }),
+  ];
+
+  for (const id of ['sea-0', 'sea-1']) { const m = h.byId(id); if (m) { m.unreachableOk = true; m.unreachableNote = 'the point falls where the closed schematic rampart of the constructed view blocks the way; in the plain views it can be reached.'; } }
   T.eras = [
     { id: '1617', year: 1617, label: 'Fort of 1617', short: '1617', lens: 'none',
       summary: 'The Portuguese border watch-post above the Chapora river mouth, on the site of an earlier Muslim structure.',

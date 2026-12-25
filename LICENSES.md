@@ -25,6 +25,7 @@ Copyright 2026 Madhav Baliga (A System of Cells).
 | `src/data/dem-janjira.js` | Copernicus DEM GLO-30 around Murud-Janjira | Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA. |
 | `src/goa/terrain.json` (land cover) | ESA WorldCover 2021 | © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). |
 | `data/plans/` | Plans, maps and photographs used as tracing references | Each file's licence, author and source page are in its folder's `manifest.json` (or, where the download was retried, in `data/plans/search/<id>.json`). Most are public domain or CC0; three are CC BY 3.0 and two are CC BY-SA 4.0 (the Chittorgarh and Gwalior fort maps). They are reference material, not textures, and are never shipped in pages. |
+| `assets/walk/materials/` | Photo-scanned texture sets for the first-person walks, fetched by `tools/walk/fetch-assets.mjs` | [CC0](https://creativecommons.org/publicdomain/zero/1.0/), from [Poly Haven](https://polyhaven.com); each set's source page and authors are in `assets/walk/materials/manifest.json`. Reference photos used to check the walks are not kept here. |
 | `web/home/img/people/` | Watercolour portraits of the time map's viewpoints, made for this project by Madhav Baliga with ChatGPT image generation (2026-11-27) | © 2026 Madhav Baliga, all rights reserved; not covered by the Apache licence. Ask before reusing them. |
 | `web/fort-search/vendor/` | Leaflet | BSD-2-Clause, licence file alongside. |
 | npm dependencies (not committed) | three.js (inlined into built pages), MapLibre GL JS (inlined into `south-asia-detail.html`), esbuild | MIT, BSD-3-Clause, MIT. |
@@ -48,3 +49,7 @@ These were part of the earlier IN-RTS experiment and stay there. Do not add them
 - No CC BY-SA or NC pixels in anything shipped, and nothing from Unsplash or Pexels.
 - Do not trace OpenStreetMap into data released under another licence.
 - Record the licence of every new image or dataset where it is stored (`manifest.json` for plans) and add a row above.
+
+`data/wiki-entities/`: people, powers, events, structures and objects tied to register sites, read from Wikidata (CC0) by `tools/wiki/fetch-entities.mjs`. Labels, descriptions, dates and statements only; images are kept as Commons file names (link targets), never as pixels.
+
+`web/home/img/archive/`: reduced web copies of the plans and views in `data/plans` whose manifest records Public domain, No restrictions or CC0 (`tools/world/build-archive.py`); each keeps its author, holder and Commons page in `index.json` and is credited where shown. Fonts: Newsreader (SIL OFL 1.1), loaded from Google Fonts.

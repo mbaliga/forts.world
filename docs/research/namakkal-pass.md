@@ -25,3 +25,6 @@ Alpha-U batch, 2026-11-14. Site id `namakkal-fort-q15260872`. Tier reached **T1*
 - [Wikipedia: Namakkal Fort](https://en.wikipedia.org/wiki/Namakkal_Fort) (read 2026-11-14)
 - [OSM way 402592136](https://www.openstreetmap.org/way/402592136)
 - OpenStreetMap contributors (ODbL); Terrarium terrain tiles per AWS Open Data.
+
+## Addendum 2026-12-15 (evidence attempt, no constructed layer)
+Wikipedia (Namakkal Fort, stored copy) read through a fetch agent. Stated: summit fort area about 1.5 acres (6,100 m2) on a hillock 75 m tall; walls of well-cut blocks of the hill stone set in mortar; built 17th c. by the Madurai Nayaks (attributed to Ramachandra Nayakar of Sendamangalam); British 1768, Hyder Ali, Tipu Sultan (arms depot); Narasimha temple and a mosque inside; Kamalalayam tank at the foot. No wall height, bastion or gate count or position. Not drawn. Missing: survey plan, wall heights, gate positions.

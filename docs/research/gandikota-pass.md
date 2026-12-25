@@ -25,3 +25,7 @@ Alpha-U batch, 2026-11-14. Site id `gandikota`. Tier reached **T1** (status `nee
 - [Wikipedia: Gandikota](https://en.wikipedia.org/wiki/Gandikota) (read 2026-11-14)
 - [OSM way 1501113060](https://www.openstreetmap.org/way/1501113060), [node 4523313979](https://www.openstreetmap.org/node/4523313979)
 - OpenStreetMap contributors (ODbL); Terrarium terrain tiles per AWS Open Data.
+
+
+## Addendum 2026-12-10 (evidence attempt, no constructed layer)
+Read Wikipedia "Gandikota" (secondary). A 12th-century sand fort (1123) under a Kalyani Chalukya subordinate, enlarged under the Pemmasani Nayakas (date not given); Jamia Masjid with two minarets, ruined Madhava and Ranganatha temples, a vaulted granary, the Rayalacheruvu spring tank, the Penna gorge narrowed to about 100 m. A tourism metadata line says about 8 km of fortification; no wall height, thickness, gate position or bastion count is given. No constructed layer is drawn. Missing: ASI plan, wall heights, gate positions.

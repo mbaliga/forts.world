@@ -26,32 +26,6 @@
   "planish": true
  },
  {
-  "title": "File:Bava Pyara caves.jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Bava_Pyara_caves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "w": 4000,
-  "h": 3000,
-  "licence": "CC BY-SA 4.0",
-  "author": "Dipak MANAT",
-  "date": "2018-06-10 13:38:26",
-  "desc": "Bava Pyara caves Baba Pyra caves.jpg Bava Pyara caves Map showing the location of Bava Pyara cavesMap showing the location of Bava Pyara caves Show map of India Show map of Gujarat Show all Coordinate",
-  "query": "Ajanta caves plan",
-  "open": true,
-  "planish": true
- },
- {
-  "title": "File:Bava Pyara caves 2.jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Bava_Pyara_caves_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "w": 4000,
-  "h": 3000,
-  "licence": "CC BY-SA 4.0",
-  "author": "Dipak MANAT",
-  "date": "2018-06-10 13:56:58",
-  "desc": "Bava Pyara caves Baba Pyra caves.jpg Bava Pyara caves Map showing the location of Bava Pyara cavesMap showing the location of Bava Pyara caves Show map of India Show map of Gujarat Show all Coordinate",
-  "query": "Ajanta caves plan",
-  "open": true,
-  "planish": true
- },
- {
   "title": "File:AjantaWik.jpg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/AjantaWik.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 2316,
@@ -455,19 +429,6 @@
   "planish": true
  },
  {
-  "title": "File:Bhilsa Topes ; or Buddhist Monuments of Central India (IA pli.kerala.rare.12591).pdf",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Bhilsa_Topes_%3B_or_Buddhist_Monuments_of_Central_India_%28IA_pli.kerala.rare.12591%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "w": 550,
-  "h": 425,
-  "licence": "Public domain",
-  "author": "Cunningham, Alexander",
-  "date": "2021-06-26 22:57:09",
-  "desc": "Pages: 438Comprising a Brief Historical Sketch of the Rise, Progress and Decline of Buddhism ; Opening and Examination of various Groups of Topes around Bhilsa with Illustrations Subjects: Kerala Stat",
-  "query": "Ajanta cave survey plan",
-  "open": true,
-  "planish": true
- },
- {
   "title": "File:Plan of Ajanta Cave 7, 1850 sketch.jpg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Plan_of_Ajanta_Cave_7%2C_1850_sketch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 500,
@@ -611,6 +572,19 @@
   "planish": false
  },
  {
+  "title": "File:Ajanta Caves Exterior View-61.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Ajanta_Caves_Exterior_View-61.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "w": 6000,
+  "h": 4000,
+  "licence": "CC0",
+  "author": "Biswas Dibyendu",
+  "date": "2025-01-10 10:10:53",
+  "desc": "Exterior View of Ajanta Caves, Maharashtra, India",
+  "query": "Ajanta caves map",
+  "open": true,
+  "planish": false
+ },
+ {
   "title": "File:Ajanta Caves Exterior View-65.jpg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Ajanta_Caves_Exterior_View-65.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 6000,
@@ -631,19 +605,6 @@
   "licence": "CC0",
   "author": "Biswas Dibyendu",
   "date": "2025-01-10 10:11:38",
-  "desc": "Exterior View of Ajanta Caves, Maharashtra, India",
-  "query": "Ajanta caves map",
-  "open": true,
-  "planish": false
- },
- {
-  "title": "File:Ajanta Caves Exterior View-63.jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Ajanta_Caves_Exterior_View-63.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "w": 6000,
-  "h": 4000,
-  "licence": "CC0",
-  "author": "Biswas Dibyendu",
-  "date": "2025-01-10 10:11:31",
   "desc": "Exterior View of Ajanta Caves, Maharashtra, India",
   "query": "Ajanta caves map",
   "open": true,
@@ -767,19 +728,6 @@
   "planish": false
  },
  {
-  "title": "File:Ajanta Caves Exterior View-61.jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Ajanta_Caves_Exterior_View-61.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "w": 6000,
-  "h": 4000,
-  "licence": "CC0",
-  "author": "Biswas Dibyendu",
-  "date": "2025-01-10 10:10:53",
-  "desc": "Exterior View of Ajanta Caves, Maharashtra, India",
-  "query": "Ajanta caves map",
-  "open": true,
-  "planish": false
- },
- {
   "title": "File:Ajanta Caves Exterior View-62.jpg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Ajanta_Caves_Exterior_View-62.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 6000,
@@ -793,14 +741,14 @@
   "planish": false
  },
  {
-  "title": "File:Buddhist Monks inside premises of Ajanta Caves, Maharashtra, India 01.jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Buddhist_Monks_inside_premises_of_Ajanta_Caves%2C_Maharashtra%2C_India_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "title": "File:Ajanta Caves Exterior View-63.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Ajanta_Caves_Exterior_View-63.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 6000,
   "h": 4000,
-  "licence": "CC BY 4.0",
-  "author": "Amitabha Gupta",
-  "date": "2025-01-09 12:46:04",
-  "desc": "Buddhist Monks inside premises of Ajanta Caves, Maharashtra, India. The Ajanta Caves are 30 rock-cut Buddhist cave monuments dating from the second century BCE to about 480 CE in Aurangabad district o",
+  "licence": "CC0",
+  "author": "Biswas Dibyendu",
+  "date": "2025-01-10 10:11:31",
+  "desc": "Exterior View of Ajanta Caves, Maharashtra, India",
   "query": "Ajanta caves map",
   "open": true,
   "planish": false
@@ -1092,6 +1040,19 @@
   "planish": false
  },
  {
+  "title": "File:Hamsa jâtaka, Ajanta, India.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Hamsa_j%C3%A2taka%2C_Ajanta%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "w": 1936,
+  "h": 2400,
+  "licence": "Public domain",
+  "author": "Unknown authorUnknown author",
+  "date": "450-490 CE",
+  "desc": "Hamsa jâtaka, cave 17, Ajanta, India. This painting probably shows one of the previous lifes of the Buddha. Painting on stone. Height (detail): ca. 1 m.",
+  "query": "Ajanta caves map",
+  "open": true,
+  "planish": false
+ },
+ {
   "title": "File:The story of the stūpa.pdf",
   "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/The_story_of_the_st%C5%ABpa.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 1772,
@@ -1144,6 +1105,19 @@
   "planish": false
  },
  {
+  "title": "File:Archaeologia, or, Miscellaneous tracts relating to antiquity (IA archaeologiaormi63unse).pdf",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Archaeologia%2C_or%2C_Miscellaneous_tracts_relating_to_antiquity_%28IA_archaeologiaormi63unse%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "w": 1597,
+  "h": 2062,
+  "licence": "Public domain",
+  "author": "",
+  "date": "2026-06-13 08:05:18",
+  "desc": "v. : 28-31 cm Latest issue consulted: v. 111 (2007) Vol. 1 issued in several eds., with varying imprint dates Vols. 36-62 are each issued in 2 sections Vols. 51-106 also called 2nd ser., v. 1-56 Suspe",
+  "query": "Ajanta cave survey plan",
+  "open": true,
+  "planish": false
+ },
+ {
   "title": "File:Journal of the Asiatic Society of Bengal (IA journalofasiatic6118asia).pdf",
   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Journal_of_the_Asiatic_Society_of_Bengal_%28IA_journalofasiatic6118asia%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 1350,
@@ -1152,6 +1126,19 @@
   "author": "Asiatic Society (Kolkata, India)",
   "date": "2020-06-25 17:49:04",
   "desc": "v. 22-25 cm Vols. 8-73 also called new ser Vols. 34-73 issued in parts (v.34-73 in 2 pts., v. 62-63, 65, 67-73 in 3 pts.): pt. 1: History, antiquities, etc. (varies slightly); pt. 2: Natural history, ",
+  "query": "Ajanta cave survey plan",
+  "open": true,
+  "planish": false
+ },
+ {
+  "title": "File:Sales catalogue- Trubner's (IA b31809674).pdf",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Sales_catalogue-_Trubner%27s_%28IA_b31809674%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "w": 1358,
+  "h": 2077,
+  "licence": "Public domain",
+  "author": "",
+  "date": "2026-07-04 21:19:52",
+  "desc": "1 item American, European and Oriental literary record Wellcome Library; GB Subjects:",
   "query": "Ajanta cave survey plan",
   "open": true,
   "planish": false
@@ -1235,6 +1222,32 @@
   "planish": false
  },
  {
+  "title": "File:The paintings in the Buddhist cave-temples of Ajantâ, Khandesh, India (Volume II).djvu",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/The_paintings_in_the_Buddhist_cave-temples_of_Ajant%C3%A2%2C_Khandesh%2C_India_%28Volume_II%29.djvu?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "w": 1049,
+  "h": 1500,
+  "licence": "Public domain",
+  "author": "John Griffiths (1837-1918)",
+  "date": "2026-11-27 13:42:40",
+  "desc": "2 v. 56 cm",
+  "query": "Ajanta caves plan",
+  "open": true,
+  "planish": false
+ },
+ {
+  "title": "File:The paintings in the Buddhist cave-temples of Ajantâ, Khandesh, India.djvu",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/The_paintings_in_the_Buddhist_cave-temples_of_Ajant%C3%A2%2C_Khandesh%2C_India.djvu?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "w": 1041,
+  "h": 1500,
+  "licence": "Public domain",
+  "author": "John Griffiths (1837-1918)",
+  "date": "2026-11-27 12:37:36",
+  "desc": "2 v. 56 cm",
+  "query": "Ajanta caves plan",
+  "open": true,
+  "planish": false
+ },
+ {
   "title": "File:Si-Yu-Ki- Buddhist Records Of The Western World, Vol. 2 (IA siyukibuddhistre02samu).pdf",
   "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Si-Yu-Ki-_Buddhist_Records_Of_The_Western_World%2C_Vol._2_%28IA_siyukibuddhistre02samu%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "w": 966,
@@ -1256,19 +1269,6 @@
   "author": "Bombay Natural History Society",
   "date": "2020-07-14 16:15:47",
   "desc": "Vol. 1-24, 1886-1917; v. 18-24, 1907-14. 1 v.; v. 25-30, 1918-25. 1 v.; v. 31-36, 1926-33 1 v.; v. 37-42, 1934-41. 1 v digitized Elecresource Subjects: Natural history",
-  "query": "Ajanta cave survey plan",
-  "open": true,
-  "planish": false
- },
- {
-  "title": "File:Journal of the Ceylon branch of the Royal Asiatic Society (IA journalofce1819031905roya).pdf",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Journal_of_the_Ceylon_branch_of_the_Royal_Asiatic_Society_%28IA_journalofce1819031905roya%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "w": 893,
-  "h": 1525,
-  "licence": "Public domain",
-  "author": "Royal Asiatic Society of Great Britain and Ireland. Ceylon branch, Colombo",
-  "date": "2020-06-30 04:06:34",
-  "desc": "Extra number issued with v. 7, 1882: Ibn Batuta in the Maldives and Ceylon. Tr. from the French of M. M. Defremery and Sanguinetti, by Albert Gray Contents v. 1-9 (no. 1-33) in v. 9 \"Ceylon notes and ",
   "query": "Ajanta cave survey plan",
   "open": true,
   "planish": false

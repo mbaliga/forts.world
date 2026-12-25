@@ -1,42 +1,32 @@
-# Nagaur Fort (Ahhichatragarh): fort-fidelity pass (batch Z)
+# Nagaur Fort (Ahhichatragarh): fort-fidelity pass, constructed layer (2026-12-07)
 
-Date of pass: 2026-11-14. Branch `fort-fidelity`. Trace: `data/traces/nagaur-fort-q97119606.trace.json` (auto-T1, `tools/build-t1.mjs`). No hand level.
+Supersedes the 2026-11-14 location-only note. Trace: `data/traces/nagaur-fort-q97119606.trace.json` (auto-T1, never edited). Curation: `tools/trace/curation/nagaur-fort-q97119606.mjs`.
 
-**Method and limit.** Text sources were read through WebSearch/WebFetch. The sandbox could not reach OSM, Overpass, Wikimedia, Archnet or the plan hosts, so no plan or photograph was registered and nothing here reaches T2. Some pages reached us only as summaries from the fetch tool.
+**Check of place.** The OSM outline (way 160231872, historic=fort, barrier=city_wall, name "Naguar Fort") spans x -237..219 m, y -241..178 m of a 757 m grid centred on the ledger point: right object, centred. It is a 15-node polygon; no gates, bastions or tower positions are mapped. Terrain is the 30 m Terrarium DEM (flat site, about 298-312 m).
 
-## Identity
-Ledger: fort, Nagaur district, Rajasthan, confidence high.
+## Sources read
+| Source | URL | Licence | Used for |
+|---|---|---|---|
+| AKDN, Rehabilitation of Nagaur Fort (read in the 2026-11-14 pass) | https://the.akdn/en/how-we-work/our-agencies/aga-khan-trust-culture/akaa/rehabilitation-nagaur-fort | web page, facts only | early 12th-century fort, seven successive gates re-created, 145,686 sq m, restoration 1993-2009 |
+| eSamskriti, "Nagaur Fort" (secondary, travel text) | https://www.esamskriti.com/a/Rajasthan/Nagaur-Fort.aspx | web page, facts only | outer wall 1.8 km, 36 acres; bent entrance (left then right turn); Suraj Pol, Kachari Pol, Middle Pol; stone fort in 1119; named palaces (Hadi Rani, Abha, Bakht Singh, Deepak, Sheesh) |
+| The Daily Guardian, "The serpent's crown" (secondary) | https://thedailyguardian.com/travel/the-serpents-crown-a-desert-fortress-reborn-in-nagaur-621061/ | web page, facts only | 36 acres, 12th-18th centuries, twelve rulers, "massive walls" and "a series of imposing gates", restoration from the 1980s by the Mehrangarh Museum Trust |
 
-## Documented (text sources)
+Not read (search leads only): Lonely Planet, Holidify, Deccan Herald "Caught in a time warp", Chalbanjare, indiaroyalfamilies.com.
 
-| Fact | Source | Strength |
-|---|---|---|
-| Built in the early 12th century and altered repeatedly; described as one of the first Muslim strongholds in northern India. | Aga Khan Development Network, Rehabilitation of Nagaur Fort | good (project record) |
-| Listed area 145,686 sq m (the page does not say what it measures). | same | unclear |
-| The historic approach passes seven successive gates, re-created in the rehabilitation; the water system (ninety fountains in gardens and buildings) was found and restored. | same | good |
-| Rehabilitation by architect Minakshi Jain for the Mehrangarh Museum Trust, designed 1993-2005, completed 2007-2009; shortlisted for the 2011-13 Aga Khan Award for Architecture. | same | good |
-| The DEM shows a flat site: 298-312 m (14 m of relief) in the 400 m window. | Terrarium z15 | derived |
+## Documented
+- Mapped outline and mapped perimeter wall line (OSM, ODbL), no height.
+- Written: a walled fort of about 36 acres with an outer wall about 1.8 km long; seven successive gates on the historic approach, three named (Suraj Pol, Kachari Pol, Middle Pol) with a left-right bent entrance; no wall height, thickness or bastion count in any source read.
 
-## Inferred (flagged, not drawn as fact)
+## Inferred (drawn only as schematic)
+- A rampart on the OSM outline (assumed 8 m high, 3 m thick). The 1.8 km quoted does not match the mapped outline (about 1.3 km), so the mapped line is a simplified boundary.
 
-- none
+## Not drawn, and why
+Seven gates and their order (no positions), bastions (none mentioned), palaces and baradaris (no footprints), water system and fountains, Akbari Mahal, ditch.
 
-## What the trace contains
+## Plan and photo leads for T2 (none opened; Commons/Archnet unreachable)
+- Archnet site 6297 (rehabilitation drawings), https://archnet.org/sites/6297, licence unknown, probably restricted.
+- Mehrangarh Museum Trust / Minakshi Jain rehabilitation plans (AKDN Award 2011-13 documentation).
+- Commons category "Nagaur Fort" for a plan or aerial photo: check each file page licence (CC BY-SA excluded).
 
-- Tier **T1**, status **location-only**, window 400 x 400 m centred on 27.199249, 73.737941.
-- Terrain: Terrarium z15 grid, 297.8 to 312.31 m, source resolution about 30 m (no terraces, ditches or scarps).
-- Elements: none (location and terrain only).
-- Builder note: site: no closed historic=* way/relation found; location-only scene
-
-Nothing is drawn that is not in the list above: no gate, bastion, wall height or building is placed without a plan position or sourced height.
-
-## Evidence still missing
-
-- Patrons and dynasties, construction phases between the 12th century and the 1990s.
-- Wall, gate and palace dimensions; a site plan. Archnet site 6297 (rehabilitation drawings) was found and is unreachable from the sandbox.
-
-## Sources
-
-- [AKDN, Rehabilitation of Nagaur Fort](https://the.akdn/en/how-we-work/our-agencies/aga-khan-trust-culture/akaa/rehabilitation-nagaur-fort)
-- [Archnet site 6297, not opened](https://archnet.org/sites/6297)
-- OpenStreetMap contributors (ODbL) and Terrarium elevation tiles (Mapzen / AWS Open Data), credited per `data/geometry/<id>/meta.json`
+## Missing
+Site plan with gates and walls, wall heights, construction phases between the 12th century and the 18th, gate positions.

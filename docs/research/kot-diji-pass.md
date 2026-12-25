@@ -1,43 +1,40 @@
-# Kot Diji Fort (Fort Ahmadabad): fort-fidelity pass (batch Z)
+# Kot Diji Fort (Fort Ahmadabad): fort-fidelity pass
 
-Date of pass: 2026-11-14. Branch `fort-fidelity`. Trace: `data/traces/kot-diji.trace.json` (auto-T1, `tools/build-t1.mjs`). No hand level.
+Earlier passes: 2026-11-14 (batch Z), outline-only, text from Wikipedia; superseded by this pass (2026-12-06), which adds the constructed layer.
 
-**Method and limit.** Text sources were read through WebSearch/WebFetch. The sandbox could not reach OSM, Overpass, Wikimedia, Archnet or the plan hosts, so no plan or photograph was registered and nothing here reaches T2. Some pages reached us only as summaries from the fetch tool.
+## Site check
+Base trace `data/traces/kot-diji.trace.json`, centred 27.345472, 68.706683, 59 m from the ledger point 27.345079, 68.706283. OSM way 478535210 (building=yes, name "Kot Diji Fort", Q6433738), 307 x 476 m, perimeter 1,770 m, within 2% of the 1.8 km in the text. It is this fort. Terrain: Terrarium z15, 157 x 157 grid, window 776 m, DEM relief 48-86 m. All elements lie inside the grid.
 
-## Identity
-Ledger: fort, Sindh, Pakistan, confidence high, Wikidata Q6433738.
+## Mapped
+1 outline (footprint, not a wall survey) and 41 roads. Kept as in the base trace. No wall, gate, tower or building is mapped.
 
-## Documented (text sources)
+## Written sources read
+- Wikipedia, Kot Diji Fort (fetched, stored copy): built 1785-1795 (infobox 1795) by Mir Sohrab Khan Talpur; hill 110 ft at the south end of the Rohri Hills; walls 30 ft; perimeter 1.8 km; three towers 50 ft; cannon sites, inner passages, reservoir, munition store, prison, courtroom, cells, small royal residence; partly under local families.
+- UNESCO tentative list entry 6968 (fetched): built 1797 as Qila-e-Ahmadabad (other dates 1785-95 elsewhere on the page); used as a prison after Miani 1843; walls follow the narrow hilltop (north-south); outer mud wall about 5 km; 50 segmental bastions; kiln brick with some stone; main gate Shahi Darwaza facing SOUTH, 4.6 x 3 m, flanked by merlon-topped bastions; wooden door with 234 iron spikes; three gate lines, third is Fatah Thul; royal pavilion on the eastern side. (The page's area figure of 1.8 km2 contradicts the 1.8 km perimeter and is not used.)
+- Dawn, https://dawn.com/news/1177325 (fetched): 1785-1795; one main entrance on the EAST with a curved approach; second gate to a semicircular courtyard; third gate at the end of a tunnel-like passage; named bastions (Fateh Thul, Jaisalmer Thul at the eastern corner, Maryam Thul, Saffan Safa, Malik Maidan Burj, Shaheed Badshah Burj in the northwest); reservoir, ammunition depot, harem, prison, court hall; three small secret passages.
+- Tribune, https://tribune.com.pk/story/1591615/entertainment (fetched): built 1785; about 50 bastions with arrow-slits; "18 km" boundary wall (conflicts with the 5 km above); gates with iron-tipped doors.
+- Sindh Antiquities and further Dawn pages appeared in search but were not opened.
 
-| Fact | Source | Strength |
-|---|---|---|
-| Built 1785-1795 (infobox: 1795) by Mir Sohrab Khan Talpur; formal name Fort Ahmadabad. | Wikipedia, Kot Diji Fort (citing Tribune 2015, Dawn 2015, The Nation 2017, Pakistan Today 2012) | secondary; the page uses both dates |
-| Stands on a hill about 110 ft (33.5 m) high at the southern end of the Rohri Hills; walls about 30 ft (9 m) high around the upper hill; perimeter about 1.8 km; three towers about 50 ft (15 m) high. | same | secondary |
-| Features listed: cannon emplacements, inner passages, a water reservoir, munition storage, a prison, a courtroom, cells and a small royal residence. Positions, gate count and gate design are not given. | same | secondary |
-| Terrain check: the DEM relief across the window is 48-86 m (about 38 m), consistent with a hill of the stated height. | Terrarium z15 | derived; consistent, not a measurement of the hill |
+## Documented facts used
+Wall about 9 m (30 ft), perimeter about 1.8 km, three towers about 15 m, about 50 bastions, 1785-95 build, brick. Conflicts: main gate east (Dawn) vs south (UNESCO text); outer wall 5 km vs 18 km; completion 1795 vs 1797.
 
-## Inferred (flagged, not drawn as fact)
+## Inferred
+The OSM footprint stands in for the wall line. Tied only to the perimeter match.
 
-- OSM way 478535210 is tagged building=yes with the name "Kot Diji Fort" and Wikidata Q6433738. Its computed perimeter is 1,770 m, within 2% of the 1.8 km in the text, so it is treated as the fort footprint. **That match is evidence it is the fort, not a survey of the wall line.**
+## Plans and images
+None found with an open licence in search results; the sandbox cannot reach Commons. No image was registered. Tier stays T1.
 
-## What the trace contains
+## Constructed layer (era 1795, tinted, all schematic)
+- Rampart on the outline, 9 m (30 ft, press text), 4 m thick assumed.
+- About 50 round bastions at even spacing (1.77 km / 50), 10 m assumed (1 m above the rampart); positions are not evidence.
+- One gate (Shahi Darwaza) cut at the easternmost outline point, following Dawn; with a tower pair 12 m assumed, from the UNESCO text on merlon-topped flanking bastions. Side is disputed.
+- Eras: 1795 (documented layer carried back, inferred) and today.
 
-- Tier **T1**, status **outline-only**, window 776 x 776 m centred on 27.345472, 68.706683.
-- Terrain: Terrarium z15 grid, 47.79 to 86.31 m, source resolution about 30 m (no terraces, ditches or scarps).
-- Elements: {'outline': 1, 'road': 41}.
-- Builder note: site: osm:way/478535210 historic=(none; chosen by siteWay) Q6433738 59 m from ledger point
-- Builder note: origin moved 59 m from the ledger point to the outline centroid
-- `outline` (outline) osm:way/478535210 Kot Diji Fort: 307 x 476 m, ev mapped, conf 0.65. OSM tags this way building=yes, name=Kot Diji Fort, not historic=*; promoted to the site outline by the siteWay build option
+## Not drawn and why
+The three 50 ft towers (no positions), second and third gates and tunnel, named bastion positions, outer mud wall (5 km or 18 km, unreconciled), reservoir, magazine, prison, court hall, harem, eastern pavilion, secret passages, the hill's scarps (30 m DEM cannot show them).
 
-Nothing is drawn that is not in the list above: no gate, bastion, wall height or building is placed without a plan position or sourced height.
-
-## Evidence still missing
-
-- Gate positions and design, tower positions, building footprints, any plan or aerial. Wall height 30 ft is from press text, so it is not drawn as a measured height.
+## Missing evidence for T2
+A plan or survey with the wall circuit, gate and tower positions and building footprints; an aerial image; ASI or Sindh Culture Department drawings; resolution of the gate side.
 
 ## Sources
-
-- [Wikipedia, Kot Diji Fort](https://en.wikipedia.org/wiki/Kot_Diji_Fort)
-- [Sindh Antiquities page, not opened](https://antiquities.sindhculture.gov.pk/tour/fort-of-kotdiji-district-khairpur/)
-- [Dawn, Preserving Kotdiji Fort, not opened](https://www.dawn.com/news/1316767/preserving-kotdiji-fort)
-- OpenStreetMap contributors (ODbL) and Terrarium elevation tiles (Mapzen / AWS Open Data), credited per `data/geometry/<id>/meta.json`
+Wikipedia Kot Diji Fort; UNESCO tentative list 6968; Dawn 1177325; Tribune 1591615; OpenStreetMap contributors (ODbL); Terrarium tiles (Mapzen / AWS Open Data).

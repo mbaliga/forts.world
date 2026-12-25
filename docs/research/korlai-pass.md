@@ -25,3 +25,7 @@ Alpha-U batch, 2026-11-14. Site id `korlai`. Tier reached **T1** (status `needs-
 - [Wikipedia: Korlai Fort](https://en.wikipedia.org/wiki/Korlai_Fort) (read 2026-11-14)
 - [OSM way 279967536](https://www.openstreetmap.org/way/279967536), [way 19799065](https://www.openstreetmap.org/way/19799065)
 - OpenStreetMap contributors (ODbL); Terrarium terrain tiles per AWS Open Data.
+
+
+## Addendum 2026-12-10 (evidence attempt, no constructed layer)
+Read Wikipedia "Korlai Fort" (secondary). It says: built 1521 by the Portuguese (an inscription gives 1646 to 1680); taken 1594; Sambhaji failed to take it 1687; Maratha 1739/1740; British 1818. Fort 2,828 ft long, average breadth 89 ft; seven named bastions, eleven gates (four outer, seven inner), 305 gun battlements, a hill-top church of 1630, the Santa Cruz cistern at the north point. It also says "the enclosing wall is 5 ft 3 in high", which is ambiguous (height or thickness) and conflicts with the mapped island outline (about 245 x 712 m against 862 x 27 m). Because the dimensions disagree with the map and no bastion or gate position is given, no constructed layer is drawn. Missing: a Portuguese plan (Chaul and Korlai plans exist in the Biblioteca Nacional de Portugal and Atlas of Mutual Heritage; not read), wall heights, bastion and gate positions.

@@ -20,3 +20,6 @@ Registering a Dutch plan to place the bastions by name, the gates and the Dutch-
 - OpenStreetMap contributors (ODbL), fetched by the fetch-geometry Action.
 - Terrarium terrain tiles per AWS Open Data.
 - Wikimedia Commons search results in `data/plans/search/galle.json` (candidates only; licences not yet verified).
+
+## Addendum 2026-12-09 (written descriptions)
+Fetch of https://wikiwand.com/en/Galle_Fort returned a stub: Portuguese 1588, Dutch from 1649, granite and coral, siege 1640, UNESCO 1988 ref 451. UNESCO .htm URL refused. Missing: bastion names and positions, rampart heights, gates, British phase. No constructed layer built.

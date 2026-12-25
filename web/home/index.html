@@ -1,9 +1,12 @@
 <meta charset="utf-8">
-<title>forts.world</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>forts.world: an open survey of the world's fortifications</title>
+<meta name="description" content="An open survey of the world's fortifications: where each stands, what survives, and how much the evidence lets us rebuild. Documented and conjectural reconstruction kept apart, with sources.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<script src="/shared/site.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Cinzel:wght@600;700&family=Marcellus&family=Amiri:wght@400;700&family=Cormorant+SC:wght@500;700&family=Rozha+One&family=Tiro+Devanagari+Hindi&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+Brahmi&family=Noto+Serif+Tamil:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Geist+Mono:wght@400;500&family=Cinzel:wght@600;700&family=Marcellus&family=Amiri:wght@400;700&family=Cormorant+SC:wght@500;700&family=Rozha+One&family=Tiro+Devanagari+Hindi&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+Brahmi&family=Noto+Serif+Tamil:wght@500&display=swap">
 <style>
 @property --panel { syntax: '<color>'; inherits: true; initial-value: #14181a; }
 @property --panel2 { syntax: '<color>'; inherits: true; initial-value: #1b2023; }
@@ -14,8 +17,9 @@
 /* Two registers. Until you pick a fort or a viewpoint the map is a sterile lens: monotone land, terrain contours, forts as points,
    people's known worlds as stacked layers. Picking something brings in that culture's palette, type and ornament, on its card only. */
 :root {
-  --paper: #f3f3f0; --sea: #e7eae9; --land: #fafaf8; --coast: rgba(22,25,26,.28); --ink: #16191a; --mute: #5d6669; --faint: #9aa2a4;
-  --line: rgba(22,25,26,.12); --glass: rgba(250,250,248,.72); --fog: rgba(231,234,233,.82); --halo: rgba(250,250,248,.9); --dot: rgba(22,25,26,.62);
+  --paper: #f4f0e7; --sea: #e9e6dc; --land: #fbf8f1; --coast: rgba(40,32,22,.3); --ink: #1d1a15; --mute: #675f52; --faint: #a39a8a;
+  --line: rgba(40,32,22,.14); --glass: rgba(251,248,241,.74); --fog: rgba(233,230,220,.82); --halo: rgba(251,248,241,.9); --dot: rgba(40,32,22,.62);
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
   --panel: #14181a; --panel2: #1b2023; --on: #eef1f1; --onmute: #9aa4a6; --trim: #6b767a; --trim2: #d9dfe0; --pattern: none; --chromefont: "Geist";
   --sans: "Geist", "Helvetica Neue", Arial, system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -81,7 +85,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hero .counter { position: absolute; z-index: 3; top: 18px; left: max(16px, env(safe-area-inset-left, 0px)); }
 .word { margin: 0; font: 600 clamp(44px, 7.4vw, 100px)/.92 var(--sans); letter-spacing: -.045em; }
 .word span { color: var(--faint); }
-.thesis { margin: 0; font: 400 clamp(17px, 1.8vw, 21px)/1.4 var(--sans); max-width: 25ch; color: var(--mute); text-wrap: balance; }
+.thesis { margin: 0; font: 400 clamp(19px, 2vw, 24px)/1.32 var(--serif); max-width: 27ch; color: var(--ink); text-wrap: balance; }
 .menu { display: grid; width: min(320px, 100%); }
 .menu a { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 2px; text-decoration: none; font: 500 15px/1 var(--sans); border-bottom: 1px solid var(--line); }
 .menu a.go { padding: 13px 18px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); margin-bottom: 6px; }
@@ -93,7 +97,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .seen .m { font: 400 12px var(--mono); color: var(--onmute); }
 
 .section { padding-block: 72px 6px; display: grid; gap: 20px; }
-.section h2 { margin: 0; font: 600 clamp(26px, 3.2vw, 40px)/1.1 var(--sans); letter-spacing: -.03em; text-wrap: balance; max-width: 26ch; }
+.section h2 { margin: 0; font: 500 clamp(28px, 3.5vw, 44px)/1.08 var(--serif); letter-spacing: -.018em; text-wrap: balance; max-width: 24ch; }
 .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px; }
 .grid3 h3 { margin: 0 0 6px; font: 600 16px/1.3 var(--sans); }
 .grid3 p { margin: 0; color: var(--mute); }
@@ -116,6 +120,76 @@ footer.site li a { text-decoration: none; }
 footer.site li a:hover { text-decoration: underline; }
 footer.site .credits { padding-block: 0 36px; color: var(--mute); font: 400 12px/1.6 var(--mono); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 
+/* survey, method, log, wanted: the programme's own record, counted from the ledger */
+.sechead { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.label i { font-style: normal; color: var(--faint); margin-left: 8px; }
+.scope { display: flex; gap: 18px; }
+.scope button { border: 0; background: none; padding: 4px 0; cursor: pointer; font: 500 13px var(--sans); color: var(--faint); border-bottom: 1.5px solid transparent; }
+.scope button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.ladder { display: grid; gap: 0; margin-top: 8px; }
+.rung { display: grid; grid-template-columns: minmax(150px, 220px) 92px 1fr; gap: 6px 22px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.rung b { font: 600 16px/1.25 var(--sans); }
+.rung .n { font: 500 20px/1 var(--mono); font-variant-numeric: tabular-nums; text-align: right; letter-spacing: -.02em; }
+.rung .bar { height: 12px; position: relative; }
+.rung .bar i { position: absolute; left: 0; top: 0; bottom: 0; min-width: 2px; border-radius: 1px; transition: width .7s cubic-bezier(.2,.8,.2,1); }
+.rung p { grid-column: 1 / -1; margin: 0; color: var(--mute); font-size: 13.5px; max-width: 70ch; }
+/* texture, not colour, carries the class: solid, dense hatch, open hatch, dots, outline */
+.tx-plan { background: var(--ink); }
+.tx-curated { background: repeating-linear-gradient(135deg, var(--ink) 0 2px, transparent 2px 4px); }
+.tx-outline { background: repeating-linear-gradient(135deg, var(--mute) 0 1px, transparent 1px 5px); }
+.tx-terrain { background: radial-gradient(circle, var(--mute) 1px, transparent 1.3px) 0 0 / 6px 6px; }
+.tx-none { box-shadow: inset 0 0 0 1px var(--faint); }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 36px; padding-top: 6px; font: 400 12.5px/1.5 var(--mono); color: var(--mute); }
+.facts b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.grid3 h3 .sw { display: inline-block; width: 14px; height: 14px; margin-right: 9px; vertical-align: -1px; border-radius: 2px; }
+.sw-doc { background: var(--ink); } .sw-con { background: repeating-linear-gradient(135deg, var(--ink) 0 2px, transparent 2px 4px); } .sw-not { box-shadow: inset 0 0 0 1px var(--faint); }
+.rules { list-style: none; margin: 14px 0 0; padding: 0; counter-reset: r; display: grid; gap: 0; max-width: 820px; }
+.rules li { counter-increment: r; display: grid; grid-template-columns: 44px 1fr; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.rules li::before { content: counter(r, decimal-leading-zero); font: 500 12px/1.9 var(--mono); color: var(--faint); }
+.more { margin: 4px 0 0; font-size: 14px; } .more span { color: var(--faint); margin: 0 8px; } .more a { text-underline-offset: 3px; }
+.loglist, .wantlist { display: grid; }
+.logrow { display: grid; grid-template-columns: 120px 1fr auto; gap: 18px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.logrow time { font: 500 12.5px var(--mono); color: var(--mute); font-variant-numeric: tabular-nums; }
+.logrow b { font: 500 15.5px/1.3 var(--sans); } .logrow span { font: 400 12px var(--mono); color: var(--faint); }
+.logrow:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.wantrow { display: grid; grid-template-columns: minmax(150px, 240px) 1fr; gap: 6px 22px; padding: 13px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.wantrow b { font: 600 15.5px/1.3 var(--sans); } .wantrow span { color: var(--mute); }
+.reach { border: 0; padding: 18px 0 0; }
+@media (max-width: 600px) {
+  .rung { grid-template-columns: 1fr auto; } .rung .bar { grid-column: 1 / -1; order: 3; } .rung p { order: 4; }
+  .logrow { grid-template-columns: 92px 1fr; } .logrow span { display: none; }
+  .wantrow { grid-template-columns: 1fr; }
+}
+
+/* plates: each rebuilt fort wears its builders' palette, and is drawn from its own model */
+.rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; margin-top: 6px; }
+.rcard { display: grid; grid-template-rows: auto 1fr; text-decoration: none; overflow: hidden; padding: 20px 16px 14px !important; gap: 10px; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+.rcard:hover { transform: translateY(-3px); }
+.rcard .rplan { aspect-ratio: 1 / 1; display: grid; place-items: center; color: var(--on); }
+.rcard .rplan svg, .fig .rplan svg { width: 100%; height: 100%; display: block; }
+.rcard b { font: 700 19px/1.15 var(--display); color: var(--on); }
+.rcard .s2 { font: 400 16px/1.3 var(--script); color: var(--trim2); }
+.rcard .nm { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.rcard .chips { margin-top: 8px; } .rcard .chip { border-color: color-mix(in srgb, var(--trim) 60%, transparent); color: var(--on); }
+.rcard .m { display: block; margin-top: 8px; font: 400 11px/1.4 var(--mono); color: var(--onmute); }
+.pl-ground { fill: currentColor; fill-opacity: .07; stroke: currentColor; } .pl-wall { fill: none; stroke: currentColor; stroke-linejoin: round; }
+.pl-bd { fill: currentColor; fill-opacity: .82; } .pl-water { fill: var(--trim2, currentColor); fill-opacity: .38; } .pl-rd { fill: none; stroke: currentColor; stroke-opacity: .32; } .pl-cl { fill: none; stroke: currentColor; stroke-opacity: .6; }
+.pl-t { fill: currentColor; font-family: var(--mono); font-weight: 500; }
+/* the archive strip: what was drawn then, beside what is modelled now */
+#archive { display: block; } #archive .strip { margin-top: 22px; }
+.strip { display: flex; gap: 22px; overflow-x: auto; padding: 6px max(16px, calc((100vw - 1240px) / 2 + 16px)) 18px; scroll-snap-type: x proximity; scroll-padding-left: max(16px, calc((100vw - 1240px) / 2 + 16px)); scrollbar-width: thin; }
+.fig { flex: none; margin: 0; display: grid; gap: 10px; scroll-snap-align: start; align-content: start; }
+.fig .frame { height: clamp(300px, 46vh, 460px); background: #efe7d6; border-radius: 3px; box-shadow: 0 1px 0 rgba(40,32,22,.2), 0 14px 34px -18px rgba(40,32,22,.45); overflow: hidden; }
+.fig .frame img { height: 100%; width: 100%; object-fit: cover; display: block; }
+.fig .frame.model { aspect-ratio: 1 / 1; background: var(--land); color: var(--ink); padding: 14px; box-sizing: border-box; box-shadow: inset 0 0 0 1px var(--line); }
+.fig figcaption { font: 400 12px/1.5 var(--mono); color: var(--mute); width: 0; min-width: 100%; overflow-wrap: anywhere; } .fig figcaption b { display: block; font: 500 15px/1.3 var(--serif); color: var(--ink); margin-bottom: 2px; }
+.fig figcaption a { text-underline-offset: 3px; }
+.fig .then { color: var(--faint); letter-spacing: .1em; text-transform: uppercase; font-size: 10.5px; display: block; margin-bottom: 4px; }
+
+@media (max-width: 600px) {
+  .rgrid { grid-template-columns: 1fr 1fr; gap: 10px; } .rcard { padding: 18px 10px 10px !important; } .rcard b { font-size: 15px; } .rcard .s2 { display: none; } .rcard .chip { font-size: 10px; padding: 4px 6px; } .rcard .m { display: none; }
+  .fig .frame { height: 300px; }
+}
 /* ---------- time map ---------- */
 .mapview { position: fixed; inset: 0; z-index: 40; background: var(--sea); overflow: hidden; }
 .mapview > canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
@@ -146,11 +220,16 @@ footer.site .credits { padding-block: 0 36px; color: var(--mute); font: 400 12px
 .tuck svg { width: 14px; height: 14px; transition: transform .45s ease; }
 .side.left .tuck { right: -36px; } .side.right .tuck { left: -36px; }
 .side.tucked .tuck svg { transform: rotate(180deg); }
-.era { padding: 14px 18px 16px; display: grid; gap: 8px; }
+.era { padding: 14px 18px 16px; display: grid; grid-template-rows: auto auto auto auto 1fr auto; gap: 8px; height: 360px; box-sizing: border-box; overflow: hidden; }
+.era .tabs { display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -4px; }
+.era .tabs button { flex: none; padding: 5px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--trim) 55%, transparent); background: none; color: var(--onmute); font: 500 11.5px/1 var(--sans); cursor: pointer; }
+.era .tabs button[aria-selected="true"] { background: var(--trim); border-color: var(--trim); color: var(--panel); }
+.era .tabs:empty { display: none; }
+.era .body { display: grid; gap: 6px; align-content: start; min-height: 0; overflow: auto; scrollbar-width: thin; }
 .era .when { font: 500 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--onmute); display: flex; justify-content: space-between; gap: 8px; }
 .era h3 { margin: 0; font: 700 21px/1.15 var(--display); letter-spacing: .005em; text-wrap: balance; }
 .era p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--onmute); }
-.era .nums { display: flex; flex-wrap: wrap; gap: 4px 16px; font: 400 12px var(--mono); color: var(--onmute); font-variant-numeric: tabular-nums; border-top: 1px solid color-mix(in srgb, var(--trim) 45%, transparent); padding-top: 8px; }
+.era .nums { display: flex; flex-wrap: wrap; align-content: flex-start; align-self: end; gap: 4px 16px; font: 400 12px var(--mono); color: var(--onmute); font-variant-numeric: tabular-nums; border-top: 1px solid color-mix(in srgb, var(--trim) 45%, transparent); padding-top: 8px; }
 .era .nums b { color: var(--on); font-weight: 500; }
 .era .s { font: 400 16px/1.2 var(--script); color: var(--trim2); }
 .rightcol { top: calc(env(safe-area-inset-top, 0px) + 92px); right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 150px); width: 280px; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
@@ -180,6 +259,9 @@ footer.site .credits { padding-block: 0 36px; color: var(--mute); font: 400 12px
 .layers .gap { margin: 8px 6px 2px; font: 400 11.5px/1.45 var(--mono); color: var(--mute); }
 
 .card { flex: none; padding: 14px 18px 16px; display: grid; gap: 9px; }
+.legend2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; padding: 0 6px 4px; font: 400 12px/1.3 var(--sans); color: var(--ink); }
+.legend2 span { display: flex; align-items: center; gap: 7px; } .legend2 span:nth-child(n+5) { grid-column: 1 / -1; }
+.legend2 img, .legend2 svg { flex: none; }
 .ctl { display: grid; grid-template-columns: 30px 18px 1fr; align-items: center; gap: 8px; padding: 3px 6px 3px 2px; border-radius: 8px; }
 .ctl .glyph { width: 18px; height: 14px; display: block; color: var(--ink); }
 .ctl b { font: 500 13px/1.25 var(--sans); }
@@ -189,6 +271,15 @@ footer.site .credits { padding-block: 0 36px; color: var(--mute); font: 400 12px
 .play { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--ink); color: var(--paper); display: grid; place-items: center; cursor: pointer; flex: none; }
 .play svg { width: 14px; height: 14px; }
 .timehead .yl { display: flex; align-items: center; gap: 12px; }
+.dock { display: flex; align-items: center; gap: 8px; }
+.dock .dockhint { font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin-left: 10px; }
+.drop { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #f2c14e; color: #1a1406; display: grid; place-items: center; cursor: grab; touch-action: none; padding: 0; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.drop svg { width: 22px; height: 22px; }
+.drop[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ghost { position: fixed; z-index: 60; width: 44px; height: 44px; margin: -40px 0 0 -22px; border-radius: 50%; background: #f2c14e; color: #1a1406; display: grid; place-items: center; pointer-events: none; box-shadow: 0 6px 18px rgba(0,0,0,.35); transition: transform .12s ease; }
+.ghost svg { width: 24px; height: 24px; }
+.ghost.over { transform: scale(1.12) translateY(-4px); }
+@media (max-width: 760px) { .dock .dockhint, .dock .label { display: none; } }
 .card h4 { margin: 0; font: 700 20px/1.15 var(--display); padding-right: 26px; }
 .card .s { font: 400 18px/1.25 var(--script); color: var(--trim2); }
 .card .meta { font: 400 12px/1.5 var(--mono); color: var(--onmute); }
@@ -223,99 +314,226 @@ footer.site .credits { padding-block: 0 36px; color: var(--mute); font: 400 12px
   .mtop { grid-template-columns: 1fr auto; } .mtop .titleline { grid-column: 1 / -1; grid-row: 2; justify-items: start; text-align: left; } .wordmark.big { font-size: 20px; }
   .rightcol { top: auto; width: min(290px, 78vw); bottom: calc(env(safe-area-inset-bottom, 0px) + 128px); max-height: 42vh; }
   .side.left { top: calc(env(safe-area-inset-top, 0px) + 136px); width: min(300px, 74vw); } .era { padding: 10px 14px 12px; gap: 4px; }
-  .era p, .era .nums, .era .s { display: none; } .era h3 { font-size: 16px; }
+  .era p, .era .nums, .era .s { display: none; } .era h3 { font-size: 16px; } .era { height: auto; grid-template-rows: none; }
   .year { font-size: 26px; }
+}
+/* phones: one column, nothing wider than the screen, the map stays the main thing */
+html, body { overflow-x: clip; }
+@media (max-width: 600px) {
+  .nav .wrap { flex-wrap: wrap; gap: 8px 12px; padding-block: 9px; }
+  .nav .counter { font-size: 10.5px; gap: 0 8px; } .counter i { display: none; }
+  .links { gap: 10px; } .links .cta { display: none; } .links a.t { font-size: 13px; }
+  .mtop { padding: 10px 14px 0; gap: 6px 10px; } .mtop .tools { gap: 4px; } .mtop .ibtn { height: 30px; min-width: 30px; }
+  #soundBtn { display: none; } #titleS { display: none; } .mtop .titleline .stats { margin-top: 0; }
+  .side.left { top: calc(env(safe-area-inset-top, 0px) + 92px); left: 12px; width: calc(100vw - 72px); }
+  .side.left .tuck { right: -34px; } .side.left.tucked { transform: translateX(calc(-100% + 22px)); }
+  .era { padding: 8px 12px 10px; } .era h3 { font-size: 15px; } .era .when { font-size: 10px; } .era .tabs button { padding: 3px 8px; font-size: 11px; }
+  .rightcol { right: 12px; width: min(300px, 84vw); max-height: 46vh; bottom: calc(env(safe-area-inset-bottom, 0px) + 118px); }
+  .side.right.tucked { transform: translateX(calc(100% - 22px)); }
+  .mbottom { left: 12px; right: 12px; } .mbottom canvas { height: 54px; }
+  .year { font-size: 24px; } .play { width: 34px; height: 34px; }
+  .legend2 { font-size: 11.5px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #titleS, .mtop .counter, #soundBtn { display: none; } .mtop { padding: 8px 16px 0; } .mtop .titleline { grid-column: auto; grid-row: auto; }
+  .mtop { grid-template-columns: auto 1fr auto; }
+  .side.left { top: calc(env(safe-area-inset-top, 0px) + 64px); width: 230px; } .era { height: auto; padding: 8px 12px; gap: 4px; grid-template-rows: none; }
+  .era p, .era .nums, .era .s { display: none; } .era h3 { font-size: 14px; }
+  .rightcol { top: calc(env(safe-area-inset-top, 0px) + 56px); bottom: calc(env(safe-area-inset-bottom, 0px) + 104px); max-height: none; }
+  .side.right.tucked { transform: translateX(calc(100% - 22px)); } .side.left.tucked { transform: translateX(calc(-100% + 22px)); }
+  .mbottom canvas { height: 46px; } .year { font-size: 22px; } .play { width: 32px; height: 32px; } .drop { width: 36px; height: 36px; }
+}
+</style>
+<link rel="stylesheet" href="/shared/site.css">
+<style>
+/* Night: the home page leads with the record (a 1774 engraving of Murud-Janjira), then the walks, then the map */
+.hero .counter { display: none; }
+body.fw-home .fwbar { position: fixed; left: 0; right: 0; background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; transition: background .25s, border-color .25s; }
+body.fw-home.fw-scrolled .fwbar { background: color-mix(in srgb, var(--fw-bg) 88%, transparent); border-color: var(--fw-line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.lead { position: relative; min-height: min(100svh, 940px); display: grid; align-items: end; overflow: hidden; isolation: isolate; }
+.lead picture { position: absolute; left: 0; right: 0; top: 0; height: 76%; z-index: -2; overflow: hidden; }
+.lead img.lead-im { width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; transform: scale(1.03); animation: drift 38s ease-in-out infinite alternate; opacity: .9; }
+@keyframes drift { to { transform: scale(1.09) translate(-1.2%, -.6%); } }
+@media (prefers-reduced-motion: reduce) { .lead img.lead-im { animation: none; } }
+.lead::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fw-bg) 50%, transparent) 0, transparent 12%, transparent 46%, color-mix(in srgb, var(--fw-bg) 78%, transparent) 61%, var(--fw-bg) 73%); }
+.lead-in { padding-block: 0 clamp(28px, 6vh, 64px); display: grid; gap: 20px; }
+.lead h1 { margin: 0; font: 600 clamp(40px, 5.6vw, 84px)/.96 var(--fw-sans); letter-spacing: -.045em; max-width: 17ch; text-wrap: balance; }
+.lead h1 em { font-style: normal; color: var(--fw-accent); }
+.lead p { margin: 0; max-width: 44ch; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.45; color: color-mix(in srgb, var(--fw-ink) 86%, transparent); }
+.lead-go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 6px; }
+.lead-go .fw-cta { padding: 15px 24px; font-size: 16px; }
+.txt { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 500 15px var(--fw-sans); color: var(--fw-ink); }
+.txt::after { content: "›"; font-size: 20px; line-height: 0; color: var(--fw-mute); transition: transform .2s; } .txt:hover::after { transform: translateX(3px); }
+.cap { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: clamp(28px, 6vh, 64px); display: flex; align-items: center; gap: 8px; font: 400 12px var(--fw-mono); color: var(--fw-mute); }
+/* figures: one row of four, the bars on a log scale so the small stages still show */
+.figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 40px; padding-block: 40px 8px; }
+.fig-n { font: 500 clamp(30px, 3.6vw, 50px)/1 var(--fw-mono); font-variant-numeric: tabular-nums; letter-spacing: -.045em; }
+.fig-l { margin-top: 12px; color: var(--fw-mute); font-size: 14px; line-height: 1.4; max-width: 22ch; }
+.fig-bar { height: 8px; margin-top: 16px; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--fw-ink) 22%, transparent) 0 1px, transparent 1px 5px); }
+.fig-bar i { display: block; height: 100%; background: repeating-linear-gradient(135deg, var(--fw-accent) 0 2px, color-mix(in srgb, var(--fw-accent) 55%, transparent) 2px 4px); min-width: 3px; }
+.figs-note { display: flex; align-items: center; gap: 10px; margin-top: 18px; color: var(--fw-faint); font: 400 12px var(--fw-mono); position: relative; }
+/* the three walks: tall plates showing a historic drawing of each fort */
+.sec { padding-block: clamp(72px, 11vh, 140px) 0; }
+.sec-h { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.sec-h h2 { margin: 0; font: 600 clamp(28px, 3.4vw, 46px)/1.02 var(--fw-sans); letter-spacing: -.035em; max-width: 18ch; text-wrap: balance; }
+.walks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
+.walk { display: grid; gap: 14px; text-decoration: none; color: inherit; }
+.walk .pl { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 18px; background: #0b0e10; }
+.walk .pl img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .6s; filter: saturate(.9) brightness(.92); }
+.walk:hover .pl img { transform: scale(1.04); filter: none; }
+.walk .st { position: absolute; left: 14px; top: 14px; padding: 6px 11px; border-radius: 99px; font: 500 12px var(--fw-sans); background: color-mix(in srgb, var(--fw-bg) 70%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.walk .st.live { background: var(--fw-accent); color: var(--fw-accent-ink); }
+.walk .yr { position: absolute; right: 14px; bottom: 12px; font: 400 11.5px var(--fw-mono); color: color-mix(in srgb, var(--fw-ink) 70%, transparent); }
+.walk b { font: 600 22px/1.15 var(--fw-sans); letter-spacing: -.02em; }
+.walk .w-p { color: var(--fw-mute); font-size: 14px; margin-top: -8px; }
+.walk .w-go { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.walk .w-go a { font: 500 14.5px var(--fw-sans); text-decoration: none; color: var(--fw-ink); }
+.walk .w-go a::after { content: " ›"; color: var(--fw-mute); }
+.walk .w-go a.fp { color: var(--fw-accent); }
+/* the time map moves below the walks: north up first, wider on phones */
+#atlas.hero { height: clamp(560px, 82vh, 820px); }
+#atlas .title { justify-content: flex-end; padding-bottom: 40px; }
+#atlas h2 { margin: 0; font: 600 clamp(30px, 3.8vw, 52px)/1 var(--fw-sans); letter-spacing: -.04em; max-width: 12ch; text-wrap: balance; }
+#atlas .seen .note { grid-column: 2; font: 400 11.5px var(--fw-mono); color: var(--fw-accent); }
+.menu { gap: 6px; }
+.menu a { border-bottom: 0; padding: 10px 2px; }
+.menu a.go { background: var(--fw-accent); color: var(--fw-accent-ink); align-self: start; }
+#method .walknote { margin: 22px 0 0; max-width: 70ch; color: var(--fw-mute); }
+/* quieter sections: no mono kicker on every block, one large line where it earns it */
+#home .label { display: none; }
+#home .section h2 { font-size: clamp(24px, 2.6vw, 36px); letter-spacing: -.03em; max-width: 26ch; }
+#survey h2, #method > h2 { font-size: clamp(28px, 3.4vw, 46px); }
+.strip { scroll-snap-type: x mandatory; } .strip .fig { scroll-snap-align: start; }
+.fund { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px 48px; align-items: end; padding: 36px 0 6px; }
+.fund p { margin: 0; color: var(--fw-mute); max-width: 60ch; } .fund .fw-cta { justify-self: start; }
+@media (max-width: 900px) {
+  .figs { grid-template-columns: 1fr 1fr; }
+  .walks { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; padding: 0 16px 8px; margin-inline: -16px; scrollbar-width: none; }
+  .walk { scroll-snap-align: start; }
+  .fund { grid-template-columns: 1fr; }
+  .cap { display: none; }
+}
+@media (max-width: 700px) {
+  .lead { min-height: 94svh; }
+  .lead picture { height: 58%; }
+  .lead::after { background: linear-gradient(180deg, color-mix(in srgb, var(--fw-bg) 50%, transparent) 0, transparent 12%, transparent 36%, color-mix(in srgb, var(--fw-bg) 80%, transparent) 48%, var(--fw-bg) 57%); }
+  .lead img.lead-im { object-position: 47% 78%; }
+  .lead h1 { max-width: 11ch; }
+  #atlas.hero { height: auto; }
+  #atlas.hero canvas { height: 46vh; }
+  #atlas .title { padding: 8px 16px 0; margin: 0; max-width: none; }
 }
 </style>
 
-<header class="nav">
-  <div class="wrap">
-    <div style="display:grid;gap:5px"><a class="wordmark big" href="#">forts<span>.</span>world</a><div class="counter" data-counter></div></div>
-    <nav class="links" aria-label="Main">
-      <a class="t" href="#map">Time map</a>
-      <a class="t" href="/wiki/">Wiki</a>
-      <a class="t hide-m" href="#mission">Mission</a>
-      <a class="t hide-m" href="#tables">Interactive tables</a>
-      <a class="t hide-m" href="#museums">For museums</a>
-      <a class="t hide-m" href="#shop">Shop</a>
-      <a class="t" href="https://github.com/mbaliga/forts.world" target="_blank" rel="noopener" title="forts.world on GitHub" style="display:inline-flex;gap:7px;align-items:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="hide-xs">GitHub</span></a>
-      <button class="ibtn icon" data-theme-toggle aria-label="Switch light or dark" title="Light / dark"></button>
-      <a class="cta" href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
+<header data-fwbar data-active="home" data-over></header>
 
 <main id="home">
-  <section class="hero" aria-label="forts.world">
+  <section class="lead" aria-label="forts.world">
+    <picture><source media="(max-width: 700px)" srcset="img/record/janjira-1774-view-m.webp"><img class="lead-im" src="img/record/janjira-1774-view.webp" alt="Murud-Janjira from the sea, engraved after A. Werner's survey, 1774" fetchpriority="high"></picture>
+    <div class="lead-in wrap">
+      <h1>The world's forts, <em>rebuilt from the record.</em></h1>
+      <p>An open survey of every fortified place on Earth. We read what was drawn, measured and written, rebuild from it, and say what we had to assume.</p>
+      <div class="lead-go"><a class="fw-cta" data-walk="janjira" href="/ten-forts.html?fort=janjira-hand&amp;mode=walk">Walk into Murud-Janjira</a><a class="txt" href="#atlas">See every fort</a></div>
+    </div>
+    <div class="cap">Murud-Janjira, 1774 <button class="fw-i" type="button" data-tip="lead-tip" aria-label="About this picture">i</button></div>
+    <div hidden id="lead-tip"><p><b>Plan and View of Gingerah</b>, after A. Werner's survey, engraved by P. Begbie and published by A. Dalrymple in 1774. Public domain.</p><p>Shown here as light on dark. Our model of the fort names its buildings from this sheet and later written accounts; its outline is traced from a recent drone photograph.</p></div>
+  </section>
+
+  <section class="wrap" aria-label="The survey in numbers">
+    <div class="figs" data-figures></div>
+    <div class="figs-note">How the numbers fit together <button class="fw-i" type="button" data-tip="figs-tip" aria-label="How the numbers fit together">i</button></div>
+    <div hidden id="figs-tip"><p><b>On the map:</b> every fortified place found in open map and reference data, dated or not.</p><p><b>In the register:</b> the ones checked, merged and given a record of their own.</p><p><b>Researched by hand:</b> forts whose history has been read, with each period dated.</p><p><b>Rebuilt in 3D:</b> forts modelled by hand from their plans and terrain. The bars are on a log scale.</p></div>
+  </section>
+
+  <section class="wrap sec" id="walk">
+    <div class="sec-h"><h2>Three forts you can walk into, beside the drawings that record them.</h2></div>
+    <div class="walks" id="walks"></div>
+  </section>
+
+  <section class="hero sec" id="atlas" aria-label="Every fort on the map">
     <canvas id="heroMap" aria-hidden="true"></canvas>
     <div class="title wrap">
-      <h1 class="word">forts<span>.</span>world</h1>
-      <p class="thesis">Every fort on Earth, seen through the eyes of the people who knew it.</p>
-      <nav class="menu" aria-label="Start">
+      <h2>Every fort on Earth, as each age saw it.</h2>
+      <nav class="menu" aria-label="The map">
         <a class="go" href="#map">Open the time map <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3l5 5-5 5"/></svg></a>
-        <a href="#walk">Walk inside a fort <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3l5 5-5 5"/></svg></a>
-        <a href="#museums">Bring it to your site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3l5 5-5 5"/></svg></a>
+        <a href="/atlas/">Browse every fort <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3l5 5-5 5"/></svg></a>
       </nav>
     </div>
-    <div class="seen plate frieze" id="seen"><img id="seenImg" alt="" src="img/people/today.webp"><span class="label" style="color:var(--onmute)">Seen by</span><b id="seenWho">You, today</b><span class="s2" id="seenScript"></span><span class="m" id="seenWhere">2026</span></div>
+    <div class="seen plate frieze" id="seen"><img id="seenImg" alt="" src="img/people/today.webp"><span class="label" style="color:var(--onmute)">Seen by</span><b id="seenWho">You, today</b><span class="s2" id="seenScript"></span><span class="m" id="seenWhere">2026</span><span class="note" id="seenNote" hidden>South at the top, as he drew it</span></div>
   </section>
 
-  <section class="wrap section" id="mission">
-    <span class="label">Mission</span>
-    <h2>Rebuild every fort on Earth, at every moment that mattered, as the people of the time saw it.</h2>
+  <section class="wrap section" id="recon">
+    <span class="label">Reconstructions</span>
+    <h2 id="reconHead">Forts rebuilt by hand, each at the periods its sources allow.</h2>
+    <div class="rgrid" id="wonders"></div>
+  </section>
+
+  <section class="section" id="archive">
+    <div class="wrap" style="display:grid;gap:20px"><span class="label">From the record</span>
+    <h2>Every model starts from a drawing made at the time.</h2></div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Historic plans and views beside the present models"></div>
+  </section>
+
+  <section class="wrap section" id="survey">
+    <div class="sechead"><span class="label">State of the survey <i id="asOf"></i></span>
+      <div class="scope" role="tablist" aria-label="Scope"><button role="tab" aria-selected="true" data-scope="world">World</button><button role="tab" aria-selected="false" data-scope="india">India</button></div></div>
+    <h2 id="surveyHead">Most of the register is still an outline.</h2>
+    <div class="ladder" id="ladder" aria-live="polite"></div>
+    <div class="facts" id="facts"></div>
+  </section>
+
+  <section class="wrap section" id="method">
+    <span class="label">Method</span>
+    <h2>Every part of a model records whether it is documented or assumed.</h2>
     <div class="grid3">
-      <div><h3>Map every fort</h3><p>Castles, forts, walled towns and ruins from open data, each with its sources.</p></div>
-      <div><h3>Rebuild them in time</h3><p>Walkable 3D at the moments that changed them, documented and constructed side by side.</p></div>
-      <div><h3>See it through their eyes</h3><p>Stack what a traveller, court or geographer knew as layers, and see where their worlds overlapped.</p></div>
+      <div><h3><i class="sw sw-doc"></i>Documented</h3><p>Only what a plan, survey, map or dated photograph supports. Where no source gives a height, the height stays unknown.</p></div>
+      <div><h3><i class="sw sw-con"></i>Constructed</h3><p>What written accounts describe. In the atlas it is drawn schematically and tinted, and each element states its basis and the rule behind its assumed height.</p></div>
+      <div><h3><i class="sw sw-not"></i>Not drawn</h3><p>In the atlas, a gate, bastion or storey with no source is left out, and the site's page says what is missing.</p></div>
     </div>
+    <p class="walknote">The walks are drawn to look real, so assumed walls, rooms and heights look like documented ones there. Each fort's page lists, period by period, what its scene rests on and what it assumes.</p>
+    <ol class="rules">
+      <li>Every element carries its source: a mapped way, a plan figure, a photograph, the terrain, or "inferred".</li>
+      <li>No fort borrows another's template. Its outline and its ground decide its shape.</li>
+      <li>Fact and inference are written up separately for each site, with the conflicts between sources.</li>
+      <li>Periods are dated, and each change between them is cited.</li>
+      <li>Images and textures are public domain only. Wikipedia is linked, never copied.</li>
+    </ol>
+    <p class="more"><a href="https://github.com/mbaliga/forts.world/blob/main/docs/fort-fidelity/STANDARD.md" target="_blank" rel="noopener">The reconstruction standard</a> <span>/</span> <a href="https://github.com/mbaliga/forts.world/blob/main/docs/fort-fidelity/WORKFLOW.md" target="_blank" rel="noopener">The workflow</a> <span>/</span> <a href="https://github.com/mbaliga/forts.world/tree/main/docs/research" target="_blank" rel="noopener">Research passes</a></p>
   </section>
 
-  <section class="wrap section" id="walk">
-    <span class="label">Walk inside</span>
-    <h2>Forts rebuilt at the moments that changed them.</h2>
-    <div class="wonders" id="wonders"></div>
+  <section class="wrap section" id="log">
+    <span class="label">Field log</span>
+    <h2>The work, day by day.</h2>
+    <div class="loglist" id="loglist"></div>
+    <p class="more"><a href="https://github.com/mbaliga/forts.world/tree/dev/docs/fort-fidelity" target="_blank" rel="noopener">All run notes and the ledger</a></p>
   </section>
 
-  <section class="wrap section" id="tables">
-    <span class="label">Interactive tables</span>
-    <h2>The time map on a touch table, for forts, museums and heritage sites.</h2>
-    <div class="grid3">
-      <div><h3>For the site itself</h3><p>Visitors walk the fort at its key moments and see who knew of it, and when.</p></div>
-      <div><h3>For museum galleries</h3><p>A table that turns a collection's maps and travellers into layers on one world.</p></div>
-      <div><h3>Made with partners</h3><p>Built with an interactive-table partner, installed and kept current from the open data.</p></div>
-    </div>
-  </section>
-
-  <section class="wrap section" id="shop">
-    <span class="label">Shop</span>
-    <h2>Forts to keep: prints, wear and models.</h2>
-    <div class="grid3">
-      <div><h3>3D-printed forts</h3><p>Desk-sized models of the rebuilt forts, printed to order, from a plain study piece to a painted display model.</p></div>
-      <div><h3>Apparel</h3><p>T-shirts and more with fort plans, relief maps and the travellers' worlds from the time map.</p></div>
-      <div><h3>Model licences</h3><p>Free for personal use. Studios, schools, publishers and games pay for commercial use.</p></div>
-    </div>
-    <p style="margin:0;color:var(--mute)">Opening soon. For early orders and licences, write to <a href="mailto:sales@forts.world">sales@forts.world</a>.</p>
-  </section>
-
-  <section class="wrap section" id="museums">
+  <section class="wrap section" id="wanted">
+    <span class="label">Records wanted</span>
+    <h2>One old drawing would improve each of these forts.</h2>
+    <div class="wantlist" id="wantlist"></div>
     <div class="reach" id="contact">
-      <span class="label">For museums, exhibitions and historic sites</span>
-      <h3>Our picture is still incomplete. Help us fill it, or install it.</h3>
-      <p>Each viewpoint here rests on the few places its sources name, and many forts still lack a plan. If you hold plans, travel accounts or maps, or want a table at your site, write to us.</p>
-      <div class="mail"><span class="label" style="min-width:72px">Tables</span><code>sales@forts.world</code><button type="button" class="ibtn" data-copy="sales@forts.world">Copy</button></div>
-      <div class="mail"><span class="label" style="min-width:72px">Sources</span><code>feedback@forts.world</code><button type="button" class="ibtn" data-copy="feedback@forts.world">Copy</button></div>
+      <p>If you hold a measured plan, a survey drawing, a dated photograph or a correction for any site, send it. It is credited on the site's page and stays under the licence you name.</p>
+      <div class="mail"><code>feedback@forts.world</code><button type="button" class="ibtn" data-copy="feedback@forts.world">Copy</button></div>
     </div>
   </section>
 
-  <footer class="site">
-    <div class="wrap cols">
-      <div><h4>Explore</h4><ul><li><a href="#map">Time map</a></li><li><a href="/ten-forts.html" target="_blank" rel="noopener">Walk a fort</a></li><li><a href="/atlas/">Atlas of every site</a></li><li><a href="/search/">Fort search</a></li><li><a href="/wiki/">Wiki</a></li></ul></div>
-      <div><h4>Project</h4><ul><li><a href="#mission">Mission</a></li><li><a href="#tables">Interactive tables</a></li><li><a href="#museums">For museums and sites</a></li></ul></div>
-      <div><h4>Open source</h4><ul><li><a href="https://github.com/mbaliga/forts.world" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://github.com/mbaliga/forts.world/blob/main/LICENSES.md" target="_blank" rel="noopener">Licences</a></li><li><a href="https://github.com/mbaliga/forts.world/blob/main/NOTICE" target="_blank" rel="noopener">Attribution</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="mailto:feedback@forts.world">feedback@forts.world</a></li><li><a href="mailto:sales@forts.world">sales@forts.world</a></li><li><a href="#shop">Shop</a></li></ul></div>
+  <section class="wrap section" id="support">
+    <span class="label">Sustaining the work</span>
+    <h2>Everything stays open. Help pay for the next survey.</h2>
+    <div class="grid3">
+      <div id="tables"><h3>Touch tables</h3><p>The time map and the reconstructions on a table, for historic sites and museum galleries.</p></div>
+      <div id="shop"><h3>Printed models</h3><p>Desk-sized prints of the rebuilt forts, from a plain study piece to a painted one.</p></div>
+      <div><h3>Model licences</h3><p>Free for personal, school and research use. Studios, publishers and games pay.</p></div>
     </div>
-    <div class="wrap credits"><span>Sites: Wikidata (CC0) / © OpenStreetMap contributors (ODbL) / Natural Earth / Relief: ETOPO1 (NOAA) via Fatiando a Terra, CC BY 4.0</span><span>Code Apache-2.0</span></div>
-  </footer>
+    <div class="fund">
+      <p>A measured survey of one fort takes archive research, measuring on site and careful drawing. Funding one puts that fort's plan, walls and buildings into the open record for good.</p>
+      <a class="fw-cta" href="/support/#fund">Fund a survey</a>
+    </div>
+  </section>
+
+  <footer data-fwfoot></footer>
 </main>
 
 <section class="mapview" id="mapview" hidden aria-label="Time map">
@@ -329,6 +547,7 @@ footer.site .credits { padding-block: 0 36px; color: var(--mute); font: 400 12px
     <div class="titleline"><b id="titleB">Medieval era</b><span id="titleS"></span>
       <div class="stats"><span class="stat" title="Forts with a recorded founding year standing in this year"><b id="rStand">0</b> standing</span><span class="stat" title="Viewpoint layers shown"><b id="rOn">0</b> layers</span></div></div>
     <div class="tools">
+      <button class="ibtn icon" id="compassBtn" title="North up (drag with the right button, or Ctrl/Shift-drag, to turn and tilt; on touch, twist and drag two fingers)" aria-label="Reset the view to north up"><svg viewBox="0 0 20 20" id="compassIco"><path d="M10 2.5l3 7.5h-6z" fill="#d0463b"/><path d="M10 17.5l-3-7.5h6z" fill="currentColor" opacity=".55"/></svg></button>
       <button class="ibtn" id="tiltBtn" aria-pressed="true" title="Tilt the lens">3D</button>
       <button class="ibtn icon" data-theme-toggle aria-label="Switch light or dark" title="Light / dark"></button>
       <button class="ibtn icon" id="soundBtn" aria-pressed="true" aria-label="Sound effects" title="Sound effects"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8v4h3l4 3V5L6 8H3z"/><path d="M13 7.5c1 .8 1 4.2 0 5M15.5 5.5c2.2 2 2.2 7 0 9"/></svg></button>
@@ -338,7 +557,7 @@ footer.site .credits { padding-block: 0 36px; color: var(--mute); font: 400 12px
   <div class="hud side left" id="leftSide"><button class="tuck" data-tuck="left" aria-label="Hide the era panel" title="Hide or show"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg></button><div class="era plate frieze" id="eraWin" aria-live="polite"></div></div>
   <div class="hud rightcol side right" id="rightSide"><button class="tuck" data-tuck="right" aria-label="Hide the layers panel" title="Hide or show"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"/></svg></button><div class="card plate frieze" id="card" hidden></div><div class="layers" id="layers"></div></div>
   <div class="hud mbottom">
-    <div class="timehead"><div class="yl"><button class="play" id="playBtn" aria-label="Play through time" title="Play through time"></button><div class="year" id="yearText">2026</div></div><span class="label" id="eraLabel"></span></div>
+    <div class="timehead"><div class="yl"><button class="play" id="playBtn" aria-label="Play through time" title="Play through time"></button><div class="year" id="yearText">2026</div></div><div class="dock"><span class="label" id="eraLabel"></span><span class="dockhint">Drop in</span><button class="drop" data-drop="walk" title="Drag the walker onto the map to drop in on foot (or tap, then tap the map)" aria-label="Drop in on foot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3" fill="currentColor"/><path d="M8.5 10.5h7l-1 6.5h-1.5l-.6 5h-1.8l-.6-5H9.5z" fill="currentColor"/></svg></button><button class="drop" data-drop="fly" title="Drag the bird onto the map to fly over it (or tap, then tap the map)" aria-label="Drop in as a bird"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11c3-3 6-3 8 0l2-3 2 3c2-3 5-3 8 0-3-.5-5 .5-6.5 2.5L12 17l-3.5-3.5C7 11.5 5 10.5 2 11z" fill="currentColor"/></svg></button></div></div>
     <canvas id="timeline" aria-label="Timeline: drag, or use the arrow keys" tabindex="0"></canvas>
   </div>
   <div class="tip" id="tip" hidden></div>
@@ -411,7 +630,7 @@ const PEOPLE = [
     note: 'The year of Shivaji’s coronation at Raigad. His world was the Deccan and its coast, Mughal north India, and the European and Siddi forts along the sea.',
     anchors: [[73.44,18.23,'Rāygaḍ','Raigad',3],[73.86,18.52,'Puṇe','Pune',3],[72.96,18.3,'Janjirā','Murud-Janjira',2],[73.46,16.04,'Sindhudurg','Sindhudurg',3],[72.83,18.93,'Mumbaī','Bombay (English)',2],[72.83,21.17,'Sūrat','Surat',3],[73.83,15.5,'Goa','Goa',3],[75.71,16.83,'Vijāpūr','Bijapur',3],[78.4,17.38,'Golkoṇḍā','Golconda',3],[78.02,27.18,'Āgrā','Agra',3],[77.21,28.65,'Dillī','Delhi',3]] },
 ];
-const TODAY = { id: 'today', who: 'You, today', where: 'Anywhere', year: 2026, culture: 'modern', proj: 'equalEarth', center: 15 };
+const TODAY = { id: 'today', who: 'You, today', where: 'Anywhere', year: 2026, culture: 'modern', proj: 'globe', center: 15 };
 const RECON = [
   ['Murud-Janjira', 72.96, 18.3, [['c. 1760', 1760], ['1774', 1774], ['1933', 1933], ['Today', 2026]], 'janjira-hand', 'islamic', 'जंजिरा'],
   ['Sindhudurg', 73.46, 16.04, [['1765', 1765], ['1930s', 1935], ['Today', 2026]], 'sindhudurg-hand', 'maratha', 'सिंधुदुर्ग'],
@@ -427,6 +646,18 @@ const RECON = [
   ['Allahabad Fort', 81.88, 25.43, [['1583', 1583], ['Today', 2026]], null, 'mughal', 'इलाहाबाद क़िला'],
 ];
 const KIND = ['Castle', 'Fort', 'Fortification', 'Ruin'];
+// each kind gets a colour and a shape, so the legend reads without colour too: castle square, fort triangle, fortification diamond, ruin cross
+const KCOL = ['#d9714f', '#4fa8c4', '#d2a73f', '#9a958a'];
+function shape(g, kind, x, y, s, hollow) {
+  g.beginPath();
+  if (kind === 0) g.rect(x - s, y - s, s * 2, s * 2);
+  else if (kind === 1) { g.moveTo(x, y - s * 1.25); g.lineTo(x + s * 1.15, y + s * .85); g.lineTo(x - s * 1.15, y + s * .85); g.closePath(); }
+  else if (kind === 2) { g.moveTo(x, y - s * 1.3); g.lineTo(x + s * 1.3, y); g.lineTo(x, y + s * 1.3); g.lineTo(x - s * 1.3, y); g.closePath(); }
+  else { g.moveTo(x - s, y - s); g.lineTo(x + s, y + s); g.moveTo(x + s, y - s); g.lineTo(x - s, y + s); }
+  if (kind === 3 || hollow) { g.lineWidth = kind === 3 ? 1.4 : 1.1; g.strokeStyle = KCOL[kind]; g.stroke(); } else { g.fillStyle = KCOL[kind]; g.fill(); }
+}
+const addU = (S) => { const n = S.n; S.ux = new Float32Array(n); S.uy = new Float32Array(n); S.uz = new Float32Array(n); for (let i = 0; i < n; i++) { const u = uvec(S.lon[i], S.lat[i]); S.ux[i] = u[0]; S.uy[i] = u[1]; S.uz[i] = u[2]; } };
+const uvec = (lon, lat) => { const a = lon * Math.PI / 180, b = lat * Math.PI / 180, c = Math.cos(b); return [c * Math.cos(a), c * Math.sin(a), Math.sin(b)]; };
 const CLIMES = [12.67, 20.5, 27.5, 33.67, 39, 43.5, 47.25, 50.5];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css = (v, el = document.documentElement) => getComputedStyle(el).getPropertyValue(v).trim();
@@ -440,22 +671,56 @@ const DATA = 'data/';
 const SITE = /(^|\.)forts\.world$|pages\.dev$|^localhost$|^127\./.test(location.hostname) ? '' : 'https://forts-world.pages.dev';
 let LAND = null, SITES = null, BORDERS = null, UND = null;
 // What the left window says as the timeline passes: each stretch of time has its own text and its own chrome
+// What the left window says as the timeline passes. Where several powers held sway at once, each gets a tab with its
+// own text and its own chrome.
 const SNAPS = [
-  { from: -800, to: -500, cult: 'mauryan', title: 'Ramparts of the Ganges plain', text: 'Cities of the sixteen great realms raise earth ramparts and moats. Rajgir’s dry-stone wall runs along its ring of hills.' },
-  { from: -500, to: -320, cult: 'greek', title: 'Walled cities and Persia', script: 'πόλις', text: 'Greek cities wall themselves in stone. Achaemenid Persia rules from the Aegean to the Indus, with forts along its royal roads.' },
-  { from: -320, to: -180, cult: 'mauryan', title: 'Mauryan India', script: '𑀧𑀸𑀝𑀮𑀺𑀧𑀼𑀢', text: 'Megasthenes describes Pataliputra’s timber wall, with 570 towers and 64 gates. Ashoka’s edicts mark the empire’s reach.' },
-  { from: -180, to: 300, cult: 'greek', title: 'Rome and Han', text: 'Rome fortifies its frontiers; Hadrian’s Wall is begun in 122. Han China extends its long walls west along the Silk Road.' },
-  { from: 300, to: 600, cult: 'greek', title: 'Late antique walls', text: 'Constantinople builds the Theodosian Walls in 413; they hold for a thousand years. Cities everywhere shrink behind new circuits.' },
-  { from: 600, to: 1000, cult: 'islamic', title: 'Citadels of the caliphates', script: 'مدينة السلام', text: 'From al-Andalus to Sindh, ribats and citadels guard the frontiers. Baghdad is founded in 762 as a round, walled city.' },
-  { from: 1000, to: 1200, cult: 'rajput', title: 'Rajput hill forts', script: 'दुर्ग', text: 'Rajput clans hold hill forts such as Chittor and Gwalior. In Europe, timber mottes give way to stone keeps.' },
-  { from: 1200, to: 1400, cult: 'islamic', title: 'Sultanates and castles', script: 'دولت آباد', text: 'The Delhi Sultanate reaches the Deccan; in 1327 Muhammad bin Tughluq moves his capital to Daulatabad. Castle building in Europe peaks.' },
-  { from: 1400, to: 1500, cult: 'ming', title: 'Brick walls and gunpowder', script: '长城', text: 'The Ming rebuild the Great Wall in brick and stone. Cannon breach Constantinople in 1453; Rana Kumbha raises Kumbhalgarh.' },
-  { from: 1500, to: 1556, cult: 'portuguese', title: 'Bastions reach the coasts', script: 'Estado da Índia', text: 'Portuguese forts with angled bastions rise from Mozambique to Malacca. Goa is taken in 1510.' },
-  { from: 1556, to: 1640, cult: 'mughal', title: 'Mughal red sandstone', script: 'قلعهٔ آگره', text: 'Akbar rebuilds Agra Fort in red sandstone (1565–73) and founds Allahabad Fort in 1583. The Portuguese finish Fort Jesus, Mombasa, in 1593.' },
-  { from: 1640, to: 1750, cult: 'maratha', title: 'Sea forts and hill forts', script: 'स्वराज्य', text: 'Shah Jahan’s Red Fort rises in Delhi (1639–48). Shivaji builds Sindhudurg (1664–67) and is crowned at Raigad in 1674.' },
-  { from: 1750, to: 1858, cult: 'modern', title: 'Company forts and sieges', text: 'Trading companies build star forts; Fort William in Calcutta is rebuilt from 1758. Artillery decides the sieges of Seringapatam (1799) and Delhi (1857).' },
-  { from: 1858, to: 1947, cult: 'modern', title: 'From strongholds to monuments', text: 'Many forts become barracks, prisons or ruins. The Archaeological Survey of India is founded in 1861 to record them.' },
-  { from: 1947, to: 2027, cult: 'modern', title: 'Heritage', text: 'Six Hill Forts of Rajasthan become World Heritage in 2013, and twelve forts of the Maratha Military Landscapes in 2025.' },
+  { from: -800, to: -500, tabs: [
+    { label: 'Ganges realms', cult: 'mauryan', title: 'Ramparts of the Ganges plain', text: 'Cities of the sixteen great realms raise earth ramparts and moats. Rajgir’s dry-stone wall runs along its ring of hills.' },
+    { label: 'Babylon', cult: 'greek', title: 'The walls of Babylon', text: 'Nebuchadnezzar II (605–562 BCE) rebuilds Babylon inside double walls and a moat fed by the Euphrates.' } ] },
+  { from: -500, to: -320, tabs: [
+    { label: 'Greece', cult: 'greek', title: 'Walled cities', script: 'πόλις', text: 'Greek cities wall themselves in stone; Athens joins the city to its port with the Long Walls.' },
+    { label: 'Persia', cult: 'mughal', title: 'Achaemenid Persia', text: 'Persia rules from the Aegean to the Indus, with forts along its royal roads; Persepolis rises from about 518 BCE.' } ] },
+  { from: -320, to: -180, tabs: [
+    { label: 'Mauryas', cult: 'mauryan', title: 'Mauryan India', script: '𑀧𑀸𑀝𑀮𑀺𑀧𑀼𑀢', text: 'Megasthenes describes Pataliputra’s timber wall, with 570 towers and 64 gates. Ashoka’s edicts mark the empire’s reach.' },
+    { label: 'Hellenistic', cult: 'greek', title: 'Alexander’s successors', text: 'The successor kings rule from Egypt to Bactria and found walled cities; Seleucus founds Antioch in 300 BCE.' } ] },
+  { from: -180, to: 300, tabs: [
+    { label: 'Rome', cult: 'greek', title: 'Rome’s frontiers', text: 'Rome fortifies its frontiers with forts, roads and walls; Hadrian’s Wall is begun in 122.' },
+    { label: 'Han', cult: 'ming', title: 'Han China', script: '漢', text: 'Han China extends its long walls west along the Silk Road to the Yumen Pass near Dunhuang.' } ] },
+  { from: 300, to: 600, tabs: [
+    { label: 'Byzantium', cult: 'greek', title: 'Late antique walls', text: 'Constantinople builds the Theodosian Walls in 413; they hold for a thousand years. Cities everywhere shrink behind new circuits.' },
+    { label: 'Guptas', cult: 'mauryan', title: 'Gupta India', text: 'The Guptas rule north India from about 320 to 550, from Pataliputra and Ujjain.' } ] },
+  { from: 600, to: 1000, tabs: [
+    { label: 'Caliphates', cult: 'islamic', title: 'Citadels of the caliphates', script: 'مدينة السلام', text: 'From al-Andalus to Sindh, ribats and citadels guard the frontiers. Baghdad is founded in 762 as a round, walled city.' },
+    { label: 'Tang', cult: 'ming', title: 'Tang China', script: '長安', text: 'Tang Chang’an is a walled grid about 9.7 by 8.6 km, the largest city of its age.' } ] },
+  { from: 1000, to: 1200, tabs: [
+    { label: 'Rajputs', cult: 'rajput', title: 'Rajput hill forts', script: 'दुर्ग', text: 'Rajput clans hold hill forts such as Chittor and Gwalior.' },
+    { label: 'Cholas', cult: 'dravida', title: 'The Chola sea power', script: 'சோழர்', text: 'The Chola navy raids Srivijaya across the Bay of Bengal in 1025.' },
+    { label: 'Normans', cult: 'modern', title: 'Norman castles', text: 'After 1066 the Normans raise castles across England, among them the White Tower in London; timber mottes give way to stone keeps.' } ] },
+  { from: 1200, to: 1400, tabs: [
+    { label: 'Delhi Sultanate', cult: 'islamic', title: 'Sultanates and castles', script: 'دولت آباد', text: 'The Delhi Sultanate reaches the Deccan; in 1327 Muhammad bin Tughluq moves his capital to Daulatabad.' },
+    { label: 'Mongols', cult: 'ming', title: 'The Mongol conquests', text: 'Mongol armies take Baghdad in 1258 and rule from China to the Black Sea.' },
+    { label: 'Vijayanagara', cult: 'dravida', title: 'Vijayanagara', text: 'Vijayanagara is founded in 1336 at Hampi, behind rings of granite walls among the boulder hills.' } ] },
+  { from: 1400, to: 1500, tabs: [
+    { label: 'Ming', cult: 'ming', title: 'Brick walls', script: '长城', text: 'The Ming rebuild the Great Wall in brick and stone.' },
+    { label: 'Ottomans', cult: 'islamic', title: 'Gunpowder and walls', text: 'Ottoman cannon breach Constantinople’s land walls in 1453; Rumeli Hisarı is built the year before.' },
+    { label: 'Mewar', cult: 'rajput', title: 'Rana Kumbha’s forts', script: 'कुम्भलगढ़', text: 'Rana Kumbha of Mewar raises Kumbhalgarh, finished in 1458, with one of the longest walls in India.' } ] },
+  { from: 1500, to: 1556, tabs: [
+    { label: 'Portuguese', cult: 'portuguese', title: 'Bastions reach the coasts', script: 'Estado da Índia', text: 'Portuguese forts with angled bastions rise from Mozambique to Malacca. Goa is taken in 1510.' },
+    { label: 'Ottomans', cult: 'islamic', title: 'Suleiman’s campaigns', text: 'Suleiman takes Belgrade in 1521 and Rhodes, the Hospitallers’ island fortress, in 1522.' },
+    { label: 'Vijayanagara', cult: 'dravida', title: 'Vijayanagara at its height', text: 'Krishnadevaraya (1509–1529) rules the south from Hampi.' } ] },
+  { from: 1556, to: 1640, tabs: [
+    { label: 'Mughals', cult: 'mughal', title: 'Mughal red sandstone', script: 'قلعهٔ آگره', text: 'Akbar rebuilds Agra Fort in red sandstone (1565–73) and founds Allahabad Fort in 1583.' },
+    { label: 'Portuguese', cult: 'portuguese', title: 'Fort Jesus', text: 'The Portuguese finish Fort Jesus at Mombasa in 1593 to hold the Swahili coast.' } ] },
+  { from: 1640, to: 1750, tabs: [
+    { label: 'Marathas', cult: 'maratha', title: 'Sea forts and hill forts', script: 'स्वराज्य', text: 'Shivaji builds Sindhudurg (1664–67) and is crowned at Raigad in 1674.' },
+    { label: 'Mughals', cult: 'mughal', title: 'The Red Fort', script: 'لال قلعہ', text: 'Shah Jahan’s Red Fort rises in Delhi (1639–48), the seat of the empire at its largest.' } ] },
+  { from: 1750, to: 1858, tabs: [
+    { label: 'Companies', cult: 'modern', title: 'Company forts and sieges', text: 'Trading companies build star forts; Fort William in Calcutta is rebuilt from 1758. Artillery decides the sieges of Seringapatam (1799) and Delhi (1857).' },
+    { label: 'Marathas', cult: 'maratha', title: 'The last Maratha wars', script: 'मराठा', text: 'Maratha power ends with the Third Anglo-Maratha War, in 1818.' } ] },
+  { from: 1858, to: 1947, tabs: [
+    { label: 'Monuments', cult: 'modern', title: 'From strongholds to monuments', text: 'Many forts become barracks, prisons or ruins. The Archaeological Survey of India is founded in 1861 to record them.' } ] },
+  { from: 1947, to: 2027, tabs: [
+    { label: 'Heritage', cult: 'modern', title: 'Heritage', text: 'Six Hill Forts of Rajasthan become World Heritage in 2013, and twelve forts of the Maratha Military Landscapes in 2025.' } ] },
 ];
 const snapOf = (y) => SNAPS.find((s) => y < s.to) || SNAPS[SNAPS.length - 1];
 const DEM = { g30: null, g10: null, g10p: null };
@@ -483,10 +748,14 @@ function blip(f = 660, d = .05, vol = .03) {
 const chord = () => { blip(523, .05); setTimeout(() => blip(784, .08), 60); };
 
 // ---------- counter ----------
-const COUNTS = [[146367, 'sites'], [78054, 'in 3D'], [208, 'countries'], [359, 'World Heritage']];
+const COUNTS = [[143209, 'mapped'], [82611, 'registered'], [206, 'researched'], [57, 'rebuilt']];
+// the same counts, large, under the hero: each with a textured bar for its share of the register
+const FIG_LABEL = { mapped: 'fortified places on the map', registered: 'checked into the register', researched: 'researched by hand', rebuilt: 'rebuilt in 3D by hand' };
 function runCounters() {
   document.querySelectorAll('[data-counter]').forEach((el) => { el.innerHTML = COUNTS.map(([n, l], i) => `${i ? '<i>|</i>' : ''}<span><b data-n="${n}">0</b> ${l}</span>`).join(''); });
-  const bs = document.querySelectorAll('[data-counter] b'), t0 = performance.now(), dur = reduce ? 0 : 1700;
+  const top = Math.log10(Math.max(10, ...COUNTS.map((c) => c[0])));
+  document.querySelectorAll('[data-figures]').forEach((el) => { el.innerHTML = COUNTS.map(([n, l]) => `<div><div class="fig-n" data-n="${n}">0</div><div class="fig-bar" aria-hidden="true"><i style="width:${(Math.log10(Math.max(1, n)) / top * 100).toFixed(2)}%"></i></div><div class="fig-l">${FIG_LABEL[l] || l}</div></div>`).join(''); });
+  const bs = document.querySelectorAll('[data-counter] b, [data-figures] .fig-n'), t0 = performance.now(), dur = reduce ? 0 : 1700;
   const step = (now) => { const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
     bs.forEach((b) => { b.textContent = Math.round(+b.dataset.n * e).toLocaleString('en-US'); }); if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
@@ -513,7 +782,9 @@ function contourLines(g, thresholds, win) {
     for (const poly of c.coordinates) for (const ring of poly) { let cur = [];
       for (let i = 0; i < ring.length; i++) { if (i && edge(ring[i - 1], ring[i])) { if (cur.length > 1) lines.push(cur); cur = []; } cur.push(ll(ring[i])); }
       if (cur.length > 1) lines.push(cur); }
-    return { value: c.value, geo: { type: 'MultiLineString', coordinates: lines } };
+    const polys = c.coordinates.map((poly) => poly.map((ring) => ring.map(ll)));
+    for (const poly of polys) if (d3.geoArea({ type: 'Polygon', coordinates: poly }) > 2 * Math.PI) poly.forEach((rg) => rg.reverse());
+    return { value: c.value, geo: { type: 'MultiLineString', coordinates: lines }, poly: { type: 'MultiPolygon', coordinates: polys } };
   }).filter((c) => c.geo.coordinates.length);
 }
 // Known world as one shape: a smooth field around each named place and along each route, cut at one level (metaballs)
@@ -544,30 +815,41 @@ class Lens {
   }
   resize() { const r = this.c.getBoundingClientRect(); if (!r.width || !r.height) return; this.dpr = Math.min(2, devicePixelRatio || 1); this.w = r.width; this.h = r.height;
     for (const cv of [this.c, this.fog]) { cv.width = Math.round(this.w * this.dpr); cv.height = Math.round(this.h * this.dpr); } this.layout(); this.request(); }
-  pad() { const W = this.w, nar = W < 760; return this.interactive ? (nar ? [16, 150, 16, 220] : this.focus === TODAY ? [40, 100, 40, 170] : [340, 110, 320, 190]) : (nar ? [10, 10, 10, 10] : [W * .36, 70, 240, 90]); }
+  pad() { const W = this.w, nar = W < 760; if (this.interactive && this.h < 520) return [W > 700 ? 250 : 12, 50, W > 700 ? 40 : 12, 104]; return this.interactive ? (nar ? [16, 150, 16, 220] : this.focus === TODAY ? [40, 100, 40, 170] : [340, 110, 320, 190]) : (nar ? [10, 10, 10, 10] : [W * .36, 70, 240, 90]); }
   layout() {
     if (!this.w || !SITES) return; const p = this.focus, [l, t, r, b] = this.pad();
-    const pr = p.proj === 'equalEarth' ? d3.geoEqualEarth() : p.proj === 'conic' ? d3.geoConicEquidistant().parallels([15, 50]) : d3.geoEquirectangular();
-    pr.rotate([-(p.center || 0), 0]).precision(.6); if (p.southUp) pr.angle(180);
+    this.globe = p.proj === 'globe'; this.rot ||= [-50, -18];
+    const pr = this.globe ? d3.geoOrthographic().clipAngle(90) : p.proj === 'equalEarth' ? d3.geoEqualEarth() : p.proj === 'conic' ? d3.geoConicEquidistant().parallels([15, 50]) : d3.geoEquirectangular();
+    pr.rotate(this.globe ? this.rot : [-(p.center || 0), 0]).precision(.6); if (p.southUp) pr.angle(180);
     const focus = p.anchors ? { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: SHAPES[p.id] }] } : { type: 'Sphere' };
     pr.fitExtent([[l, t], [Math.max(l + 60, this.w - r), Math.max(t + 60, this.h - b)]], focus);
     this.pr = pr; this.cx = (l + this.w - r) / 2; this.cy = (t + this.h - b) / 2 + (this.interactive ? 20 : 0); this.mx = this.cx; this.my = this.cy - (this.interactive ? 20 : 0); this.k = 1;
-    const n = SITES.n; this.px = new Float32Array(n); this.py = new Float32Array(n); this.sx = new Float32Array(n); this.sy = new Float32Array(n);
-    for (let i = 0; i < n; i++) { const q = pr([SITES.lon[i], SITES.lat[i]]); this.px[i] = q ? q[0] : NaN; this.py[i] = q ? q[1] : NaN; }
-    this.lid = (this.lid || 0) + 1; this.ukey = null;
-    if (UND) { const m = UND.n; this.upx = new Float32Array(m); this.upy = new Float32Array(m); this.usx = new Float32Array(m); this.usy = new Float32Array(m);
-      for (let i = 0; i < m; i++) { const q = pr([UND.lon[i], UND.lat[i]]); this.upx[i] = q ? q[0] : NaN; this.upy[i] = q ? q[1] : NaN; } }
-    this.rp = RECON.map((r) => pr([r[1], r[2]])); this.contours = {}; this.win = null; this.dirty = true;
+    this.projectPoints(); this.contours = {}; this.win = null; this.dirty = true;
   }
+  // project every site; on the globe, sites on the far side are hidden
+  projectPoints() { const pr = this.pr, n = SITES.n; this.needProject = false;
+    let C = null; if (this.globe) { const r = pr.rotate(); C = uvec(-r[0], -r[1]); }
+    const vis = (U, i) => !C || U.ux[i] * C[0] + U.uy[i] * C[1] + U.uz[i] * C[2] > .02;
+    if (!this.px || this.px.length !== n) { this.px = new Float32Array(n); this.py = new Float32Array(n); this.sx = new Float32Array(n); this.sy = new Float32Array(n); }
+    for (let i = 0; i < n; i++) { const q = vis(SITES, i) ? pr([SITES.lon[i], SITES.lat[i]]) : null; this.px[i] = q ? q[0] : NaN; this.py[i] = q ? q[1] : NaN; }
+    if (UND) { const m = UND.n; if (!this.upx || this.upx.length !== m) { this.upx = new Float32Array(m); this.upy = new Float32Array(m); this.usx = new Float32Array(m); this.usy = new Float32Array(m); }
+      for (let i = 0; i < m; i++) { const q = vis(UND, i) ? pr([UND.lon[i], UND.lat[i]]) : null; this.upx[i] = q ? q[0] : NaN; this.upy[i] = q ? q[1] : NaN; } }
+    this.rp = RECON.map((r) => { if (C) { const u = uvec(r[1], r[2]); if (u[0] * C[0] + u[1] * C[1] + u[2] * C[2] < .02) return null; } return pr([r[1], r[2]]); });
+    this.lid = (this.lid || 0) + 1; this.ukey = null; }
+  spin(dl, dp) { this.rot[0] += dl; this.rot[1] = Math.max(-80, Math.min(80, this.rot[1] + dp)); this.pr.rotate(this.rot); this.needProject = true; this.request(); }
   // planar (x, y) plus height h in px -> screen
   cam(x, y, h) {
-    const u = (x - this.mx) * this.k, v = (y - this.my) * this.k, c = Math.cos(this.th), s = Math.sin(this.th), D = this.h * 1.5;
+    const dx = (x - this.mx) * this.k, dy = (y - this.my) * this.k, cb = Math.cos(this.br || 0), sb = Math.sin(this.br || 0);
+    const u = dx * cb - dy * sb, v = dx * sb + dy * cb, c = Math.cos(this.tv), s = Math.sin(this.tv), D = this.h * 1.5;
     const Y = v * c - h * s, Z = -v * s - h * c, p = D / Math.max(D * .08, D + Z); return [this.cx + u * p, this.cy + Y * p];
   }
-  ground(sx, sy) { const c = Math.cos(this.th), s = Math.sin(this.th), D = this.h * 1.5, xp = sx - this.cx, yp = sy - this.cy;
-    const v = yp * D / Math.max(1e-3, D * c + yp * s), p = D / (D - v * s); return [xp / p, v]; }
-  hEl(m) { return m <= 0 ? 0 : m * this.h * 0.0000075 * Math.pow(this.k, .55) * Math.min(1, this.th * 1.6); }
-  hLayer(i) { return this.h * (.07 + i * .045) * Math.min(1, this.th * 1.4); }
+  ground(sx, sy) { const c = Math.cos(this.tv), s = Math.sin(this.tv), D = this.h * 1.5, xp = sx - this.cx, yp = sy - this.cy;
+    const v = yp * D / Math.max(1e-3, D * c + yp * s), p = D / (D - v * s), u = xp / p, cb = Math.cos(this.br || 0), sb = Math.sin(this.br || 0);
+    return [u * cb + v * sb, -u * sb + v * cb]; } // back into map space, undoing the bearing
+  // the globe faces you whole at world scale and leans into the chosen tilt as you zoom in
+  get tv() { return this.globe ? this.th * Math.min(1, Math.max(0, (this.k - 1.3) / 2.2)) : this.th; }
+  hEl(m) { return m <= 0 ? 0 : m * this.h * 0.0000075 * Math.pow(this.k, .55) * Math.min(1, this.tv * 1.6); }
+  hLayer(i) { return this.h * (.07 + i * .045) * Math.min(1, this.tv * 1.4); }
   path(h) { this._h = h; return d3.geoPath(this.proj, this.ctx); }
   lookThrough(p) { this.focus = p; this.layout(); this.fade(); }
   setYear(y) { this.year = y; this.dirty = true; this.request(); }
@@ -600,45 +882,57 @@ class Lens {
     g.translate(W / 2, W / 2); g.rotate(p.angle * RAD); for (let k = -8; k <= 8; k++) { g.beginPath(); g.moveTo(-W * 2, k * s); g.lineTo(W * 2, k * s); g.stroke(); }
     return (this.pats[key] = this.ctx.createPattern(c, 'repeat')); }
   draw() {
-    if (!this.pr || !LAND || !DEM.g30) return; const g = this.ctx, p = this.focus, dpr = this.dpr, W = this.w, H = this.h, dark = isDark();
+    if (!this.pr || !LAND || !DEM.g30) return; if (this.needProject) this.projectPoints(); const g = this.ctx, p = this.focus, dpr = this.dpr, W = this.w, H = this.h, dark = isDark();
     const C = { sea: css('--sea'), land: css('--land'), coast: css('--coast'), ink: css('--ink'), mute: css('--mute'), faint: css('--faint'), fog: css('--fog'), halo: css('--halo'), dot: css('--dot') };
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = C.sea; g.fillRect(0, 0, this.c.width, this.c.height); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.lineJoin = 'round'; g.lineCap = 'round';
     let path = this.path(0);
-    g.beginPath(); path({ type: 'Sphere' }); g.strokeStyle = C.line || C.faint; g.globalAlpha = .25; g.lineWidth = 1; g.stroke(); g.globalAlpha = 1;
+    g.beginPath(); path({ type: 'Sphere' }); if (this.globe) { g.fillStyle = dark ? '#0f1519' : '#e1e7e7'; g.fill(); g.strokeStyle = dark ? 'rgba(140,190,210,.35)' : 'rgba(40,80,100,.25)'; g.lineWidth = 1.5; g.stroke(); }
+    else { g.strokeStyle = C.faint; g.globalAlpha = .25; g.lineWidth = 1; g.stroke(); g.globalAlpha = 1; }
     g.beginPath(); path(LAND); g.fillStyle = C.land; g.fill(); g.strokeStyle = C.coast; g.lineWidth = 1; g.stroke();
     // relief: each contour lifted to its height, so mountains stand up when the lens tilts
     if (this.show.borders && BORDERS) { path = this.path(0); g.beginPath(); path(BORDERS); g.setLineDash([4, 3]); g.strokeStyle = C.ink; g.globalAlpha = .4; g.lineWidth = .8; g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
     const cs = this.show.contours ? this.contourSet() : { step: 1, sets: [] }, idx = cs.step * 5;
+    // the relief as mass: each contour band is a solid plate at its height, lighter (dark theme) or deeper (light) as it climbs
+    const top = dark ? '#4a5862' : '#c3cbc4';
+    for (const set of cs.sets) { const v = set.value; if (v <= 0 || !set.poly) continue; const pth = this.path(this.hEl(v)); g.beginPath(); pth(set.poly);
+      g.fillStyle = d3.interpolateRgb(C.land, top)(Math.pow(Math.min(1, v / 5500), .65)); g.fill(); }
     this.ccv ||= document.createElement('canvas'); if (this.ccv.width !== this.c.width || this.ccv.height !== this.c.height) { this.ccv.width = this.c.width; this.ccv.height = this.c.height; }
     const CC = this.ccv.getContext('2d'); CC.setTransform(1, 0, 0, 1, 0, 0); CC.clearRect(0, 0, this.ccv.width, this.ccv.height); CC.setTransform(dpr, 0, 0, dpr, 0, 0); CC.lineJoin = 'round'; CC.strokeStyle = C.ink;
     for (const set of cs.sets) { const v = set.value; if (v < 0) { path = this.path(0); g.beginPath(); path(set.geo); g.strokeStyle = C.ink; g.globalAlpha = .07; g.lineWidth = .6; g.stroke(); continue; }
       this._h = this.hEl(v); CC.beginPath(); d3.geoPath(this.proj, CC)(set.geo); CC.globalAlpha = v % idx === 0 ? 1 : .5; CC.lineWidth = v % idx === 0 ? 1 : .7; CC.stroke(); }
     CC.globalAlpha = 1; g.globalAlpha = .32; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(this.ccv, 0, 0); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1;
     if (p.climes) { path = this.path(0); g.setLineDash([2, 5]); for (const lat of CLIMES) { g.beginPath(); path({ type: 'LineString', coordinates: d3.range(-180, 181, 5).map((lo) => [lo, lat]) }); g.strokeStyle = C.ink; g.globalAlpha = .18; g.lineWidth = .8; g.stroke(); } g.setLineDash([]); g.globalAlpha = 1; }
-    // forts standing in the chosen year, sat on the relief
-    const y = this.year, r = Math.max(1, Math.min(2.4, .9 + this.k * .18)); g.fillStyle = C.dot;
-    // forts with no recorded founding year: faint, and present at every year
-    if (UND && this.upx && this.show.undated) { const key = [this.k, this.mx, this.my, this.th, W, H, this.lid].join();
-      if (key !== this.ukey) { this.ukey = key; this.uqt = null; for (let i = 0; i < UND.n; i++) { if (this.upx[i] !== this.upx[i]) { this.usx[i] = NaN; continue; } const q = this.cam(this.upx[i], this.upy[i], this.hEl(UND.elev[i])); this.usx[i] = q[0]; this.usy[i] = q[1]; } }
-      // 124k points: written straight into pixels once per camera move, then composited each frame
-      const ink = d3.rgb(C.ink), pk = key + ink;
-      if (pk !== this.upk) { this.upk = pk; const cw = this.c.width, ch = this.c.height; this.ucv ||= document.createElement('canvas'); if (this.ucv.width !== cw || this.ucv.height !== ch) { this.ucv.width = cw; this.ucv.height = ch; this.uimg = null; }
-        const ug = this.ucv.getContext('2d'); this.uimg ||= ug.createImageData(cw, ch); const buf = new Uint32Array(this.uimg.data.buffer); buf.fill(0);
-        const a = Math.round(255 * (dark ? .34 : .3)), col = ((a << 24) | (ink.b << 16) | (ink.g << 8) | ink.r) >>> 0, sz = Math.max(1, Math.round(Math.max(.9, Math.min(2, .7 + this.k * .14)) * dpr));
-        for (let i = 0; i < UND.n; i++) { const X = Math.round(this.usx[i] * dpr), Y = Math.round(this.usy[i] * dpr); if (X !== X || X < 0 || Y < 0 || X >= cw - sz || Y >= ch - sz) continue;
-          for (let yy = 0; yy < sz; yy++) { const row = (Y + yy) * cw + X; for (let xx = 0; xx < sz; xx++) buf[row + xx] = col; } }
-        ug.putImageData(this.uimg, 0, 0); }
-      g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(this.ucv, 0, 0); g.setTransform(dpr, 0, 0, dpr, 0, 0); } else if (this.usx) this.usx.fill(NaN);
-    const fresh = [];
-    for (let i = 0; i < SITES.n; i++) { if (!this.show.forts || SITES.year[i] > y || this.px[i] !== this.px[i]) { this.sx[i] = NaN; continue; }
+    // forts: dated ones from their founding year, undated ones always (hollow); dense areas gather into counted clusters
+    const y = this.year, sz = Math.max(1.6, Math.min(3.2, 1.3 + this.k * .2)), CS = 60, gw = Math.ceil(W / CS) + 1, gh = Math.ceil(H / CS) + 1, cells = gw * gh;
+    const cnt = new Int32Array(cells), sxs = new Float32Array(cells), sys = new Float32Array(cells), kc = new Int32Array(cells * 4), cellOf = (X, Y) => (Y / CS | 0) * gw + (X / CS | 0);
+    const fresh = [], onD = this.show.forts, onU = UND && this.upx && this.show.undated;
+    for (let i = 0; i < SITES.n; i++) { if (!onD || SITES.year[i] > y || this.px[i] !== this.px[i]) { this.sx[i] = NaN; continue; }
       const q = this.cam(this.px[i], this.py[i], this.hEl(SITES.elev[i])); this.sx[i] = q[0]; this.sy[i] = q[1];
-      if (q[0] < -5 || q[1] < -5 || q[0] > W + 5 || q[1] > H + 5) continue; const rr = SITES.big[i] ? r * 1.5 : r; g.fillRect(q[0] - rr / 2, q[1] - rr / 2, rr, rr);
+      if (q[0] < 0 || q[1] < 0 || q[0] >= W || q[1] >= H) continue; const c = cellOf(q[0], q[1]); cnt[c]++; sxs[c] += q[0]; sys[c] += q[1]; kc[c * 4 + SITES.kind[i]]++;
       if (this.pings && y - SITES.year[i] < 40) fresh.push(i); }
+    if (onU) { const key = [this.k, this.mx, this.my, this.th, this.br, W, H, this.lid].join();
+      if (key !== this.ukey) { this.ukey = key; for (let i = 0; i < UND.n; i++) { if (this.upx[i] !== this.upx[i]) { this.usx[i] = NaN; continue; } const q = this.cam(this.upx[i], this.upy[i], this.hEl(UND.elev[i])); this.usx[i] = q[0]; this.usy[i] = q[1]; } }
+      for (let i = 0; i < UND.n; i++) { const X = this.usx[i], Y = this.usy[i]; if (X !== X || X < 0 || Y < 0 || X >= W || Y >= H) continue; const c = cellOf(X, Y); cnt[c]++; sxs[c] += X; sys[c] += Y; kc[c * 4 + UND.kind[i]]++; } }
+    else if (this.usx) this.usx.fill(NaN);
+    const CL = 12; this.drawnD = []; this.drawnU = [];
+    for (let i = 0; i < SITES.n; i++) { const X = this.sx[i], Y = this.sy[i]; if (X !== X || X < 0 || Y < 0 || X >= W || Y >= H || cnt[cellOf(X, Y)] >= CL) continue; shape(g, SITES.kind[i], X, Y, SITES.big[i] ? sz * 1.35 : sz, false); this.drawnD.push(i); }
+    if (onU) { g.globalAlpha = .85; for (let i = 0; i < UND.n; i++) { const X = this.usx[i], Y = this.usy[i]; if (X !== X || X < 0 || Y < 0 || X >= W || Y >= H || cnt[cellOf(X, Y)] >= CL) continue; shape(g, UND.kind[i], X, Y, sz * .9, true); this.drawnU.push(i); } g.globalAlpha = 1; }
+    let cls = [];
+    for (let c = 0; c < cells; c++) { const n = cnt[c]; if (n < CL) continue; cls.push({ x: sxs[c] / n, y: sys[c] / n, n, k: [kc[c * 4], kc[c * 4 + 1], kc[c * 4 + 2], kc[c * 4 + 3]] }); }
+    const rad = (n) => Math.min(26, 8 + 2.7 * Math.log2(n / CL + 1));
+    cls.sort((a, b) => b.n - a.n); const out = [];
+    for (const c of cls) { const t = out.find((o) => Math.hypot(o.x - c.x, o.y - c.y) < (rad(o.n) + rad(c.n)) * .8);
+      if (t) { const n = t.n + c.n; t.x = (t.x * t.n + c.x * c.n) / n; t.y = (t.y * t.n + c.y * c.n) / n; t.n = n; for (let q = 0; q < 4; q++) t.k[q] += c.k[q]; } else out.push(c); }
+    for (const o of out) o.r = rad(o.n); this.clusters = out;
+    for (const cl of this.clusters) { const { x: X, y: Y, r: R, n } = cl;
+      g.beginPath(); g.arc(X, Y, R, 0, 7); g.fillStyle = dark ? 'rgba(14,18,21,.82)' : 'rgba(250,250,248,.88)'; g.fill();
+      let a0 = -Math.PI / 2; for (let kd = 0; kd < 4; kd++) { if (!cl.k[kd]) continue; const a1 = a0 + cl.k[kd] / n * Math.PI * 2; g.beginPath(); g.arc(X, Y, R - 1.5, a0, a1); g.lineWidth = 3; g.strokeStyle = KCOL[kd]; g.stroke(); a0 = a1; }
+      g.fillStyle = C.ink; g.font = `600 ${R > 16 ? 11.5 : 10.5}px "Geist Mono", monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n >= 10000 ? Math.round(n / 1000) + 'k' : n >= 1000 ? (n / 1000).toFixed(1) + 'k' : n, X, Y + .5); }
     // forts founded in the last few decades of the playing timeline ring out as they appear
-    g.strokeStyle = C.ink; g.lineWidth = 1;
-    for (const i of fresh) { const a = (y - SITES.year[i]) / 40; g.globalAlpha = .7 * (1 - a); g.beginPath(); g.arc(this.sx[i], this.sy[i], 2 + a * 12, 0, 7); g.stroke(); }
+    g.lineWidth = 1;
+    for (const i of fresh) { const a = (y - SITES.year[i]) / 40; g.strokeStyle = KCOL[SITES.kind[i]]; g.globalAlpha = .8 * (1 - a); g.beginPath(); g.arc(this.sx[i], this.sy[i], 2 + a * 12, 0, 7); g.stroke(); }
     g.globalAlpha = 1;
-    this.qt = null;
+    this.qt = null; this.uqt = null;
     // looking through someone: everything outside their world sinks into fog
     if (p.anchors) { const f = this.fog.getContext('2d'); f.setTransform(1, 0, 0, 1, 0, 0); f.globalCompositeOperation = 'source-over'; f.clearRect(0, 0, this.fog.width, this.fog.height);
       f.fillStyle = C.fog; f.fillRect(0, 0, this.fog.width, this.fog.height); f.globalCompositeOperation = 'destination-out'; f.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -666,11 +960,13 @@ class Lens {
       q.anchors.forEach((a, i) => { const pt = this.pr([a[0], a[1]]); if (pt) this.labels.push({ q, a, i, s: this.cam(pt[0], pt[1], this.hEl(demAt(DEM.g30, a[0], a[1]))), focus }); }); });
     // forts rebuilt in 3D
     this.rs = this.rp.map((q, i) => { if (!q || !this.show.rebuilt) return null; const s = this.cam(q[0], q[1], this.hEl(demAt(DEM.g30, RECON[i][1], RECON[i][2]))), sel = this.sel === 'r' + i;
-      g.beginPath(); g.arc(s[0], s[1], sel ? 6.5 : 4.5, 0, 7); g.fillStyle = C.sea; g.fill(); g.lineWidth = sel ? 2.4 : 1.6; g.strokeStyle = C.ink; g.stroke();
+      g.beginPath(); g.arc(s[0], s[1], sel ? 7.5 : 5.5, 0, 7); g.fillStyle = dark ? '#0e1215' : '#fff'; g.fill(); g.lineWidth = sel ? 3 : 2.4; g.strokeStyle = '#f2c14e'; g.stroke(); g.beginPath(); g.arc(s[0], s[1], 1.8, 0, 7); g.fillStyle = '#f2c14e'; g.fill();
       if (this.interactive && this.k > 3) { g.font = '500 11px Geist, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineWidth = 3.5; g.strokeStyle = C.halo; g.strokeText(RECON[i][0], s[0] + 9, s[1]); g.fillStyle = C.ink; g.fillText(RECON[i][0], s[0] + 9, s[1]); }
       return s; });
     if (typeof this.sel === 'string' && this.sel[0] === 'u') { const i = +this.sel.slice(1); if (this.usx[i] === this.usx[i]) { g.beginPath(); g.arc(this.usx[i], this.usy[i], 6, 0, 7); g.lineWidth = 1.6; g.strokeStyle = C.ink; g.stroke(); } }
     if (typeof this.sel === 'number' && this.sx[this.sel] === this.sx[this.sel]) { g.beginPath(); g.arc(this.sx[this.sel], this.sy[this.sel], 6, 0, 7); g.lineWidth = 1.6; g.strokeStyle = C.ink; g.stroke(); }
+    // the drop target while a walker or bird is dragged over the map
+    if (this.dropAt) { const [X, Y] = this.dropAt; g.save(); g.translate(X, Y); g.scale(1, .45); g.beginPath(); g.arc(0, 0, 18, 0, 7); g.fillStyle = 'rgba(242,193,78,.25)'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#f2c14e'; g.stroke(); g.restore(); }
     // names, front layers first
     g.textAlign = 'center'; g.textBaseline = 'middle'; const placed = [];
     for (const L of this.labels.sort((a, b) => b.focus - a.focus)) { const [X, Y] = L.s; if (X < -40 || Y < 60 || X > W + 40 || Y > H - 40) continue; if (placed.some(([px, py]) => Math.abs(px - X) < 64 && Math.abs(py - Y) < 15)) continue; placed.push([X, Y]);
@@ -679,16 +975,45 @@ class Lens {
       g.beginPath(); g.arc(X, Y, home ? 3.5 : 2, 0, 7); g.fillStyle = C.ink; g.fill(); }
   }
   pickRecon(mx, my) { let best = null, bd = 12; (this.rs || []).forEach((s, i) => { if (!s) return; const d = Math.hypot(s[0] - mx, s[1] - my); if (d < bd) { bd = d; best = i; } }); return best; }
-  pick(mx, my) { if (!this.qt) { const ids = []; for (let i = 0; i < SITES.n; i++) if (this.sx[i] === this.sx[i]) ids.push(i); this.qt = d3.quadtree(ids, (i) => this.sx[i], (i) => this.sy[i]); } return this.qt.find(mx, my, 9); }
-  pickU(mx, my) { if (!UND || !this.usx) return null; if (!this.uqt) { const ids = []; for (let i = 0; i < UND.n; i++) if (this.usx[i] === this.usx[i] && this.usx[i] > -5 && this.usx[i] < this.w + 5 && this.usy[i] > -5 && this.usy[i] < this.h + 5) ids.push(i); this.uqt = d3.quadtree(ids, (i) => this.usx[i], (i) => this.usy[i]); } return this.uqt.find(mx, my, 7); }
+  pick(mx, my) { if (!this.qt) this.qt = d3.quadtree(this.drawnD || [], (i) => this.sx[i], (i) => this.sy[i]); return this.qt.find(mx, my, 9); }
+  pickCluster(mx, my) { return (this.clusters || []).find((c) => Math.hypot(c.x - mx, c.y - my) <= c.r) || null; }
+  pickU(mx, my) { if (!UND || !this.usx) return null; if (!this.uqt) this.uqt = d3.quadtree(this.drawnU || [], (i) => this.usx[i], (i) => this.usy[i]); return this.uqt.find(mx, my, 7); }
+  // ease the camera onto a place: centre it, zoom in and tilt towards the horizon, as a map does before Street View
+  flyTo(lon, lat, k2, th2, dur, done) { const r0 = this.globe ? this.rot.slice() : null, r1 = [-lon, -lat]; if (r0) r1[0] = r0[0] + ((((r1[0] - r0[0]) % 360) + 540) % 360 - 180);
+    const q = this.globe ? this.pr.translate() : this.pr([lon, lat]); if (!q) { done?.(); return; }
+    const m0 = [this.mx, this.my], k0 = this.k, t0 = this.th, s0 = performance.now();
+    const step = (now) => { const a = Math.min(1, (now - s0) / dur), e = a < .5 ? 4 * a * a * a : 1 - Math.pow(-2 * a + 2, 3) / 2;
+      if (r0) { this.rot = [r0[0] + (r1[0] - r0[0]) * e, r0[1] + (r1[1] - r0[1]) * e]; this.pr.rotate(this.rot); this.projectPoints(); }
+      this.mx = m0[0] + (q[0] - m0[0]) * e; this.my = m0[1] + (q[1] - m0[1]) * e; this.k = Math.exp(Math.log(k0) + (Math.log(k2) - Math.log(k0)) * e); this.th = t0 + (th2 - t0) * e; this.thT = this.th;
+      this.dirty = true; this.onView?.(); this.draw(); if (a < 1) requestAnimationFrame(step); else done?.(); };
+    requestAnimationFrame(reduce ? (n) => step(s0 + dur) : step); }
+  lonLatAt(sx, sy) { const [u, v] = this.ground(sx, sy), q = this.pr.invert([this.mx + u / this.k, this.my + v / this.k]); return q && isFinite(q[0]) ? q : null; }
+  rotateBy(d) { this.br = ((this.br || 0) + d) % (Math.PI * 2); this.dirty = true; this.onView?.(); this.request(); }
+  tiltBy(d) { this.th = Math.max(0, Math.min(1.25, this.th + d)); this.thT = this.th; if (this.th > .05) this.tiltOn = this.th; this.dirty = true; this.onView?.(); this.request(); }
+  resetView() { const b0 = this.br || 0, t0 = this.th, tT = this.tiltOn > .05 ? .92 : 0, s0 = performance.now(); this.tiltOn = .92;
+    const target = Math.abs(b0) > Math.PI ? Math.sign(b0) * Math.PI * 2 : 0;
+    const step = (now) => { const k = Math.min(1, (now - s0) / 500), e = 1 - Math.pow(1 - k, 3); this.br = b0 + (target - b0) * e; this.th = t0 + (tT - t0) * e; this.thT = this.th; this.dirty = true; this.onView?.(); this.draw(); if (k < 1) requestAnimationFrame(step); else this.br = 0; };
+    requestAnimationFrame(step); }
   zoomAt(sx, sy, k2) { k2 = Math.max(.6, Math.min(48, k2)); const [u, v] = this.ground(sx, sy), X = this.mx + u / this.k, Y = this.my + v / this.k; this.k = k2; this.mx = X - u / k2; this.my = Y - v / k2; this.request(); }
   bind() {
     const c = this.c, pts = new Map(); let moved = 0, last = null;
     const loc = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-    c.addEventListener('pointerdown', (e) => { c.setPointerCapture(e.pointerId); pts.set(e.pointerId, loc(e)); moved = 0; c.classList.add('dragging'); });
+    let orbit = false;
+    c.addEventListener('contextmenu', (e) => e.preventDefault());
+    c.addEventListener('pointerdown', (e) => { c.setPointerCapture(e.pointerId); pts.set(e.pointerId, loc(e)); moved = 0; orbit = e.button === 2 || e.ctrlKey || e.shiftKey || e.altKey; c.classList.add('dragging'); });
     c.addEventListener('pointermove', (e) => { if (!pts.has(e.pointerId)) return; const now = loc(e), prev = pts.get(e.pointerId);
-      if (pts.size === 1) { const [u0, v0] = this.ground(...prev), [u1, v1] = this.ground(...now); this.mx -= (u1 - u0) / this.k; this.my -= (v1 - v0) / this.k; moved += Math.hypot(now[0] - prev[0], now[1] - prev[1]); this.request(); }
-      else if (pts.size === 2) { const [a, b] = [...pts.values()], d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); pts.set(e.pointerId, now); const [a2, b2] = [...pts.values()], d1 = Math.hypot(a2[0] - b2[0], a2[1] - b2[1]); if (d0 > 0) this.zoomAt((a2[0] + b2[0]) / 2, (a2[1] + b2[1]) / 2, this.k * d1 / d0); moved += 10; }
+      if (pts.size === 1 && orbit) { this.rotateBy((now[0] - prev[0]) * .006); this.tiltBy(-(now[1] - prev[1]) * .005); moved += 10; }
+      else if (pts.size === 2) { const [a, b] = [...pts.values()]; pts.set(e.pointerId, now); const [a2, b2] = [...pts.values()];
+        const d0 = Math.hypot(a[0] - b[0], a[1] - b[1]), d1 = Math.hypot(a2[0] - b2[0], a2[1] - b2[1]), mx = (a2[0] + b2[0]) / 2, my = (a2[1] + b2[1]) / 2;
+        const ang = Math.atan2(a2[1] - b2[1], a2[0] - b2[0]) - Math.atan2(a[1] - b[1], a[0] - b[0]), dyMid = my - (a[1] + b[1]) / 2;
+        if (d0 > 0) this.zoomAt(mx, my, this.k * d1 / d0);
+        if (Math.abs(ang) < .5) this.rotateBy(ang);
+        if (Math.abs(d1 - d0) < 2 && Math.abs(a2[1] - a[1] - (b2[1] - b[1])) < 4) this.tiltBy(-dyMid * .005);
+        moved += 10; }
+      else if (pts.size === 1) { const [u0, v0] = this.ground(...prev), [u1, v1] = this.ground(...now);
+        if (this.globe) { const sc = this.pr.scale() * this.k, f = 180 / Math.PI / sc, lat = Math.abs(this.rot[1]); this.spin((u1 - u0) * f / Math.max(.35, Math.cos(lat * Math.PI / 180) ** .5), -(v1 - v0) * f); }
+        else { this.mx -= (u1 - u0) / this.k; this.my -= (v1 - v0) / this.k; this.request(); }
+        moved += Math.hypot(now[0] - prev[0], now[1] - prev[1]); }
       pts.set(e.pointerId, now); });
     const up = (e) => { pts.delete(e.pointerId); if (!pts.size) c.classList.remove('dragging'); if (e.type === 'pointerup' && moved < 5) this.onClick?.(...loc(e)); };
     c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
@@ -744,18 +1069,92 @@ async function load() {
   LAND = topojson.feature(land, land.objects.land); if (countries) BORDERS = topojson.mesh(countries, countries.objects.countries, (a, b) => a !== b); DEM.g30 = g30; const n = rows.length;
   SITES = { n, lon: new Float32Array(n), lat: new Float32Array(n), year: new Int16Array(n), approx: new Uint8Array(n), kind: new Uint8Array(n), big: new Uint8Array(n), elev: new Int16Array(n), name: [], cc: [] };
   rows.forEach((r, i) => { SITES.lon[i] = r[0]; SITES.lat[i] = r[1]; SITES.year[i] = r[2]; SITES.approx[i] = r[3]; SITES.kind[i] = r[4]; SITES.name.push(r[5]); SITES.cc.push(r[6]); SITES.big[i] = r[7] >= 40 ? 1 : 0; SITES.elev[i] = Math.max(0, demAt(g30, r[0], r[1])); });
+  addU(SITES);
   for (const p of PEOPLE) SHAPES[p.id] = knownShape(p);
   for (const sn of SNAPS) { sn.founded = 0; } for (let i = 0; i < n; i++) snapOf(SITES.year[i]).founded++;
 }
 
 // ---------- landing ----------
 const hero = new Lens(document.getElementById('heroMap'), { tilt: .82 });
-document.getElementById('wonders').innerHTML = RECON.map(([n, , , m, id, , sc]) => `<a class="wonder" ${id ? `href="${SITE}/ten-forts.html?fort=${id}" target="_blank" rel="noopener"` : 'href="#map"'}><span class="n">${n}<small>${sc}</small></span><span class="chips">${m.map((x) => `<span class="chip">${x[0]}</span>`).join('')}${id ? '' : '<span class="chip">next build</span>'}</span></a>`).join('');
-const cycle = ['idrisi', 'ashoka', 'ming', 'mughal', 'battuta', 'pilot', 'ptolemy', 'maratha']; let ci = 0, cycTimer = 0;
+// a plan plate: the fort as its model holds it, with a scale bar and north, in the ink of whatever it sits on
+function planSVG(p) {
+  const [x0, y0, x1, y1] = p.b, w = x1 - x0, h = y1 - y0, S = Math.max(w, h), u = S / 260, pad = S * .02;
+  const bar = [25, 50, 100, 200, 250, 500, 1000, 2000].reduce((a, v) => (v <= S / 3.2 ? v : a), 25), bx = x0 + pad * 2, by = y1 - pad * 2;
+  const L = (cls, d, sw) => d ? `<path class="${cls}" d="${d}"${sw ? ` stroke-width="${(sw * u).toFixed(2)}"` : ''}/>` : '';
+  return `<svg viewBox="${x0 - pad} ${y0 - pad} ${w + pad * 2} ${h + pad * 2}" role="img" aria-label="Plan as modelled">${L('pl-water', p.wa)}${L('pl-ground', p.o, 1.1)}${L('pl-rd', p.rd, .55)}${L('pl-cl', p.cl, .8)}${L('pl-bd', p.bd)}${L('pl-wall', p.w, 2)}
+  <path class="pl-wall" stroke-width="${(1 * u).toFixed(2)}" d="M${bx} ${by - 3 * u}V${by}H${bx + bar}V${by - 3 * u}"/><text class="pl-t" font-size="${(8 * u).toFixed(1)}" x="${bx + bar + 4 * u}" y="${by}">${bar >= 1000 ? bar / 1000 + ' km' : bar + ' m'}</text>
+  <path class="pl-bd" d="M${x1 - pad * 3} ${y0 + pad * 2}l${4 * u} ${12 * u}h${-8 * u}z"/><text class="pl-t" font-size="${(8 * u).toFixed(1)}" text-anchor="middle" x="${x1 - pad * 3}" y="${y0 + pad * 2 + 22 * u}">N</text></svg>`;
+}
+const reconId = (n) => n.toLowerCase().replace(/[^a-z]+/g, '-');
+// the three forts modelled furthest, building by building: a first-person entry for each
+const FLAGS = [['janjira-hand', 'An island fort off the Konkan coast, India', 'img/record/janjira-1774-plan.webp', 'Plan, 1774'],
+  ['sindhudurg-hand', 'A sea fort on a rock off Malvan, India', 'img/record/sindhudurg-1765-plan.webp', 'Chart, 1765'],
+  ['gwalior-hand', 'A hilltop fort above Gwalior, India', 'img/record/gwalior-1908-plan.webp', 'Plan, 1908']];
+// the photoreal walk, where it is deployed; until then every walk opens the model in the game view
+const PHOTO_WALK = { 'janjira-hand': '/walk/murud-janjira/', 'sindhudurg-hand': '/walk/sindhudurg/', 'gwalior-hand': '/walk/gwalior/' };
+function paintWalks() {
+  const el = document.getElementById('walks'); if (!el) return;
+  el.innerHTML = FLAGS.map(([id, place, img, yr]) => { const r = RECON.find((x) => x[4] === id); if (!r) return '';
+    const game = `${SITE}/ten-forts.html?fort=${id}&mode=walk`;
+    return `<div class="walk"><a class="pl" href="${game}" data-walk="${id}"><img loading="lazy" src="${img}" alt="${r[0]}: ${yr.toLowerCase()}"><span class="st" data-st="${id}">Walk the model</span><span class="yr">${yr}</span></a>
+      <b>${r[0]}</b><span class="w-p">${place}</span>
+      <div class="w-go"><a class="fp" href="${game}" data-walk="${id}">Walk in</a><a href="/wiki/#/site/${reconId(r[0])}">Its page</a></div></div>`; }).join('');
+  linkWalks();
+}
+// point walk links at the photoreal walk when it is on this site
+function linkWalks() {
+  Object.entries(PHOTO_WALK).forEach(([id, url]) => fetch(url, { method: 'HEAD' }).then((r) => { if (!r.ok) return;
+    document.querySelectorAll(`[data-walk="${id}"], [data-walk="${id.replace('-hand', '')}"]`).forEach((a) => { a.href = url; });
+    document.querySelectorAll(`[data-st="${id}"]`).forEach((s) => { s.textContent = 'Walk in first person'; s.classList.add('live'); }); }).catch(() => {}));
+}
+paintWalks();
+function paintRecon(PL = {}) {
+  const el = document.getElementById('wonders');
+  el.innerHTML = RECON.map(([n, , , m, id, cult, sc]) => { const p = PL[reconId(n)];
+    return `<a class="rcard plate frieze" data-cult="${cult}" ${id ? `href="${SITE}/ten-forts.html?fort=${id}" target="_blank" rel="noopener"` : `href="/wiki/#/site/${reconId(n)}"`}><div class="rplan">${p ? planSVG(p) : '<span class="m">No plan traced yet</span>'}</div><div><div class="nm"><b>${n}</b><span class="s2">${sc}</span></div><span class="chips">${m.map((x) => `<span class="chip">${x[0]}</span>`).join('')}</span><span class="m">${id ? 'Walk it' : 'In progress'}${p ? ' / plan as modelled' : ''}</span></div></a>`; }).join('');
+  el.querySelectorAll('.rcard').forEach((c) => applyCulture(c.dataset.cult, c));
+}
+paintRecon();
+Promise.all([fetch(DATA + 'plans.json').then((r) => r.json()).catch(() => ({})), fetch('img/archive/index.json').then((r) => r.json()).catch(() => [])]).then(([PL, AR]) => {
+  paintRecon(PL);
+  const order = ['gwalior-4', 'gwalior-1', 'murud-janjira-1', 'sindhudurg-1', 'galle-1', 'hampi-q26732-1', 'gwalior-3', 'chittorgarh-1'], by = new Map(AR.map((a) => [a.f.replace('.webp', ''), a]));
+  const names = Object.fromEntries(RECON.map((r) => [reconId(r[0]), r[0]])); let h = '', last = '';
+  const model = (site) => PL[site] ? `<figure class="fig"><div class="frame model rplan">${planSVG(PL[site])}</div><figcaption><span class="then">Now / as modelled</span><b>${names[site] || site}</b>Drawn from the model: mapped outline, walls, buildings and water. No heights or gates are added that a source does not give. <a href="/wiki/#/site/${site}">Its page in the register</a></figcaption></figure>` : '';
+  for (const k of order) { const a = by.get(k); if (!a) continue; if (last && last !== a.site) h += model(last); last = a.site;
+    h += `<figure class="fig"><div class="frame" style="aspect-ratio:${a.w}/${a.h}"><img loading="lazy" src="img/archive/${a.f}" width="${a.w}" height="${a.h}" alt="${a.title.replace(/"/g, '&quot;')}"></div><figcaption><span class="then">${a.year ? a.year + ' / ' : ''}${a.role}</span><b>${a.title}</b>${[a.author !== 'Unknown' ? a.author : '', a.holder].filter(Boolean).join(' / ')}<br><a href="${a.page}" target="_blank" rel="noopener">${a.licence}, Wikimedia Commons</a></figcaption></figure>`; }
+  h += model(last); const st = document.getElementById('strip'); if (h) st.innerHTML = h; else document.getElementById('archive').hidden = true;
+});
+// ---------- the survey, the field log and the wanted list: all read from data/survey.json (built from the ledger) ----------
+const CLASSES = [['plan', 'Traced from a plan', 'Walls, gates and buildings placed from a survey drawing or a historic plan.'],
+  ['curated', 'Researched by hand', 'A sourced outline, dated periods and a written research pass.'],
+  ['outline', 'Outline mapped', 'An automatic model on the mapped outline. No person has checked it yet.'],
+  ['terrain', 'Terrain only', 'Position and relief. No outline is mapped.'],
+  ['none', 'Catalogued', 'On the register, with no model.']];
+const nf = (n) => n.toLocaleString('en-US');
+function paintSurvey(S, scope) {
+  const v = scope === 'india' ? S.india : S.world, tot = CLASSES.reduce((a, [k]) => a + v[k], 0), max = Math.max(...CLASSES.map(([k]) => v[k]));
+  document.getElementById('surveyHead').textContent = `Of the ${nf(tot)} forts in the register${scope === 'india' ? ' for India' : ''}, ${nf(v.outline + v.terrain + v.none)} are still only a position or an outline.`;
+  document.getElementById('ladder').innerHTML = CLASSES.map(([k, t, d]) => `<div class="rung"><b>${t}</b><span class="n">${nf(v[k])}</span><span class="bar"><i class="tx-${k}" style="width:${(v[k] / max * 100).toFixed(2)}%"></i></span><p>${d}</p></div>`).join('');
+  document.querySelectorAll('.scope button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.scope === scope)));
+}
+fetch(DATA + 'survey.json').then((r) => r.json()).then((S) => {
+  const d = S.asOf ? new Date(S.asOf + 'T00:00:00Z') : null, fmt = (x) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  if (d) document.getElementById('asOf').textContent = 'as of ' + fmt(d);
+  paintSurvey(S, 'world');
+  document.querySelectorAll('.scope button').forEach((b) => b.addEventListener('click', () => { blip(700, .04); paintSurvey(S, b.dataset.scope); }));
+  document.getElementById('facts').innerHTML = `<span><b>${nf(S.mapped)}</b> sites on the map</span><span><b>${nf(S.passes)}</b> research passes written</span><span><b>${nf(S.plans)}</b> plan sets held</span><span><b>${nf(S.excluded)}</b> entries excluded as not fortifications</span>`;
+  COUNTS.splice(0, COUNTS.length, [S.mapped, 'mapped'], [S.ledger, 'registered'], [S.world.curated + S.world.plan, 'researched'], [S.authored || 57, 'rebuilt']);
+  if (S.authored) document.getElementById('reconHead').textContent = `${nf(S.authored)} forts rebuilt by hand so far, each at the periods its sources allow.`;
+  if (typeof countersRun !== 'undefined' && countersRun) runCounters();
+  const GH = 'https://github.com/mbaliga/forts.world/blob/dev/docs/fort-fidelity/';
+  document.getElementById('loglist').innerHTML = S.log.slice(0, 6).map((l) => `<a class="logrow" href="${GH}${l.file}" target="_blank" rel="noopener"><time datetime="${l.date}">${fmt(new Date(l.date + 'T00:00:00Z'))}</time><b>${l.title.replace(/^./, (c) => c.toUpperCase())}</b><span>run note</span></a>`).join('');
+  document.getElementById('wantlist').innerHTML = S.wanted.slice(0, 8).map((w) => `<a class="wantrow" href="/wiki/#/site/${w.id}"><b>${w.name}</b><span>${w.need}</span></a>`).join('');
+}).catch(() => { for (const id of ['survey', 'log', 'wanted']) { const el = document.getElementById(id); if (el) el.hidden = id !== 'wanted' ? true : false; } });
+const cycle = ['mughal', 'pilot', 'ming', 'ashoka', 'battuta', 'ptolemy', 'maratha', 'idrisi']; let ci = 0, cycTimer = 0;
 function showHero(id) { const p = byId[id]; hero.on = [id]; hero.lookThrough(p); hero.setYear(p.year);
   applyCulture(p.culture, document.getElementById('seen'));
   document.getElementById('seenImg').src = `img/people/${p.id}.webp`; document.getElementById('seenImg').alt = `Watercolour portrait: ${p.who}`;
-  document.getElementById('seenWho').textContent = p.who; document.getElementById('seenScript').textContent = p.script || ''; document.getElementById('seenWhere').textContent = `${p.where} / ${yearText(p.year)}`; }
+  document.getElementById('seenWho').textContent = p.who; document.getElementById('seenScript').textContent = p.script || ''; document.getElementById('seenWhere').textContent = `${p.where} / ${yearText(p.year)}`; document.getElementById('seenNote').hidden = !p.southUp; }
 function startCycle() { clearInterval(cycTimer); if (reduce) return; cycTimer = setInterval(() => { ci = (ci + 1) % cycle.length; showHero(cycle[ci]); }, 5600); }
 document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => { const t = b.dataset.copy;
   const done = () => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1600); };
@@ -777,8 +1176,13 @@ function layerRow(p) {
     <button class="nm" data-act="look" title="Look through their eyes"><b>${p.who}</b><small>${p.where} / ${yearText(p.year)}${p.route ? ' / route' : ''}</small></button></div>`;
 }
 const G = (d) => `<svg class="glyph" viewBox="0 0 18 14" fill="none" stroke="currentColor" aria-hidden="true">${d}</svg>`;
+const sw = (k, hollow) => { const c = document.createElement('canvas'); c.width = c.height = 36; const g = c.getContext('2d'); g.scale(2, 2); shape(g, k, 9, 9, 4.2, hollow); return `<img src="${c.toDataURL()}" width="18" height="18" alt="">`; };
+const LEGEND = `<div class="legend2">${KIND.map((n, k) => `<span>${sw(k)}${n}</span>`).join('')}
+  <span>${sw(1, true)}Founding year unknown</span>
+  <span><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" fill="none" stroke="#f2c14e" stroke-width="2.4"/><circle cx="9" cy="9" r="1.8" fill="#f2c14e"/></svg>Rebuilt in 3D, walkable</span>
+  <span><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="var(--line)"/><path d="M9 1.5A7.5 7.5 0 0 1 16.2 11" fill="none" stroke="${KCOL[1]}" stroke-width="2.4"/><path d="M16.2 11A7.5 7.5 0 0 1 3 13" fill="none" stroke="${KCOL[0]}" stroke-width="2.4"/><path d="M3 13A7.5 7.5 0 0 1 9 1.5" fill="none" stroke="${KCOL[2]}" stroke-width="2.4"/><text x="9" y="12" font-size="7" text-anchor="middle" fill="currentColor" font-family="Geist Mono">40</text></svg>Cluster: count and mix; tap to zoom</span></div>`;
 const CTLS = [
-  ['forts', 'Forts standing', 'founded by the chosen year', G('<rect x="3" y="5" width="2.4" height="2.4" fill="currentColor" stroke="none"/><rect x="9" y="3" width="2.4" height="2.4" fill="currentColor" stroke="none"/><rect x="12" y="8" width="2.4" height="2.4" fill="currentColor" stroke="none"/>')],
+  ['forts', 'Forts with a founding year', 'shown from that year on', G('<rect x="3" y="5" width="2.4" height="2.4" fill="currentColor" stroke="none"/><rect x="9" y="3" width="2.4" height="2.4" fill="currentColor" stroke="none"/><rect x="12" y="8" width="2.4" height="2.4" fill="currentColor" stroke="none"/>')],
   ['undated', 'Date unknown', '', G('<rect x="3" y="4" width="1.6" height="1.6" fill="currentColor" stroke="none" opacity=".5"/><rect x="8" y="8" width="1.6" height="1.6" fill="currentColor" stroke="none" opacity=".5"/><rect x="13" y="5" width="1.6" height="1.6" fill="currentColor" stroke="none" opacity=".5"/><rect x="6" y="10" width="1.6" height="1.6" fill="currentColor" stroke="none" opacity=".5"/>')],
   ['rebuilt', 'Rebuilt in 3D', '12 forts, walkable', G('<circle cx="9" cy="7" r="4" stroke-width="1.6"/>')],
   ['contours', 'Relief contours', 'ETOPO1, finer as you zoom', G('<path d="M1 11c4-1 5-6 8-6s4 5 8 6M3 12c3-1 4-4 6-4s3 3 6 4" stroke-width="1"/>')],
@@ -791,7 +1195,7 @@ function ctlRow([key, name, note, glyph, na]) { const on = !na && big.show[key];
 function renderLayers() {
   const era = eraOf(tl.year), here = inEra(era), rest = PEOPLE.filter((p) => !here.includes(p));
   const open = layersEl.querySelector('details.others')?.open || rest.some((p) => big.on.includes(p.id));
-  layersEl.innerHTML = `<div class="head"><span class="label">Map</span></div>${CTLS.map(ctlRow).join('')}
+  layersEl.innerHTML = `<div class="head"><span class="label">Legend</span></div>${LEGEND}<div class="head" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px"><span class="label">Map</span></div>${CTLS.map(ctlRow).join('')}
     <div class="head" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px"><span class="label">Viewpoints / ${era.name}</span><span class="label">${here.length}</span></div>
     ${here.length ? here.map(layerRow).join('') : '<p class="gap">No viewpoint for this era yet.</p>'}
     <details class="others"${open ? ' open' : ''}><summary class="label">Other eras / ${rest.length}</summary>${rest.map(layerRow).join('')}</details>
@@ -811,7 +1215,7 @@ function look(p) {
 function syncUI() {
   const p = big.focus, era = eraOf(tl.year), tb = document.getElementById('titleB');
   tb.textContent = p === TODAY ? `${era.name} era` : p.who; tb.className = p === TODAY ? '' : 'cult'; if (p === TODAY) tb.style.removeProperty('--chromefont'); else tb.style.setProperty('--chromefont', `"${CULTURES[p.culture].font}"`);
-  document.getElementById('titleS').textContent = p === TODAY ? 'The lens: drag to move, pinch or scroll to zoom' : `Looking through their eyes / ${p.where} / ${yearText(p.year)}`;
+  document.getElementById('titleS').textContent = p === TODAY ? 'Drag to move, scroll or pinch to zoom, right-drag or twist to turn and tilt' : `Looking through their eyes / ${p.where} / ${yearText(p.year)}`;
   document.getElementById('rStand').textContent = big.standing().toLocaleString('en-US');
   document.getElementById('rOn').textContent = big.on.length;
   document.getElementById('eraLabel').textContent = `${era.name} era`;
@@ -827,14 +1231,23 @@ function onYear(y, quiet) {
 }
 const eraWin = document.getElementById('eraWin'); let shownSnap = null, hoverYear = null;
 function standingAt(y) { let n = 0; for (let i = 0; i < SITES.n; i++) if (SITES.year[i] <= y) n++; return n; }
+let shownTab = 0;
 function renderEra() {
   if (!SITES) return; const y = hoverYear ?? tl.year, sn = snapOf(y), era = eraOf(y);
-  if (sn !== shownSnap) { shownSnap = sn; applyCulture(sn.cult, eraWin);
-    eraWin.innerHTML = `<span class="when"><span>${yearText(sn.from)} – ${sn.to > 2026 ? 'today' : yearText(sn.to)}</span><span>${era.name}</span></span><h3>${sn.title}</h3>${sn.script ? `<span class="s">${sn.script}</span>` : ''}<p>${sn.text}</p>
-      <div class="nums"><span><b data-k="y"></b></span><span><b data-k="n"></b> standing</span><span><b>+${sn.founded.toLocaleString('en-US')}</b> founded in this stretch</span></div>`; }
+  if (sn !== shownSnap) { shownSnap = sn; shownTab = 0;
+    eraWin.innerHTML = `<span class="when"><span>${yearText(sn.from)} – ${sn.to > 2026 ? 'today' : yearText(sn.to)}</span><span>${era.name}</span></span>
+      <div class="tabs" role="tablist">${sn.tabs.length > 1 ? sn.tabs.map((t, i) => `<button role="tab" data-tab="${i}">${t.label}</button>`).join('') : ''}</div>
+      <h3></h3><span class="s"></span><div class="body"><p></p></div>
+      <div class="nums"><span><b data-k="y"></b></span><span><b data-k="n"></b> standing</span><span><b>+${sn.founded.toLocaleString('en-US')}</b> founded in this stretch</span></div>`;
+    eraWin.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { shownTab = +b.dataset.tab; blip(600 + shownTab * 80, .04); showTab(); }));
+    showTab(); }
   eraWin.querySelector('[data-k="y"]').textContent = hoverYear != null ? `Pointing at ${yearText(y)}` : yearText(y);
   eraWin.querySelector('[data-k="n"]').textContent = standingAt(y).toLocaleString('en-US');
 }
+function showTab() { const t = shownSnap.tabs[shownTab] || shownSnap.tabs[0]; applyCulture(t.cult, eraWin);
+  eraWin.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(+b.dataset.tab === shownTab)));
+  eraWin.querySelector('h3').textContent = t.title; const sc = eraWin.querySelector('.s'); sc.textContent = t.script || ''; sc.hidden = !t.script;
+  eraWin.querySelector('.body p').textContent = t.text; }
 tl.onHover = (y) => { hoverYear = y; renderEra(); };
 // side panels tuck away to a 15% sliver on their own edge; on a phone, opening one tucks the other
 function setTuck(side, on, save = true) { const el = document.getElementById(side === 'left' ? 'leftSide' : 'rightSide'); el.classList.toggle('tucked', on);
@@ -883,7 +1296,9 @@ const bigC = document.getElementById('bigMap');
 bigC.addEventListener('pointermove', (e) => {
   if (!SITES || e.buttons) { tip.hidden = true; return; }
   const r = bigC.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, ri = big.pickRecon(mx, my); let html = null;
+  const cl = ri == null ? big.pickCluster(mx, my) : null;
   if (ri != null) html = `<b>${RECON[ri][0]}</b><span>Rebuilt in 3D / ${RECON[ri][3].map((m) => m[0]).join(', ')}</span>`;
+  else if (cl) html = `<b>${cl.n.toLocaleString('en-US')} sites here</b><span>${cl.k.map((v, kd) => v ? `${v.toLocaleString('en-US')} ${KIND[kd].toLowerCase()}${v > 1 ? (kd === 2 ? 's' : 's') : ''}` : '').filter(Boolean).join(' / ')}<br>Tap to zoom in</span>`;
   else { const i = big.pick(mx, my); if (i != null) html = `<b>${SITES.name[i]}</b><span>${KIND[SITES.kind[i]]} / ${(SITES.approx[i] ? 'c. ' : '') + yearText(SITES.year[i])}</span>`;
     else { const u = big.pickU(mx, my); if (u != null) html = `<b>${UND.name[u] || 'Unnamed site'}</b><span>${KIND[UND.kind[u]]} / founding year not recorded</span>`; } }
   if (!html) { tip.hidden = true; bigC.style.cursor = ''; return; }
@@ -891,13 +1306,58 @@ bigC.addEventListener('pointermove', (e) => {
   tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 10) + 'px'; tip.style.top = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 10) + 'px';
 });
 bigC.addEventListener('pointerleave', () => { tip.hidden = true; });
-big.onClick = (mx, my) => { const ri = big.pickRecon(mx, my);
+big.onClick = (mx, my) => { const ri = big.pickRecon(mx, my), cl = ri == null ? big.pickCluster(mx, my) : null;
+  if (cl) { blip(720, .04); big.zoomAt(cl.x, cl.y, big.k * 2.6); tip.hidden = true; return; }
   if (ri != null) { blip(660, .05); big.sel = 'r' + ri; showRecon(ri); } else { const i = big.pick(mx, my); if (i != null) { blip(600, .04); big.sel = i; showSite(i); }
     else { const u = big.pickU(mx, my); if (u == null) { if (!card.hidden && big.focus === TODAY) closeCard(); return; } blip(560, .04); big.sel = 'u' + u; showUndated(u); } }
   tip.hidden = true; big.request(); };
+// ---------- drop in: drag the walker or the bird onto the map (or tap it, then tap the map) ----------
+// Near a fort rebuilt in 3D it opens that fort's walkable scene at the spot, in the chosen year; elsewhere the lens
+// settles low over the relief and says what is nearest.
+const ICONS = { walk: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3" fill="currentColor"/><path d="M8.5 10.5h7l-1 6.5h-1.5l-.6 5h-1.8l-.6-5H9.5z" fill="currentColor"/></svg>', fly: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11c3-3 6-3 8 0l2-3 2 3c2-3 5-3 8 0-3-.5-5 .5-6.5 2.5L12 17l-3.5-3.5C7 11.5 5 10.5 2 11z" fill="currentColor"/></svg>' };
+let armed = null;
+function nearestRecon(ll) { let best = null, bd = Infinity; RECON.forEach((r, i) => { const d = d3.geoDistance(ll, [r[1], r[2]]) * 6371; if (d < bd) { bd = d; best = i; } }); return { i: best, km: bd }; }
+function dropIn(mode, sx, sy) {
+  const ll = big.lonLatAt(sx, sy); big.dropAt = null; if (!ll) { big.request(); return; }
+  chord(); closeCard(); const near = nearestRecon(ll), r = RECON[near.i];
+  if (near.km < 4 && r[4]) {
+    big.flyTo(ll[0], ll[1], 40, 1.2, 1500, () => {
+      const url = `${SITE}/ten-forts.html?fort=${r[4]}&mode=${mode}&at=${ll[1].toFixed(5)},${ll[0].toFixed(5)}&era=${tl.year}&heading=${Math.round(((big.br || 0) * 180 / Math.PI + 360) % 360)}`;
+      location.href = url; });
+    return; }
+  big.flyTo(ll[0], ll[1], mode === 'fly' ? 18 : 30, mode === 'fly' ? 1.05 : 1.2, 1500, () => {
+    const el = demAt(DEM.g30, ll[0], ll[1]);
+    applyCulture(big.focus.culture, card); delete card.dataset.recon; revealRight();
+    card.innerHTML = `<button class="x" aria-label="Close">×</button><h4>${mode === 'fly' ? 'Flying over' : 'Standing at'} ${Math.abs(ll[1]).toFixed(3)}°${ll[1] >= 0 ? 'N' : 'S'}, ${Math.abs(ll[0]).toFixed(3)}°${ll[0] >= 0 ? 'E' : 'W'}</h4>
+      <span class="meta">${el > 5 ? `About ${Math.round(el / 10) * 10} m above the sea` : 'At sea level'} / ${yearText(tl.year)}</span>
+      <p>No one has rebuilt this place in 3D yet. The nearest walkable fort is ${r[0]}, ${Math.round(near.km).toLocaleString('en-US')} km away.</p>
+      ${r[4] ? `<button class="go" type="button">Drop in at ${r[0]}</button>` : ''}`;
+    card.hidden = false; card.querySelector('.x').onclick = closeCard;
+    const go = card.querySelector('.go'); if (go) go.onclick = () => { const q = big.pr([r[1], r[2]]), s2 = big.cam(q[0], q[1], 0); dropIn(mode, s2[0], s2[1]); };
+  });
+}
+document.querySelectorAll('[data-drop]').forEach((btn) => {
+  const mode = btn.dataset.drop; let ghost = null, start = null;
+  btn.addEventListener('pointerdown', (e) => { e.preventDefault(); btn.setPointerCapture(e.pointerId); start = [e.clientX, e.clientY]; });
+  btn.addEventListener('pointermove', (e) => { if (!start) return; if (!ghost && Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 6) { ghost = document.createElement('div'); ghost.className = 'ghost'; ghost.innerHTML = ICONS[mode]; document.body.appendChild(ghost); blip(520, .03); }
+    if (!ghost) return; ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
+    const r = bigC.getBoundingClientRect(), over = document.elementsFromPoint(e.clientX, e.clientY).includes(bigC); ghost.classList.toggle('over', over);
+    big.dropAt = over ? [e.clientX - r.left, e.clientY - r.top] : null; big.request(); });
+  btn.addEventListener('pointerup', (e) => { const g = ghost; ghost = null; const st = start; start = null; if (!st) return;
+    if (g) { g.remove(); const r = bigC.getBoundingClientRect(); if (big.dropAt) dropIn(mode, e.clientX - r.left, e.clientY - r.top); else { big.dropAt = null; big.request(); } return; }
+    armed = armed === mode ? null : mode; document.querySelectorAll('[data-drop]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.drop === armed))); blip(armed ? 700 : 480, .04);
+    bigC.style.cursor = armed ? 'crosshair' : ''; });
+  btn.addEventListener('pointercancel', () => { ghost?.remove(); ghost = null; start = null; big.dropAt = null; big.request(); });
+});
+const _click = big.onClick; big.onClick = (mx, my) => { if (armed) { const m = armed; armed = null; document.querySelectorAll('[data-drop]').forEach((b) => b.setAttribute('aria-pressed', 'false')); bigC.style.cursor = ''; dropIn(m, mx, my); return; } _click(mx, my); };
 const soundBtn = document.getElementById('soundBtn'); soundBtn.setAttribute('aria-pressed', String(soundOn));
 soundBtn.addEventListener('click', () => { soundOn = !soundOn; soundBtn.setAttribute('aria-pressed', String(soundOn)); try { localStorage.setItem('fw:sound', soundOn ? '1' : '0'); } catch {} blip(988, .05); });
-const tiltBtn = document.getElementById('tiltBtn');
+const tiltBtn = document.getElementById('tiltBtn'), compassIco = document.getElementById('compassIco');
+big.onView = () => { compassIco.style.transform = `rotate(${(big.br || 0) * 180 / Math.PI}deg)`; const on = big.th > .05; tiltBtn.setAttribute('aria-pressed', String(on)); tiltBtn.textContent = on ? '3D' : '2D'; };
+compassIco.style.transition = 'none'; compassIco.style.transformOrigin = '50% 50%';
+document.getElementById('compassBtn').addEventListener('click', () => { blip(660, .05); big.resetView(); });
+addEventListener('keydown', (e) => { if (document.getElementById('mapview').hidden || e.target.closest?.('input, textarea')) return;
+  const m = { q: [-.12, 0], e: [.12, 0], r: [0, .08], f: [0, -.08] }[e.key.toLowerCase()]; if (m) { big.rotateBy(m[0]); big.tiltBy(m[1]); } });
 tiltBtn.addEventListener('click', () => { const on = tiltBtn.getAttribute('aria-pressed') !== 'true'; tiltBtn.setAttribute('aria-pressed', String(on)); tiltBtn.textContent = on ? '3D' : '2D'; big.setTilt(on); blip(on ? 700 : 500, .04); });
 const pop = document.getElementById('pop'), infoBtn = document.getElementById('infoBtn');
 infoBtn.addEventListener('click', () => { pop.hidden = !pop.hidden; infoBtn.setAttribute('aria-expanded', String(!pop.hidden)); blip(740, .04);
@@ -927,9 +1387,9 @@ async function loadUndated() {
   const u = await fetch(DATA + 'undated.json').then((r) => r.json()), n = u.lon.length;
   const U = { n, lon: new Float32Array(n), lat: new Float32Array(n), kind: Uint8Array.from(u.kind), elev: new Int16Array(n), name: u.name, cc: u.cc, links: u.links };
   for (let i = 0; i < n; i++) { U.lon[i] = u.lon[i] / 1000; U.lat[i] = u.lat[i] / 1000; U.elev[i] = Math.max(0, demAt(DEM.g30, U.lon[i], U.lat[i])); }
-  UND = U; big.layout(); big.request(); renderLayers();
+  addU(U); UND = U; big.layout(); big.request(); renderLayers();
 }
-load().then(() => { document.getElementById('loading').remove(); loadUndated().catch((e) => console.error(e)); hero.resize(); showHero(reduce ? 'idrisi' : cycle[0]); startCycle(); onYear(tl.year, true); route(); })
+load().then(() => { document.getElementById('loading').remove(); loadUndated().catch((e) => console.error(e)); hero.resize(); showHero(reduce ? 'mughal' : cycle[0]); startCycle(); onYear(tl.year, true); route(); })
   .catch((err) => { console.error(err); document.getElementById('loading').textContent = 'The map data could not be loaded. Reload the page to try again.'; });
 route();
 </script>

@@ -20,3 +20,6 @@ A survey plan of the summit palace, the terraced and water gardens, the ramparts
 - OpenStreetMap contributors (ODbL), fetched by the fetch-geometry Action.
 - Terrarium terrain tiles per AWS Open Data.
 - Wikimedia Commons search results in `data/plans/search/sigiriya.json` (candidates only; licences not yet verified).
+
+## Addendum 2026-12-09 (written descriptions)
+Written text read 2026-12-09 (https://www.wikiwand.com/en/articles/Sigiriya, https://www.newworldencyclopedia.org/entry/Sigiriya): Kashyapa 477-495; moats, walls and gardens extend a few hundred m from the rock; water, boulder and terraced gardens; Lion Gate mid-rock; Mirror Wall (brick and plaster per Wikipedia, 'porcelain' per NWE: conflict); frescoes 140 x 40 m; rock 180 m (Wikipedia) vs 370 m above plain (NWE). Missing: moat and rampart dimensions and positions. No constructed layer built.

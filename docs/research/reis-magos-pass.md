@@ -59,3 +59,7 @@ the spring (sources disagree on east of the fort or within it), tunnels, the res
 2. The restoration survey and drawings (INTACH Goa, Gerard da Cunha) and the on-site citadel plan at readable resolution.
 3. Dated elevations and photographs for wall heights, turrets, stairs and the gate.
 4. A dated source for the church building and the lower battery, and a spring position.
+
+## 2026-12-14 daily run: constructed layer (minimal)
+Re-read Wikipedia "Reis Magos" and goa.gov.in/what_to_see/forts (via WebSearch results). Stated: erected 1551, re-erected 1707, "sturdy laterite walls studded with typically Portuguese turrets", 33 guns, one bastion used as a prison, British 1798-1813, jail 1900-1993, restoration from 2008. Not stated: wall height or thickness, turret or bastion count, moat, gate, plan.
+Drawn (schematic, eras 1551 and 1707): a 6 m assumed wall on the mapped perimeter wall line (OSM way 194550880). Not drawn: turrets, bastion, gate, guns, stair. Smoke: 5 scenes, 0 failures. Screenshot not taken (build-reconstructions failed in this sandbox in earlier runs; not retried).

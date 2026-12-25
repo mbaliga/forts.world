@@ -82,3 +82,63 @@ dover-castle-q950970|Dover Castle plan|Dover Castle map|Dover Castle ground plan
 fortifications-of-kotor-q12907852|Kotor fortifications plan|Kotor walls map|Kotor fortress plan
 potala-palace-q71229|Potala Palace plan|布达拉宫 平面图|Potala palace map
 buda-castle-q46313|Buda Castle plan|Budai Vár alaprajz|Buda castle map
+raigad|Raigad fort plan|Raigad fort map|Raigad survey drawing
+kalinjar|Kalinjar fort plan|Kalinjar fort map|Kalinjar survey drawing
+purana-qila|Purana Qila plan|Purana Qila map|Purana Qila survey drawing
+shivneri|Shivneri fort plan|Shivneri fort map|Shivneri survey drawing
+nahargarh|Nahargarh plan|Nahargarh map|Nahargarh survey drawing
+qila-mubarak-bathinda|Qila Mubarak plan|Qila Mubarak map|Qila Mubarak survey drawing
+bidar|Bidar fort plan|Bidar fort map|Bidar survey drawing
+gingee|Gingee fort plan|Gingee fort map|Gingee survey drawing
+rajgad|Rajgad fort plan|Rajgad fort map|Rajgad survey drawing
+vasai|Vasai Fort plan|Vasai Fort map|Vasai Fort survey drawing
+bekal|Bekal fort plan|Bekal fort map|Bekal survey drawing
+lohagad|Lohagad fort plan|Lohagad fort map|Lohagad survey drawing
+asirgarh|Asirgarh plan|Asirgarh map|Asirgarh survey drawing
+kangra|Kangra fort plan|Kangra fort map|Kangra survey drawing
+sinhagad|Sinhagad fort plan|Sinhagad fort map|Sinhagad survey drawing
+warangal|Warangal Fort plan|Warangal Fort map|Warangal Fort survey drawing
+orchha|Orchha fort plan|Orchha fort map|Orchha survey drawing
+lohagarh|Lohagarh plan|Lohagarh map|Lohagarh survey drawing
+salimgarh|Salimgarh plan|Salimgarh map|Salimgarh survey drawing
+dindigul|Dindigul fort plan|Dindigul fort map|Dindigul survey drawing
+diu|Diu Fort plan|Diu Fort map|Diu Fort survey drawing
+palakkad|Palakkad fort plan|Palakkad fort map|Palakkad survey drawing
+udgir|Udgir fort plan|Udgir fort map|Udgir survey drawing
+barabati|Barabati fort plan|Barabati fort map|Barabati survey drawing
+gulbarga|Gulbarga fort plan|Gulbarga fort map|Gulbarga survey drawing
+jhansi|Jhansi fort plan|Jhansi fort map|Jhansi survey drawing
+kareng-ghar|Kareng Ghar fort plan|Kareng Ghar fort map|Kareng Ghar survey drawing
+kondapalli|Kondapalli fort plan|Kondapalli fort map|Kondapalli survey drawing
+naldurg|Naldurg plan|Naldurg map|Naldurg survey drawing
+vijaydurg|Vijaydurg plan|Vijaydurg map|Vijaydurg survey drawing
+bhatner|Bhatner fort plan|Bhatner fort map|Bhatner survey drawing
+chanderi|Chanderi fort plan|Chanderi fort map|Chanderi survey drawing
+narwar|Narwar fort plan|Narwar fort map|Narwar survey drawing
+parenda|Parenda fort plan|Parenda fort map|Parenda survey drawing
+raichur|Raichur fort plan|Raichur fort map|Raichur survey drawing
+chunar|Chunar fort plan|Chunar fort map|Chunar survey drawing
+gooty|Gooty fort plan|Gooty fort map|Gooty survey drawing
+kandhar-nanded|Kandhar fort plan|Kandhar fort map|Kandhar survey drawing
+lalbagh|Lalbagh Fort plan|Lalbagh Fort map|Lalbagh Fort survey drawing
+ranikot|Ranikot plan|Ranikot map|Ranikot survey drawing
+thirumayam|Thirumayam fort plan|Thirumayam fort map|Thirumayam survey drawing
+bahu|Bahu Fort plan|Bahu Fort map|Bahu Fort survey drawing
+hari-parbat|Hari Parbat fort plan|Hari Parbat fort map|Hari Parbat survey drawing
+chandragiri|Chandragiri fort plan|Chandragiri fort map|Chandragiri survey drawing
+chitradurga|Chitradurga plan|Chitradurga map|Chitradurga survey drawing
+golconda|Golconda fort plan|Golconda fort map|Golconda survey drawing
+penukonda|Penukonda fort plan|Penukonda fort map|Penukonda survey drawing
+raisen|Raisen fort plan|Raisen fort map|Raisen survey drawing
+attock|Attock Fort plan|Attock Fort map|Attock Fort survey drawing
+baltit|Baltit Fort plan|Baltit Fort map|Baltit Fort survey drawing
+khanderi|Khanderi fort plan|Khanderi fort map|Khanderi survey drawing
+bhangarh-fort-q15061692|Bhangarh Fort plan|Bhangarh Fort map|Bhangarh Fort survey drawing
+nuwakot|Nuwakot Durbar plan|Nuwakot Durbar map|Nuwakot Durbar survey drawing
+salher|Salher fort plan|Salher fort map|Salher survey drawing
+kot-diji|Kot Diji Fort plan|Kot Diji Fort map|Kot Diji Fort survey drawing
+shaniwar-wada-q1351060|Shaniwar Wada plan|Shaniwar Wada map|Shaniwar Wada survey drawing
+revdanda|Revdanda fort plan|Revdanda fort map|Revdanda survey drawing
+gorkha|Gorkha Durbar fort plan|Gorkha Durbar fort map|Gorkha Durbar survey drawing
+nagarjunakonda-q749108|Nagarjunakonda fort plan|Nagarjunakonda fort map|Nagarjunakonda survey drawing
+rabdentse-q1244570|Rabdentse fort plan|Rabdentse fort map|Rabdentse survey drawing
