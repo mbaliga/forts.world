@@ -123,3 +123,7 @@ html.fw-locked { overflow: hidden; }
   .fw-page:has(> .fw-figside) > * { grid-column: 1; }
   .fw-page > .fw-figside { grid-column: 2; grid-row: 1 / span 6; margin-top: 8px; align-self: start; position: sticky; top: 90px; }
 }
+
+/* the wiki's main action reads as the main action */
+:root[data-theme="dark"] .btn.go { background: var(--fw-accent); color: var(--fw-accent-ink); border-color: transparent; }
+.fw-band img[src*="janjira-1774-view"] { object-position: 50% 74%; height: clamp(180px, 26vw, 380px); }

@@ -348,6 +348,8 @@ const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc
 function barRow(l, v, mx) { return `<div class="bar"><span>${l}</span><i style="width:${mx ? Math.max(0, v / mx * 100) : 0}%"></i><b>${nf(v)}</b></div>`; }
 const SEC_TAG = { doc: ['Documented', 'The source states this'], inf: ['Inferred', 'Our reasoning, not a source'], conf: ['Conflicts', 'Sources disagree or registration is uncertain'], gap: ['Not established', 'What is still missing'] };
 
+// the record each flagship model is traced from, shown light on dark at the top of its page
+const RECORD = { 'murud-janjira': ['/img/record/janjira-1774-view.webp', 'Murud-Janjira from the sea, after A. Werner, engraved 1774'], 'sindhudurg': ['/img/record/sindhudurg-1765-view.webp', 'Sindhudurg from the sea, John Watson, 1765'] };
 async function viewSite(id) {
   const found = await findSite(id); if (!found) return notFound('site');
   const { s, data, slug } = found, m = META, cname = m.bySlug.get(slug).name; const tier = m.tiers[s.t] || '', kind = kindName(m.kinds[s.k]);
@@ -390,7 +392,7 @@ async function viewSite(id) {
   const otags = s.ot ? Object.entries(s.ot).map(([k, v]) => `<tr><td class="num">${esc(k)}</td><td>${esc(v)}</td></tr>`).join('') : '';
   const plates = s.pl || s.ar ? `<div class="strip">${s.pl ? `<figure class="fig"><div class="frame model">${planSVG(s.pl)}</div><figcaption><span class="then">Now / as modelled</span><b>Plan held in the model</b>Outline, walls, buildings and water as traced. Heights and gates without a source are not drawn.</figcaption></figure>` : ''}${(s.ar || []).map((a) => `<figure class="fig"><div class="frame" style="aspect-ratio:${a.w}/${a.h}"><a href="/img/archive/${a.f}" target="_blank" rel="noopener"><img loading="lazy" src="/img/archive/${a.f}" width="${a.w}" height="${a.h}" alt="${esc(a.title)}"></a></div><figcaption><span class="then">${a.year ? esc(a.year) + ' / ' : ''}${esc(a.role)}</span><b>${esc(a.title)}</b>${esc([a.author !== 'Unknown' ? a.author : '', a.holder].filter(Boolean).join(' / '))}<br>${link(a.page, a.licence + ', Wikimedia Commons')}</figcaption></figure>`).join('')}</div>` : '';
   $app.innerHTML = `<div class="crumbs"><a href="#/">Wiki</a> / <a href="#/country/${slug}">${esc(cname)}</a>${s.ad ? ' / <span>' + esc(s.ad) + '</span>' : ''}</div>
-  <h1>${esc(s.n)}</h1>${s.nat && s.nat !== s.n ? `<div class="native">${esc(s.nat)}</div>` : ''}<div class="chips">${chips}</div><div class="actions">${actions}</div>
+  <h1>${esc(s.n)}</h1>${s.nat && s.nat !== s.n ? `<div class="native">${esc(s.nat)}</div>` : ''}<div class="chips">${chips}</div><div class="actions">${actions}</div>${RECORD[s.i] ? `<figure class="fw-band"><img src="${RECORD[s.i][0]}" alt="${esc(RECORD[s.i][1])}"><figcaption>${esc(RECORD[s.i][1])}. Public domain.</figcaption></figure>` : ''}
   ${plates}
   <div class="two"><div><h2>Identity</h2><dl class="facts">${facts}</dl>${des.length ? `<h2>Designations</h2><ul style="margin:0;padding-left:18px">${des.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}</div>
   <div><h2>Location</h2><div id="mp"></div></div></div>
