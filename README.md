@@ -1,0 +1,1 @@
+Reference photos for checking the first-person walks against the real forts. Openly licensed Wikimedia Commons files; author, licence and source page are in each fort's credits.json. Temporary: not part of the site, not shipped, delete this branch when done.
