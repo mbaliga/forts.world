@@ -100,6 +100,7 @@ for (const [fort, queries] of Object.entries(req.photos.forts)) {
     if (credits.length >= req.photos.per_fort) break;
     const u = 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({ format: 'json', action: 'query', generator: 'search', gsrsearch: `${q} filetype:bitmap`, gsrnamespace: '6', gsrlimit: '30', prop: 'imageinfo', iiprop: 'url|extmetadata|size|mime', iiurlwidth: '1600' });
     const j = await get(u);
+    if (!j) report.push(`  - ${fort}: search failed for "${q}"`);
     const pages = Object.values(j?.query?.pages || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
     for (const p of pages) {
       if (credits.length >= req.photos.per_fort) break;

@@ -23,6 +23,14 @@ jobs:
           name: walk-reference-photos
           path: out/
           retention-days: 7
+      - name: Push reference photos to the temporary branch walk-photos (never the walk branch)
+        run: |
+          rm -rf /tmp/photos && mkdir -p /tmp/photos && cp -r out/reference-photos /tmp/photos/ && cp out/report.md /tmp/photos/
+          printf '%s\n' "Reference photos for checking the first-person walks against the real forts. Openly licensed Wikimedia Commons files; author, licence and source page are in each fort's credits.json. Temporary: not part of the site, not shipped, delete this branch when done." > /tmp/photos/README.md
+          cd /tmp/photos && git init -q && git checkout -q -b walk-photos
+          git config user.name "fetch-walk-assets"; git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Reference photos for the walks (temporary) [skip ci]"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" walk-photos
       - name: Commit materials (skip loop)
         run: |
           git config user.name "fetch-walk-assets"; git config user.email "actions@users.noreply.github.com"

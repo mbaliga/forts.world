@@ -1,6 +1,6 @@
 {
-  "note": "Edit this file on the walk branch to run fetch-walk-assets. Materials: CC0 scans from Poly Haven, committed to assets/walk/materials with their source pages. Photos: reference only, uploaded as a short-lived job artifact, never committed or shipped.",
-  "run": 4,
+  "note": "Edit this file on the walk branch to run fetch-walk-assets. Materials: CC0 scans from Poly Haven, committed to assets/walk/materials with their source pages. Photos: openly licensed Commons photos for comparing renders only, pushed to the temporary branch walk-photos with credits, never to the walk branch or anything shipped.",
+  "run": 5,
   "materials": {
     "basalt": {
       "size": 3,
@@ -119,11 +119,13 @@
     }
   },
   "photos": {
-    "per_fort": 0,
+    "per_fort": 12,
     "forts": {
       "murud-janjira": [
         "Murud-Janjira",
-        "Janjira fort"
+        "Janjira fort",
+        "Janjira",
+        "Murud Janjira palace"
       ],
       "sindhudurg": [
         "Sindhudurg",
