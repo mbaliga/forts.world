@@ -29,7 +29,17 @@ const FIXED = /[?&]fixed=1/.test(location.search);           // no frame-rate ad
 
 // ------------------------------------------------------------------ renderer and scene
 const canvas = $('c');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: Q.aa, powerPreference: 'high-performance' });
+// Without WebGL 2 the scene can't be built: say so on the opening card instead of waiting forever.
+function noWebGL() {
+  const l = document.getElementById('loading');
+  if (l) l.innerHTML = 'This browser can\u2019t show 3D here (WebGL is off or not supported). Try an up-to-date Chrome, Edge, Firefox or Safari, or turn on hardware acceleration. <a href="/#walk">Back to forts.world</a>';
+  const b = document.getElementById('start'); if (b) b.hidden = true;
+}
+let renderer;
+try {
+  if (!document.createElement('canvas').getContext('webgl2')) throw new Error('no webgl2');
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: Q.aa, powerPreference: 'high-performance' });
+} catch (e) { noWebGL(); throw e; }
 renderer.setPixelRatio(Q.pr); renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.55;
 renderer.outputColorSpace = THREE.SRGBColorSpace;

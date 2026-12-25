@@ -232,9 +232,16 @@ fs.writeFileSync(path.join(OUT, 'sites.csv.gz'), zlib.gzipSync([cols.join(',')].
 
 // search.json: notable sites only (plus unnamed-free), column oriented to keep it small
 const notable = sites.filter((s) => s.notable);
-const S = { v: 1, n: notable.length, id: [], name: [], native: [], cc: [], lat: [], lon: [], kind: [], sl: [], flags: [], admin: [], prog: [], status: [] };
-for (const s of notable) { S.id.push(s.id); S.name.push(s.name); S.native.push(s.native); S.cc.push(s.cc); S.lat.push(r5(s.lat)); S.lon.push(r5(s.lon)); S.kind.push(s.kind); S.sl.push(s.sl); S.flags.push(s.flags); S.admin.push(s.admin); S.prog.push(s.programme); S.status.push(s.status); }
-fs.writeFileSync(path.join(WEB, 'search.json'), JSON.stringify(S));
+// Written in two parts so a phone can search the best-known sites before the rest arrive:
+// search.json holds the first SEARCH_FIRST (sites are sorted by Wikipedia reach), search-more.json the rest.
+const SEARCH_FIRST = 12000;
+const searchPart = (list, extra) => {
+  const S = { v: 1, n: list.length, ...extra, id: [], name: [], native: [], cc: [], lat: [], lon: [], kind: [], sl: [], flags: [], admin: [], prog: [], status: [] };
+  for (const s of list) { S.id.push(s.id); S.name.push(s.name); S.native.push(s.native); S.cc.push(s.cc); S.lat.push(r5(s.lat)); S.lon.push(r5(s.lon)); S.kind.push(s.kind); S.sl.push(s.sl); S.flags.push(s.flags); S.admin.push(s.admin); S.prog.push(s.programme); S.status.push(s.status); }
+  return S;
+};
+fs.writeFileSync(path.join(WEB, 'search.json'), JSON.stringify(searchPart(notable.slice(0, SEARCH_FIRST), { total: notable.length, more: 'search-more.json' })));
+fs.writeFileSync(path.join(WEB, 'search-more.json'), JSON.stringify(searchPart(notable.slice(SEARCH_FIRST))));
 
 // named OSM markers can also be searched (separate, lazy-loaded file)
 const osmNamed = sites.filter((s) => !s.notable && s.name);
