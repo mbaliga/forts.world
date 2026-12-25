@@ -1,18 +1,20 @@
 // Builds a first-person walk into one self-contained HTML file: dist/walk-<fort>.html
-//   node build-walk.mjs [--fort murud-janjira|sindhudurg|gwalior] [--min]
+//   node build-walk.mjs [--fort murud-janjira|sindhudurg|gwalior] [--min] [--assets <base>] [--out <file>]
+//   --assets: where materials/ is, relative to the page ('.' by default; the site build passes '..')
 import * as esbuild from 'esbuild';
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { resolve, dirname } from 'node:path';
 
 const min = process.argv.includes('--min');
-const fi = process.argv.indexOf('--fort'), fort = fi > 0 ? process.argv[fi + 1] : 'murud-janjira';
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const fort = arg('--fort', 'murud-janjira'), assets = arg('--assets', '.'), out = arg('--out', `dist/walk-${fort}.html`);
 const MODULES = { 'murud-janjira': 'janjira.js', sindhudurg: 'sindhudurg.js', gwalior: 'gwalior.js' };
 if (!MODULES[fort]) throw new Error(`unknown fort ${fort}; one of ${Object.keys(MODULES).join(', ')}`);
 const modPath = resolve('src/walk', MODULES[fort]);
 const { META } = await import(modPath);
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const r = await esbuild.build({
-  entryPoints: ['src/walk/main.js'], bundle: true, format: 'iife', write: false, minify: min, alias: { 'walk-fort': modPath },
+  entryPoints: ['src/walk/main.js'], bundle: true, format: 'iife', write: false, minify: min, alias: { 'walk-fort': modPath }, define: { __WALK_ASSETS__: JSON.stringify(assets) },
   target: ['es2020'], legalComments: 'none', logLevel: 'warning',
 });
 const js = r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
@@ -34,8 +36,9 @@ button { font: inherit; color: inherit; }
 .glass { background: var(--glass); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border: 1px solid var(--line); }
 #bar { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); display: flex; gap: 8px; z-index: 5; }
 #bar button { border-radius: 999px; padding: 8px 14px; cursor: pointer; font-size: 14px; letter-spacing: .01em; }
+#home { position: fixed; z-index: 6; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); border-radius: 999px; padding: 8px 14px; font-size: 14px; color: inherit; text-decoration: none; }
 #bar button.on { background: rgba(242,160,61,.92); color: #1a1208; border-color: transparent; }
-#title { position: fixed; top: max(12px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)); z-index: 4; pointer-events: none; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
+#title { position: fixed; top: calc(max(12px, env(safe-area-inset-top)) + 48px); left: max(14px, env(safe-area-inset-left)); z-index: 4; pointer-events: none; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
 #title b { display: block; font: 600 17px/1.2 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: .01em; }
 #title small { color: var(--dim); font-size: 12.5px; }
 #look { position: fixed; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 4; border-radius: 14px; padding: 8px 14px; max-width: min(560px, 92vw); text-align: center; pointer-events: none; }
@@ -70,12 +73,13 @@ body.touch .keys { display: none; } body:not(.touch) .touchonly { display: none;
 #intro ul { margin: 0 0 16px; padding: 0; list-style: none; display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; font-size: 14px; }
 #intro ul li { display: contents; } #intro kbd { font: 600 12px ui-monospace, Menlo, monospace; background: rgba(255,255,255,.12); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
 #intro .note { color: var(--dim); font-size: 13px; }
+#intro .credit { color: var(--dim); font-size: 12px; line-height: 1.5; margin: 10px 0 0; } #intro .credit a { color: var(--ink); }
 #start { margin-top: 6px; width: 100%; padding: 13px; border: 0; border-radius: 12px; background: #f2ede4; color: #17140f; font-weight: 600; font-size: 16px; cursor: pointer; }
 #start:disabled { opacity: .5; cursor: progress; }
 #loading { color: var(--dim); font-size: 13px; text-align: center; margin-top: 8px; }
 [hidden] { display: none !important; }
 @media (max-width: 640px) {
-  #title { top: calc(max(12px, env(safe-area-inset-top)) + 44px); } #title b { font-size: 15px; } #title small { display: none; }
+  #title { top: calc(max(12px, env(safe-area-inset-top)) + 48px); } #title b { font-size: 15px; } #title small { display: none; }
   #bar { gap: 6px; } #bar button { padding: 7px 11px; font-size: 13px; }
   #legend, #places { top: calc(max(12px, env(safe-area-inset-top)) + 42px); }
   #intro .card { padding: 20px 18px 18px; } #intro h1 { font-size: 25px; }
@@ -86,6 +90,7 @@ body.touch .keys { display: none; } body:not(.touch) .touchonly { display: none;
 <body>
 <canvas id="c" tabindex="0" aria-label="First-person view of ${esc(META.name)}"></canvas>
 <div id="title"><b>${esc(META.name)}</b><small>${esc(META.sub)}</small></div>
+<a id="home" class="glass" href="/#walk" title="Back to forts.world">‹ forts.world</a>
 <div id="bar">
   <button id="go" class="glass" title="Jump to a place (M)">Places</button>
   <button id="light" class="glass" title="Change the time of day (L)">Night</button>
@@ -120,6 +125,7 @@ body.touch .keys { display: none; } body:not(.touch) .touchonly { display: none;
       <li><kbd>Places</kbd><span>${esc(META.placesHint)}</span></li>
     </ul>
     <p class="note">${esc(META.note)}</p>
+    <p class="credit">Contains map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Stone textures: Poly Haven (CC0). Built with three.js and three-mesh-bvh (MIT). <a href="/NOTICE" target="_blank" rel="noopener">Notices</a> · <a href="/">forts.world</a></p>
     <button id="start" disabled>Enter the fort</button>
     <div id="loading">Building the fort…</div>
   </div>
@@ -130,6 +136,6 @@ ${js}
 </body>
 </html>
 `;
-mkdirSync('dist', { recursive: true });
-writeFileSync(`dist/walk-${fort}.html`, html);
-console.log(`dist/walk-${fort}.html`, (html.length / 1024).toFixed(0), 'KB');
+mkdirSync(dirname(out), { recursive: true });
+writeFileSync(out, html);
+console.log(out, (html.length / 1024).toFixed(0), 'KB');

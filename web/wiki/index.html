@@ -350,13 +350,15 @@ const SEC_TAG = { doc: ['Documented', 'The source states this'], inf: ['Inferred
 
 // the record each flagship model is traced from, shown light on dark at the top of its page
 const RECORD = { 'murud-janjira': ['/img/record/janjira-1774-view.webp', 'Murud-Janjira from the sea, after A. Werner, engraved 1774'], 'sindhudurg': ['/img/record/sindhudurg-1765-view.webp', 'Sindhudurg from the sea, John Watson, 1765'] };
+// the first-person walks, deployed at /walk/<fort>/
+const WALK = { 'murud-janjira': '/walk/murud-janjira/', 'sindhudurg': '/walk/sindhudurg/', 'gwalior': '/walk/gwalior/' };
 async function viewSite(id) {
   const found = await findSite(id); if (!found) return notFound('site');
   const { s, data, slug } = found, m = META, cname = m.bySlug.get(slug).name; const tier = m.tiers[s.t] || '', kind = kindName(m.kinds[s.k]);
   document.title = `${s.n} · Wiki · forts.world`;
   const chips = [tier ? `<span class="chip k">${esc(tier)}</span>` : '<span class="chip">no model yet</span>', s.m ? '<span class="chip">3D model</span>' : '', s.whc ? '<span class="chip k">World Heritage</span>' : '', s.ft === 'rebuilt' ? '<span class="chip k">rebuilt by hand</span>' : s.ft ? '<span class="chip">world top 20</span>' : '', kind ? `<span class="chip">${esc(kind)}</span>` : ''].join('');
   const atlasId = s.w ? '#' + String(s.w).replace(/^wd:/, '').replace(/^osm:/, 'osm-').replace(/^prog:/, '').replace(/[^A-Za-z0-9-]/g, '-').toLowerCase() : (s.q ? '#' + s.q.toLowerCase() : '');
-  const actions = [s.h3 ? `<a class="btn go" href="/ten-forts.html?fort=${encodeURIComponent(s.h3)}" target="_blank" rel="noopener">Walk it in 3D</a>` : '', s.m && atlasId ? `<a class="btn ${s.h3 ? 'q' : 'go'}" href="/atlas/${atlasId}" target="_blank" rel="noopener">View the model in the atlas</a>` : '', '<a class="btn q" href="/#map" target="_blank" rel="noopener">Time map</a>', s.q ? `<a class="btn q" href="https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/${s.q}" target="_blank" rel="noopener">Wikipedia</a>` : ''].join('');
+  const actions = [WALK[s.i] ? `<a class="btn go" href="${WALK[s.i]}">Walk in first person</a>` : '', s.h3 ? `<a class="btn ${WALK[s.i] ? 'q' : 'go'}" href="/ten-forts.html?fort=${encodeURIComponent(s.h3)}" target="_blank" rel="noopener">Walk it in 3D</a>` : '', s.m && atlasId ? `<a class="btn ${s.h3 ? 'q' : 'go'}" href="/atlas/${atlasId}" target="_blank" rel="noopener">View the model in the atlas</a>` : '', '<a class="btn q" href="/#map" target="_blank" rel="noopener">Time map</a>', s.q ? `<a class="btn q" href="https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/${s.q}" target="_blank" rel="noopener">Wikipedia</a>` : ''].join('');
   const des = (s.des || []).map(esc); if (s.whc) des.unshift(`UNESCO World Heritage Site, id ${link('https://whc.unesco.org/en/list/' + s.whc, s.whc)}${s.wy ? `, inscribed ${esc(s.wy)}` : ''}`);
   const facts = dd('Site id', `<span class="mono">${esc(s.i)}</span>`) + dd('Native name', esc(s.nat)) + dd('Kind', esc(kind)) + dd('Class (Wikidata)', esc((s.cls || []).join(', '))) + dd('Area', esc(s.ad)) + dd('Country', `<a href="#/country/${slug}">${esc(cname)}</a>`)
     + dd('Inception', s.inc ? `${esc(fmtYear(s.inc))} <span class="faint">(Wikidata)</span>` : '') + dd('Coordinates', `<span class="mono">${s.la}, ${s.lo}</span>`) + dd('Wikipedia editions', s.sl ? nf(s.sl) : '')

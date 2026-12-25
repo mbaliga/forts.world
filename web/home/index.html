@@ -1087,24 +1087,25 @@ function planSVG(p) {
 }
 const reconId = (n) => n.toLowerCase().replace(/[^a-z]+/g, '-');
 // the three forts modelled furthest, building by building: a first-person entry for each
-const FLAGS = [['janjira-hand', 'An island fort off the Konkan coast, India', 'img/record/janjira-1774-plan.webp', 'Plan, 1774', true],
-  ['sindhudurg-hand', 'A sea fort on a rock off Malvan, India', 'img/record/sindhudurg-1765-plan.webp', 'Chart, 1765', false],
-  ['gwalior-hand', 'A hilltop fort above Gwalior, India', 'img/record/gwalior-1908-plan.webp', 'Plan, 1908', false]];
+const FLAGS = [['janjira-hand', 'An island fort off the Konkan coast, India', 'img/record/janjira-1774-plan.webp', 'Plan, 1774'],
+  ['sindhudurg-hand', 'A sea fort on a rock off Malvan, India', 'img/record/sindhudurg-1765-plan.webp', 'Chart, 1765'],
+  ['gwalior-hand', 'A hilltop fort above Gwalior, India', 'img/record/gwalior-1908-plan.webp', 'Plan, 1908']];
 // the photoreal walk, where it is deployed; until then every walk opens the model in the game view
-const PHOTO_WALK = { 'janjira-hand': '/walk/murud-janjira/' };
+const PHOTO_WALK = { 'janjira-hand': '/walk/murud-janjira/', 'sindhudurg-hand': '/walk/sindhudurg/', 'gwalior-hand': '/walk/gwalior/' };
 function paintWalks() {
   const el = document.getElementById('walks'); if (!el) return;
-  el.innerHTML = FLAGS.map(([id, place, img, yr, photo]) => { const r = RECON.find((x) => x[4] === id); if (!r) return '';
+  el.innerHTML = FLAGS.map(([id, place, img, yr]) => { const r = RECON.find((x) => x[4] === id); if (!r) return '';
     const game = `${SITE}/ten-forts.html?fort=${id}&mode=walk`;
-    return `<div class="walk"><a class="pl" href="${game}" data-walk="${id}"><img loading="lazy" src="${img}" alt="${r[0]}: ${yr.toLowerCase()}"><span class="st${photo ? ' live' : ''}">${photo ? 'Walk in first person' : 'Photoreal walk in progress'}</span><span class="yr">${yr}</span></a>
+    return `<div class="walk"><a class="pl" href="${game}" data-walk="${id}"><img loading="lazy" src="${img}" alt="${r[0]}: ${yr.toLowerCase()}"><span class="st" data-st="${id}">Walk the model</span><span class="yr">${yr}</span></a>
       <b>${r[0]}</b><span class="w-p">${place}</span>
-      <div class="w-go"><a class="fp" href="${game}" data-walk="${id}">${photo ? 'Walk in' : 'Walk the model'}</a><a href="/wiki/#/site/${reconId(r[0])}">Its page</a></div></div>`; }).join('');
+      <div class="w-go"><a class="fp" href="${game}" data-walk="${id}">Walk in</a><a href="/wiki/#/site/${reconId(r[0])}">Its page</a></div></div>`; }).join('');
   linkWalks();
 }
 // point walk links at the photoreal walk when it is on this site
 function linkWalks() {
   Object.entries(PHOTO_WALK).forEach(([id, url]) => fetch(url, { method: 'HEAD' }).then((r) => { if (!r.ok) return;
-    document.querySelectorAll(`[data-walk="${id}"], [data-walk="${id.replace('-hand', '')}"]`).forEach((a) => { a.href = url; }); }).catch(() => {}));
+    document.querySelectorAll(`[data-walk="${id}"], [data-walk="${id.replace('-hand', '')}"]`).forEach((a) => { a.href = url; });
+    document.querySelectorAll(`[data-st="${id}"]`).forEach((s) => { s.textContent = 'Walk in first person'; s.classList.add('live'); }); }).catch(() => {}));
 }
 paintWalks();
 function paintRecon(PL = {}) {
