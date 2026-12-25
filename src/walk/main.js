@@ -1,6 +1,7 @@
 // First-person walk of Murud-Janjira (prototype). One self-contained page: geometry is built from the hand trace,
 // textures are painted procedurally, nothing is fetched. See docs/walk/README.md for the plan this belongs to.
 import * as THREE from 'three';
+import { loadScans, applySet } from './scans.js';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { Water } from 'three/examples/jsm/objects/Water.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
@@ -45,6 +46,12 @@ for (const s of Object.values(sets)) for (const t of [s.map, s.normalMap, s.roug
 const M = {};
 const opts = { basalt: { color: 0xe0d8cc, env: 0.8 }, plaster: { color: 0xf1e9dc }, paving: { color: 0xe4d6c2, env: 0.75 }, ground: { color: 0xe6dccb, macroScale: 0.02 }, wood: { tide: 0, color: 0xc7b39a } };
 for (const k of Object.keys(sets)) { M[k] = triplanar(sets[k], opts[k]); M[k + ':a'] = triplanar(sets[k], { ...opts[k], assumed: true }); }
+// photo-scanned materials replace the painted stand-ins once they arrive (see scans.js); the walk opens without them
+const ASSETS = new URLSearchParams(location.search).get('assets') || '.';
+loadScans(ASSETS, renderer, Math.min(aniso, MOBILE ? 4 : 8)).then((scans) => {
+  for (const [k, set] of Object.entries(scans)) { if (!M[k]) continue; applySet(M[k], set); applySet(M[k + ':a'], set); }
+  window.__walk && (window.__walk.scans = Object.keys(scans));
+});
 M.iron = new THREE.MeshStandardMaterial({ color: 0x2b2b2a, roughness: 0.55, metalness: 0.8 }); M['iron:a'] = M.iron;
 M.hill = new THREE.MeshStandardMaterial({ color: 0x5d6b47, roughness: 1 }); M['hill:a'] = M.hill;
 
@@ -280,4 +287,4 @@ addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; cam
 setLight(lightIx); setEvidence(false); go(0); $('places').hidden = true; $('flash').classList.remove('on');
 $('loading').hidden = true; $('start').disabled = false;
 requestAnimationFrame(frame);
-window.__walk = { B, walker, go, setLight, setEvidence, PLACES, renderer, camera };
+window.__walk = { B, walker, go, setLight, setEvidence, PLACES, renderer, camera, M };

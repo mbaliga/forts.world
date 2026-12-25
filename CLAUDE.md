@@ -13,7 +13,9 @@ Walkable 3D reconstructions of forts. Start every session with `docs/fort-fideli
 - Reading the web: run WebSearch first and WebFetch only URLs it returned; typed URLs are refused in unattended runs.
 - Evidence rules: no invented elevations or gates on the documented layer; the constructed layer is tinted, named
   "schematic", and every element has a basis and an assumed height with its rule; keep hand levels beside auto ones;
-  say what is missing rather than inventing it.
+  say what is missing rather than inventing it. Exception, the first-person walks (`src/walk/`): Madhav decided on
+  25 Dec 2026 "Walks should look fully photoreal", so assumed parts render photoreal by default and are tinted and
+  named only when the Evidence toggle is on; each still carries its basis and assumption in the label table.
 - Licences (`LICENSES.md`): textures and models CC0 only; no CC BY-SA or NC pixels, nothing from Unsplash or Pexels;
   do not trace OpenStreetMap into data under another licence; never commit raw geometry (`data/geometry/<id>/`) for
   sites that are not tracked; never add the excluded datasets (0 A.D. models, historical-basemaps, HydroRIVERS,

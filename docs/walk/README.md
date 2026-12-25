@@ -19,8 +19,11 @@ Q/E to turn, L light, V evidence, M or 1-9 places. Phones: left thumb moves, rig
   the palace, mosque, tanks and magazine footprints.
 - Assumed (shown amber when Evidence is on, and named in the look-at caption): wall height and thickness, stair
   positions, palace floor heights, rooms and galleries, roof parapets, the torches on posts at night.
-- Textures are painted procedurally in the browser as stand-ins. The next step swaps them for CC0 photo-scanned
-  materials, fetched by a workflow so nothing heavy is committed.
+- The walk looks photoreal by default (Madhav, 25 Dec 2026: "Walks should look fully photoreal"); assumed parts are
+  tinted only with Evidence on, which is this folder's exception to the schematic rule in CLAUDE.md.
+- Textures are painted procedurally in the browser as stand-ins. CC0 photo-scanned sets drop in without a code change:
+  put `materials/manifest.json` and `materials/<dir>/{albedo,normal,rough}.jpg` next to the HTML (or pass
+  `?assets=<base>`); see `src/walk/scans.js`. Any set that is missing keeps its stand-in.
 
 ## Layout
 

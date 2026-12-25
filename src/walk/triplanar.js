@@ -18,7 +18,7 @@ export function triplanar(set, o = {}) {
   m.userData.assumed = !!o.assumed;
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uEvidence = SHARED.uEvidence; sh.uniforms.uMacro = SHARED.uMacro;
-    sh.uniforms.uTri = { value: scale }; sh.uniforms.uAssumed = { value: assumed }; sh.uniforms.uTide = { value: tide };
+    sh.uniforms.uTri = { value: m.userData.tri ?? scale }; m.userData.shader = sh; sh.uniforms.uAssumed = { value: assumed }; sh.uniforms.uTide = { value: tide };
     sh.uniforms.uMScale = { value: mscale };
     // the material has a map, so three defines USE_UV and friends; we keep them but ignore vUv
     sh.vertexShader = sh.vertexShader
@@ -76,6 +76,6 @@ export function triplanar(set, o = {}) {
           #endif
         }`);
   };
-  m.customProgramCacheKey = () => `tri-${scale}-${assumed}-${tide}-${mscale}`;
+  m.customProgramCacheKey = () => `tri-${m.userData.tri ?? scale}-${assumed}-${tide}-${mscale}`;
   return m;
 }
