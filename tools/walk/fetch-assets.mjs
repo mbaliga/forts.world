@@ -67,6 +67,28 @@ for (const [key, spec] of Object.entries(req.materials)) {
 }
 fs.writeFileSync(mpath, JSON.stringify(manifest, null, 2) + '\n');
 
+// ---- candidate sheet: Poly Haven's own thumbnails of the ids in req.preview, one labelled row per slot,
+// committed as assets/walk/candidates.jpg so the next run's picks can be chosen by eye (all CC0)
+if (req.preview) {
+  const { execFileSync } = await import('node:child_process');
+  const tdir = path.join(out, 'thumbs'); fs.mkdirSync(tdir, { recursive: true });
+  const rows = [];
+  for (const [slot, ids] of Object.entries(req.preview)) {
+    const files = [];
+    for (const id of ids) {
+      if (!all[id]) { report.push(`- preview: ${id} not on Poly Haven`); continue; }
+      const buf = await get(`https://cdn.polyhaven.com/asset_img/thumbs/${id}.png?width=320&height=320`, 'bin');
+      if (!buf) continue;
+      const f = path.join(tdir, `${slot}--${id}.png`); fs.writeFileSync(f, buf); files.push(f);
+    }
+    if (!files.length) continue;
+    const row = path.join(tdir, `row-${slot}.png`);
+    execFileSync('montage', ['-label', '%t', ...files, '-tile', `${files.length}x1`, '-geometry', '240x240+4+4', '-pointsize', '13', row]);
+    rows.push(row);
+  }
+  if (rows.length) execFileSync('convert', [...rows, '-gravity', 'west', '-background', 'white', '-append', '-quality', '78', path.join(root, 'assets/walk/candidates.jpg')]);
+}
+
 // ---- reference photos (not committed)
 report.push('\n## Reference photos\n');
 const FREE = /(public domain|cc0|cc[- ]by(?![- ]nc)(?![- ]nd)|cc[- ]by-sa)/i;

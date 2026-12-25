@@ -1,22 +1,198 @@
 {
   "note": "Edit this file on the walk branch to run fetch-walk-assets. Materials: CC0 scans from Poly Haven, committed to assets/walk/materials with their source pages. Photos: reference only, uploaded as a short-lived job artifact, never committed or shipped.",
-  "run": 1,
+  "run": 2,
   "materials": {
-    "basalt":    {"size": 3,   "candidates": ["castle_wall_slates", "stone_wall", "broken_wall", "medieval_blocks_02", "rock_wall_08", "rock_wall_10", "stone_brick_wall_001"], "keywords": ["stone wall", "rock wall", "castle"]},
-    "laterite":  {"size": 3,   "candidates": ["red_laterite_soil_stones", "red_brick_03", "castle_brick_02_red"], "keywords": ["laterite", "red stone"]},
-    "plaster":   {"size": 4,   "candidates": ["plastered_stone_wall", "painted_plaster_wall", "plastered_wall", "plastered_wall_02", "beige_wall_001"], "keywords": ["plaster"]},
-    "paving":    {"size": 3,   "candidates": ["cobblestone_floor_08", "stone_tiles_02", "patterned_cobblestone", "cobblestone_floor_01"], "keywords": ["cobblestone", "stone floor", "paving"]},
-    "ground":    {"size": 4,   "candidates": ["dry_ground_rocks", "rocky_trail", "red_laterite_soil_stones", "brown_mud_leaves_01", "aerial_grass_rock"], "keywords": ["dry ground", "dirt", "soil"]},
-    "wood":      {"size": 2,   "candidates": ["wood_planks_grey", "weathered_planks", "wood_planks", "old_planks_02"], "keywords": ["planks", "wood"]},
-    "tile":      {"size": 2,   "candidates": ["clay_roof_tiles", "clay_roof_tiles_02", "roof_tiles"], "keywords": ["roof tiles", "clay roof"]},
-    "sandstone": {"size": 4,   "candidates": ["sandstone_blocks_08", "sandstone_cracks", "castle_brick_07", "sandstone_brick_wall_01"], "keywords": ["sandstone", "yellow stone"]}
+    "basalt": {
+      "size": 3,
+      "candidates": [
+        "castle_wall_slates",
+        "stone_wall",
+        "broken_wall",
+        "medieval_blocks_02",
+        "rock_wall_08",
+        "rock_wall_10",
+        "stone_brick_wall_001"
+      ],
+      "keywords": [
+        "stone wall",
+        "rock wall",
+        "castle"
+      ]
+    },
+    "laterite": {
+      "size": 3,
+      "candidates": [
+        "red_laterite_soil_stones",
+        "red_brick_03",
+        "castle_brick_02_red"
+      ],
+      "keywords": [
+        "laterite",
+        "red stone"
+      ]
+    },
+    "plaster": {
+      "size": 4,
+      "candidates": [
+        "plastered_stone_wall",
+        "painted_plaster_wall",
+        "plastered_wall",
+        "plastered_wall_02",
+        "beige_wall_001"
+      ],
+      "keywords": [
+        "plaster"
+      ]
+    },
+    "paving": {
+      "size": 3,
+      "candidates": [
+        "cobblestone_floor_08",
+        "stone_tiles_02",
+        "patterned_cobblestone",
+        "cobblestone_floor_01"
+      ],
+      "keywords": [
+        "cobblestone",
+        "stone floor",
+        "paving"
+      ]
+    },
+    "ground": {
+      "size": 4,
+      "candidates": [
+        "dry_ground_rocks",
+        "rocky_trail",
+        "red_laterite_soil_stones",
+        "brown_mud_leaves_01",
+        "aerial_grass_rock"
+      ],
+      "keywords": [
+        "dry ground",
+        "dirt",
+        "soil"
+      ]
+    },
+    "wood": {
+      "size": 2,
+      "candidates": [
+        "wood_planks_grey",
+        "weathered_planks",
+        "wood_planks",
+        "old_planks_02"
+      ],
+      "keywords": [
+        "planks",
+        "wood"
+      ]
+    },
+    "tile": {
+      "size": 2,
+      "candidates": [
+        "clay_roof_tiles",
+        "clay_roof_tiles_02",
+        "roof_tiles"
+      ],
+      "keywords": [
+        "roof tiles",
+        "clay roof"
+      ]
+    },
+    "sandstone": {
+      "size": 4,
+      "candidates": [
+        "sandstone_blocks_08",
+        "sandstone_cracks",
+        "castle_brick_07",
+        "sandstone_brick_wall_01"
+      ],
+      "keywords": [
+        "sandstone",
+        "yellow stone"
+      ]
+    }
   },
   "photos": {
     "per_fort": 10,
     "forts": {
-      "murud-janjira": ["Murud-Janjira", "Janjira fort"],
-      "sindhudurg": ["Sindhudurg fort", "Sindhudurg Fort"],
-      "gwalior": ["Gwalior Fort", "Man Mandir Palace", "Hathi Pol Gwalior", "Teli ka Mandir"]
+      "murud-janjira": [
+        "Murud-Janjira",
+        "Janjira fort"
+      ],
+      "sindhudurg": [
+        "Sindhudurg",
+        "Sindhudurg Malvan",
+        "Sindhudurga fort",
+        "Malvan fort"
+      ],
+      "gwalior": [
+        "Gwalior Fort",
+        "Man Mandir Palace",
+        "Man Singh Palace Gwalior",
+        "Hathi Pol Gwalior",
+        "Teli ka Mandir",
+        "Gwalior fort wall"
+      ]
     }
+  },
+  "preview": {
+    "basalt": [
+      "defense_wall",
+      "defense_wall_02",
+      "old_stone_wall",
+      "old_stone_wall_02",
+      "medieval_blocks_02",
+      "medieval_blocks_06",
+      "rock_wall_08",
+      "mossy_stone_wall",
+      "coral_fort_wall_03",
+      "castle_wall_varriation",
+      "japanese_stone_wall",
+      "byzantine_stone_wall"
+    ],
+    "laterite": [
+      "coral_stone_wall",
+      "brick_wall_04",
+      "stone_pavers",
+      "rock_wall_04",
+      "rock_wall_05",
+      "red_sandstone_wall",
+      "rock_wall_03"
+    ],
+    "plaster": [
+      "beige_wall_001",
+      "beige_wall_002",
+      "clay_plaster",
+      "plaster_stone_wall_01",
+      "plaster_stone_wall_02",
+      "blue_plaster_weathered",
+      "painted_plaster_wall"
+    ],
+    "paving": [
+      "stone_pavers",
+      "monastery_stone_floor",
+      "red_sandstone_pavement",
+      "floor_pattern_02",
+      "cobblestone_large_01",
+      "seaworn_stone_tiles",
+      "concrete_pavement"
+    ],
+    "sandstone": [
+      "large_sandstone_blocks",
+      "large_sandstone_blocks_01",
+      "old_sandstone_02",
+      "yellow_stone_wall",
+      "sandstone_blocks_04",
+      "sandstone_blocks_05",
+      "sandstone_brick_wall_01",
+      "seaworn_sandstone_brick",
+      "red_sandstone_wall",
+      "white_sandstone_blocks_02"
+    ],
+    "tile": [
+      "clay_roof_tiles_02",
+      "clay_roof_tiles_03",
+      "roof_tiles"
+    ]
   }
 }
