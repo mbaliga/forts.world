@@ -1,4 +1,4 @@
-// First-person walk of Murud-Janjira (prototype). One self-contained page: geometry is built from the hand trace,
+// First-person walk of one fort (prototype; the fort module is chosen at build time as 'walk-fort'). One self-contained page: geometry is built from the hand trace,
 // textures are painted procedurally, nothing is fetched. See docs/walk/README.md for the plan this belongs to.
 import * as THREE from 'three';
 import { loadScans, applySet } from './scans.js';
@@ -9,7 +9,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { HBAOPass } from 'three/examples/jsm/postprocessing/HBAOPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { MeshBVH } from 'three-mesh-bvh';
-import { buildJanjira, LABELS } from './janjira.js';
+import { buildFort, LABELS, META } from 'walk-fort';
 import { infoAt, inside, distToPoly, offset } from './kit.js';
 import { triplanar, SHARED } from './triplanar.js';
 import * as TX from './tex.js';
@@ -38,7 +38,7 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(MOBILE ? 70 : 68, innerWidth / innerHeight, 0.1, 4500);
 
 // ------------------------------------------------------------------ world
-const B = buildJanjira();
+const B = buildFort();
 const N = Q.tex;
 const sets = { basalt: TX.basaltAshlar(N), plaster: TX.limePlaster(N), paving: TX.paving(N), ground: TX.ground(N), wood: TX.wood(N >> 1) };
 SHARED.uMacro.value = TX.macro(256);
@@ -61,7 +61,7 @@ M.hill = new THREE.MeshStandardMaterial({ color: 0x5d6b47, roughness: 1 }); M['h
   const g = new THREE.CylinderGeometry(1, 1, 1, 160, 6, true); const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
     const a = Math.atan2(p.getZ(i), p.getX(i)), t = p.getY(i) + 0.5;     // t 0 bottom .. 1 top
-    const west = Math.max(0, Math.cos(a - Math.PI)) ** 3;                // 1 straight west (x negative)
+    const west = Math.max(0, Math.cos(a - META.hills.openTo)) ** 3;      // 1 towards the open sea
     const r = 1500 + 600 * Math.sin(a * 3.1) * 0.5 + 400 * Math.sin(a * 7.3) ** 2 + 900 * west;
     const hgt = (70 + 60 * Math.sin(a * 5.7) ** 2 + 35 * Math.sin(a * 13.1)) * (1 - west * 0.97);
     const rr = r + (1 - t) * 380;
@@ -88,7 +88,7 @@ const colMesh = new THREE.Mesh(col.geo);
   const labelAt = (hit) => infoAt(col.table, Math.floor(hit.face.a / 3));
   scene.add(makeGrass({
     count: MOBILE ? 1500 : 4500, bounds: [x0, z0, x1, z1], collider: col.geo.boundsTree, wind: SHARED.uTime, seed: 7, size: 0.75,
-    isGround: (hit) => { const l = labelAt(hit); return hit.point.y > 11.9 && hit.point.y < 12.3 && (l === LABELS.wall || (l && l.name && l.name.startsWith('Bastion'))); },
+    isGround: (hit) => { const l = labelAt(hit); return hit.point.y > B.walkY - 0.1 && hit.point.y < B.walkY + 0.3 && (l === LABELS.wall || (l && l.name && l.name.startsWith('Bastion'))); },
   }));
   const plants = makePlants({
     bounds: [x0, z0, x1, z1], collider: col.geo.boundsTree, wind: SHARED.uTime, shrubs: MOBILE ? 500 : 1600, trees: MOBILE ? 22 : 45,
@@ -161,11 +161,10 @@ for (const t of B.tanks) {
 const torches = [], torchMat = new THREE.MeshStandardMaterial({ color: 0x2a1a0c, emissive: 0xff9a40, emissiveIntensity: 0 });
 {
   const postMat = new THREE.MeshStandardMaterial({ color: 0x3a2c20, roughness: 0.9 });
-  const spots = [[B.spawn.pos, B.spawn.y], [B.gateIn.pos, B.gateIn.y], [B.palace.court, B.palace.F0], [B.mosque.pos, B.mosque.y]];
-  if (B.walkTop) spots.push([B.walkTop.pos, 12]);
+  const spots = B.torches;
   const max = MOBILE ? 3 : spots.length;
-  spots.slice(0, max).forEach(([p, y], i) => {
-    const off = i < 2 ? 2.2 : 1.6, o = new THREE.Vector3(p.x + off, y, p.y + (i < 2 ? 0 : 1.6));
+  spots.slice(0, max).forEach(([x, y, z], i) => {
+    const o = new THREE.Vector3(x, y, z);
     const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 2.2, 6), postMat); post.position.set(o.x, y + 1.1, o.z);
     const flame = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 6), torchMat); flame.scale.y = 1.7; flame.position.set(o.x, y + 2.35, o.z);
     const light = new THREE.PointLight(0xff8a3a, 0, 18, 1.7); light.position.set(o.x, y + 2.5, o.z);
@@ -217,22 +216,7 @@ function setLight(i) {
 
 // ------------------------------------------------------------------ the walker and places
 const walker = new Walker(camera, canvas, colMesh);
-const yawTo = (dx, dz) => Math.atan2(-dx, -dz);
-const PLACES = [];
-{
-  const s = B.spawn, d = new THREE.Vector2(Math.cos(s.look), Math.sin(s.look));
-  PLACES.push({ name: 'Landing stage, outside the main gate', at: [s.pos.x, s.y, s.pos.y], yaw: yawTo(d.x, d.y) });
-  PLACES.push({ name: 'Inside the main gate', at: [B.gateIn.pos.x, B.gateIn.y, B.gateIn.pos.y], yaw: yawTo(d.x, d.y) });
-  PLACES.push({ name: 'On the wall-walk', at: [B.walkTop.pos.x, 12, B.walkTop.pos.y], yaw: yawTo(B.walkTop.dir.x, B.walkTop.dir.y) });
-  const pc = B.palace;
-  PLACES.push({ name: 'Palace courtyard', at: [pc.court.x, pc.F0, pc.court.y], yaw: yawTo(pc.courtLook.x, pc.courtLook.y) });
-  PLACES.push({ name: 'Palace upper gallery', at: [pc.upper.x, pc.y1, pc.upper.y], yaw: Math.PI / 2 });
-  if (B.roof) PLACES.push({ name: 'Palace roof', at: [B.roof.pos.x, B.roof.y, B.roof.pos.y], yaw: -2.2 });
-  PLACES.push({ name: 'Mosque courtyard', at: [B.mosque.pos.x, B.mosque.y, B.mosque.pos.y], yaw: 0 });
-  const t = B.tanks[0];
-  if (t) { const c = t.c, p0 = t.poly[0], dir = c.clone().sub(p0).normalize(); const p = p0.clone().addScaledVector(dir, -3.6); PLACES.push({ name: 'Fresh-water tank', at: [p.x, B.groundAt(p.x, p.y), p.y], yaw: yawTo(dir.x, dir.y) }); }
-  PLACES.push({ name: 'Magazine on the hill', at: [B.magazine.pos.x, B.magazine.y + 4.8, B.magazine.pos.y], yaw: 2.4 });
-}
+const PLACES = B.places;
 function go(i) {
   const p = PLACES[i]; walker.place(p.at[0], p.at[1] + 0.05, p.at[2], p.yaw);
   // drop onto whatever is below the point, in case the spot is slightly off a floor

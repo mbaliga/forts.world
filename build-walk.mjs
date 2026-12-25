@@ -1,11 +1,18 @@
-// Builds the first-person walk into one self-contained HTML file: dist/walk-murud-janjira.html
-//   node build-walk.mjs [--min]
+// Builds a first-person walk into one self-contained HTML file: dist/walk-<fort>.html
+//   node build-walk.mjs [--fort murud-janjira|sindhudurg|gwalior] [--min]
 import * as esbuild from 'esbuild';
 import { writeFileSync, mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 const min = process.argv.includes('--min');
+const fi = process.argv.indexOf('--fort'), fort = fi > 0 ? process.argv[fi + 1] : 'murud-janjira';
+const MODULES = { 'murud-janjira': 'janjira.js', sindhudurg: 'sindhudurg.js', gwalior: 'gwalior.js' };
+if (!MODULES[fort]) throw new Error(`unknown fort ${fort}; one of ${Object.keys(MODULES).join(', ')}`);
+const modPath = resolve('src/walk', MODULES[fort]);
+const { META } = await import(modPath);
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const r = await esbuild.build({
-  entryPoints: ['src/walk/main.js'], bundle: true, format: 'iife', write: false, minify: min,
+  entryPoints: ['src/walk/main.js'], bundle: true, format: 'iife', write: false, minify: min, alias: { 'walk-fort': modPath },
   target: ['es2020'], legalComments: 'none', logLevel: 'warning',
 });
 const js = r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
@@ -15,8 +22,8 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="claude:search" content="Murud-Janjira first-person walk: a photoreal prototype of the island fort for forts.world, with walls, bastions, gates, palace floors and stairs, and an evidence view of what is mapped and what is assumed.">
-<title>Murud-Janjira, walk in first person · forts.world</title>
+<meta name="claude:search" content="${esc(META.search)}">
+<title>${esc(META.name)}, walk in first person · forts.world</title>
 <style>
 :root { --ink: #f4efe6; --dim: rgba(244,239,230,.72); --glass: rgba(16,18,20,.58); --line: rgba(255,255,255,.14); --amber: #f2a03d; --green: #8fd0a4; }
 * { box-sizing: border-box; }
@@ -77,8 +84,8 @@ body.touch .keys { display: none; } body:not(.touch) .touchonly { display: none;
 </style>
 </head>
 <body>
-<canvas id="c" tabindex="0" aria-label="First-person view of Murud-Janjira"></canvas>
-<div id="title"><b>Murud-Janjira</b><small>Island fort, Raigad coast · prototype</small></div>
+<canvas id="c" tabindex="0" aria-label="First-person view of ${esc(META.name)}"></canvas>
+<div id="title"><b>${esc(META.name)}</b><small>${esc(META.sub)}</small></div>
 <div id="bar">
   <button id="go" class="glass" title="Jump to a place (M)">Places</button>
   <button id="light" class="glass" title="Change the time of day (L)">Night</button>
@@ -98,9 +105,9 @@ body.touch .keys { display: none; } body:not(.touch) .touchonly { display: none;
 <button id="run" class="glass" aria-label="Toggle running">Run</button>
 <div id="intro">
   <div class="card glass">
-    <h1>Murud-Janjira</h1>
-    <p class="sub">The Siddi island fort off Murud, built from the 1771 plan and today's map</p>
-    <p>You arrive by boat at the main gate. Go in, climb onto the walls, walk the palace's four floors and stand on its roof.</p>
+    <h1>${esc(META.name)}</h1>
+    <p class="sub">${esc(META.lede)}</p>
+    <p>${esc(META.intro)}</p>
     <ul class="keys">
       <li><kbd>W A S D</kbd><span>Walk · hold <kbd>Shift</kbd> to run · <kbd>Space</kbd> to jump</span></li>
       <li><kbd>Mouse</kbd><span>Look around (click the view first; <kbd>Esc</kbd> frees the mouse)</span></li>
@@ -110,9 +117,9 @@ body.touch .keys { display: none; } body:not(.touch) .touchonly { display: none;
     <ul class="touchonly">
       <li><kbd>Left thumb</kbd><span>Drag in the lower left to walk; push to the edge to run</span></li>
       <li><kbd>Right thumb</kbd><span>Drag anywhere else to look around</span></li>
-      <li><kbd>Places</kbd><span>Jump to the gate, the walls, the palace or the mosque</span></li>
+      <li><kbd>Places</kbd><span>${esc(META.placesHint)}</span></li>
     </ul>
-    <p class="note">Positions come from the 1771 Werner and Dalrymple plan and OpenStreetMap. Heights, interiors and stairs are assumed where nothing records them; turn on Evidence to see which.</p>
+    <p class="note">${esc(META.note)}</p>
     <button id="start" disabled>Enter the fort</button>
     <div id="loading">Building the fort…</div>
   </div>
@@ -124,5 +131,5 @@ ${js}
 </html>
 `;
 mkdirSync('dist', { recursive: true });
-writeFileSync('dist/walk-murud-janjira.html', html);
-console.log('dist/walk-murud-janjira.html', (html.length / 1024).toFixed(0), 'KB');
+writeFileSync(`dist/walk-${fort}.html`, html);
+console.log(`dist/walk-${fort}.html`, (html.length / 1024).toFixed(0), 'KB');

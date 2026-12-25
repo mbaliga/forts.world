@@ -235,8 +235,42 @@ export function buildJanjira() {
   tg.computeVertexNormals();
   B.add(tg, 'ground', L.ground);
   B.groundAt = groundAt; B.islandGround = islandGround; B.outline = outline; B.wallPath = wallPath;
+  B.walkY = WALK;
+  places(B);
   return B;
 }
+
+// places to jump to, and where torches stand at night (positions are [x, y, z] in the walk's world)
+const yawTo = (dx, dz) => Math.atan2(-dx, -dz);
+function places(B) {
+  const s = B.spawn, d = new THREE.Vector2(Math.cos(s.look), Math.sin(s.look)), P = [];
+  P.push({ name: 'Landing stage, outside the main gate', at: [s.pos.x, s.y, s.pos.y], yaw: yawTo(d.x, d.y) });
+  P.push({ name: 'Inside the main gate', at: [B.gateIn.pos.x, B.gateIn.y, B.gateIn.pos.y], yaw: yawTo(d.x, d.y) });
+  P.push({ name: 'On the wall-walk', at: [B.walkTop.pos.x, WALK, B.walkTop.pos.y], yaw: yawTo(B.walkTop.dir.x, B.walkTop.dir.y) });
+  const pc = B.palace;
+  P.push({ name: 'Palace courtyard', at: [pc.court.x, pc.F0, pc.court.y], yaw: yawTo(pc.courtLook.x, pc.courtLook.y) });
+  P.push({ name: 'Palace upper gallery', at: [pc.upper.x, pc.y1, pc.upper.y], yaw: Math.PI / 2 });
+  if (B.roof) P.push({ name: 'Palace roof', at: [B.roof.pos.x, B.roof.y, B.roof.pos.y], yaw: -2.2 });
+  P.push({ name: 'Mosque courtyard', at: [B.mosque.pos.x, B.mosque.y, B.mosque.pos.y], yaw: 0 });
+  const t = B.tanks[0];
+  if (t) { const c = t.c, p0 = t.poly[0], dir = c.clone().sub(p0).normalize(); const p = p0.clone().addScaledVector(dir, -3.6); P.push({ name: 'Fresh-water tank', at: [p.x, B.groundAt(p.x, p.y), p.y], yaw: yawTo(dir.x, dir.y) }); }
+  P.push({ name: 'Magazine on the hill', at: [B.magazine.pos.x, B.magazine.y + 4.8, B.magazine.pos.y], yaw: 2.4 });
+  B.places = P;
+  // torches: two at the gate mouth, then the palace court, the mosque and the head of the wall stair
+  B.torches = [[s.pos.x + 2.2, s.y, s.pos.y], [B.gateIn.pos.x + 2.2, B.gateIn.y, B.gateIn.pos.y], [pc.court.x + 1.6, pc.F0, pc.court.y + 1.6],
+    [B.mosque.pos.x + 1.6, B.mosque.y, B.mosque.pos.y + 1.6], [B.walkTop.pos.x + 1.6, WALK, B.walkTop.pos.y + 1.6]];
+}
+
+export const META = {
+  id: 'murud-janjira', name: 'Murud-Janjira', sub: 'Island fort, Raigad coast · prototype',
+  lede: 'The Siddi island fort off Murud, built from the 1771 plan and today\'s map',
+  intro: 'You arrive by boat at the main gate. Go in, climb onto the walls, walk the palace\'s four floors and stand on its roof.',
+  placesHint: 'Jump to the gate, the walls, the palace or the mosque',
+  note: 'Positions come from the 1771 Werner and Dalrymple plan and OpenStreetMap. Heights, interiors and stairs are assumed where nothing records them; turn on Evidence to see which.',
+  search: 'Murud-Janjira first-person walk: a photoreal prototype of the island fort for forts.world, with walls, bastions, gates, palace floors and stairs, and an evidence view of what is mapped and what is assumed.',
+  hills: { openTo: Math.PI },   // the bay's hills ring the fort; open sea lies west (world -x)
+};
+export const buildFort = buildJanjira;
 
 // ------------------------------------------------------------------ cannon on a wooden carriage
 function cannon(B, x, y, z, ang, s = 1) {
