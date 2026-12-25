@@ -17,7 +17,7 @@ function bladeTexture(N = 256) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; return t;
 }
 
-export function makeGrass({ count, bounds, collider, isGround, wind }) {
+export function makeGrass({ count, bounds, collider, isGround, wind, seed = 99, size = 1, top = 60 }) {
   const tex = bladeTexture();
   // one tuft: three cards at 60 degrees, 1 x 1 before scaling, pivot at the bottom centre
   const cards = [];
@@ -43,14 +43,14 @@ export function makeGrass({ count, bounds, collider, isGround, wind }) {
   const mesh = new THREE.InstancedMesh(geo, mat, count);
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), p = new THREE.Vector3(), col = new THREE.Color();
   const ray = new THREE.Ray(new THREE.Vector3(), new THREE.Vector3(0, -1, 0));
-  let s = 99; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  let s = seed; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
   let n = 0;
   for (let tries = 0; n < count && tries < count * 6; tries++) {
     const x = bounds[0] + r() * (bounds[2] - bounds[0]), z = bounds[1] + r() * (bounds[3] - bounds[1]);
-    ray.origin.set(x, 60, z);
+    ray.origin.set(x, top, z);
     const hit = collider.raycastFirst(ray, THREE.DoubleSide);
     if (!hit || !isGround(hit) || hit.face.normal.y < 0.75) continue;
-    const h = 0.28 + r() * r() * 0.6, w = 0.5 + r() * 0.5;
+    const h = (0.28 + r() * r() * 0.6) * size, w = (0.5 + r() * 0.5) * size;
     q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), r() * Math.PI * 2);
     p.set(x, hit.point.y - 0.03, z); sc.set(w, h, w);
     mesh.setMatrixAt(n, m.compose(p, q, sc));

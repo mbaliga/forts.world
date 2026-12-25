@@ -131,7 +131,12 @@ export function buildJanjira() {
     B.add(wallPanel(fa, fb, gateFloorE, gateTopE - gateFloorE + 0.6, 0.7, [{ at: 2.6, w: 3.4, h: 6.2, sill: 0, arch: true }]), 'basalt', L.gate);
     for (const s of [-1, 1]) {
       const c = g.clone().addScaledVector(t, s * 4.2).addScaledVector(out, 0.15);
-      B.add(box(c.x, gateFloorE + 4.2, c.y, 1.6, 1.4, 0.3, -ang), 'plaster', L.relief);
+      // a recessed stone panel in a raised frame, set into the gate face; the carving itself is not modelled
+      B.add(box(c.x, gateFloorE + 4.2, c.y, 1.7, 1.5, 0.12, -ang), 'basalt', L.relief);
+      for (const [dx, dy, w, h] of [[0, 0.8, 2.0, 0.16], [0, -0.8, 2.0, 0.16], [-0.92, 0, 0.16, 1.76], [0.92, 0, 0.16, 1.76]]) {
+        const e = c.clone().addScaledVector(t, dx).addScaledVector(out, 0.12);
+        B.add(box(e.x, gateFloorE + 4.2 + dy, e.y, w, h, 0.26, -ang), 'basalt', L.relief);
+      }
     }
     // wooden doors, swung open against the passage walls
     for (const s of [-1, 1]) {

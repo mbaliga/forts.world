@@ -10,11 +10,12 @@ import { HBAOPass } from 'three/examples/jsm/postprocessing/HBAOPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { MeshBVH } from 'three-mesh-bvh';
 import { buildJanjira, LABELS } from './janjira.js';
-import { infoAt, inside } from './kit.js';
+import { infoAt, inside, distToPoly, offset } from './kit.js';
 import { triplanar, SHARED } from './triplanar.js';
 import * as TX from './tex.js';
 import { Walker } from './player.js';
 import { makeGrass } from './grass.js';
+import { makePlants } from './plants.js';
 
 const $ = (id) => document.getElementById(id);
 const coarse = matchMedia('(pointer: coarse)').matches;
@@ -44,7 +45,7 @@ SHARED.uMacro.value = TX.macro(256);
 const aniso = renderer.capabilities.getMaxAnisotropy();
 for (const s of Object.values(sets)) for (const t of [s.map, s.normalMap, s.roughMap]) t.anisotropy = Math.min(aniso, MOBILE ? 4 : 8);
 const M = {};
-const opts = { basalt: { color: 0xe0d8cc, env: 0.8 }, plaster: { color: 0xf1e9dc }, paving: { color: 0xe4d6c2, env: 0.75 }, ground: { color: 0xe6dccb, macroScale: 0.02 }, wood: { tide: 0, color: 0xc7b39a } };
+const opts = { basalt: { color: 0xe0d8cc, env: 0.8, moss: 1 }, plaster: { color: 0xf1e9dc, moss: 0.7 }, paving: { color: 0xe4d6c2, env: 0.75, moss: 0.55 }, ground: { color: 0xe6dccb, macroScale: 0.02 }, wood: { tide: 0, color: 0xc7b39a } };
 for (const k of Object.keys(sets)) { M[k] = triplanar(sets[k], opts[k]); M[k + ':a'] = triplanar(sets[k], { ...opts[k], assumed: true }); }
 // photo-scanned materials replace the painted stand-ins once they arrive (see scans.js); the walk opens without them
 const ASSETS = new URLSearchParams(location.search).get('assets') || '.';
@@ -83,6 +84,18 @@ const colMesh = new THREE.Mesh(col.geo);
     isGround: (hit) => hit.point.y > 1.3 && infoAt(col.table, Math.floor(hit.face.a / 3)) === LABELS.ground && inside(B.outline, hit.point.x, hit.point.z),
   });
   scene.add(grass);
+  // tufts in the joints of the wall-walk and bastion tops, as on the real ramparts
+  const labelAt = (hit) => infoAt(col.table, Math.floor(hit.face.a / 3));
+  scene.add(makeGrass({
+    count: MOBILE ? 1500 : 4500, bounds: [x0, z0, x1, z1], collider: col.geo.boundsTree, wind: SHARED.uTime, seed: 7, size: 0.75,
+    isGround: (hit) => { const l = labelAt(hit); return hit.point.y > 11.9 && hit.point.y < 12.3 && (l === LABELS.wall || (l && l.name && l.name.startsWith('Bastion'))); },
+  }));
+  const plants = makePlants({
+    bounds: [x0, z0, x1, z1], collider: col.geo.boundsTree, wind: SHARED.uTime, shrubs: MOBILE ? 500 : 1600, trees: MOBILE ? 22 : 45,
+    isGround: (hit) => hit.point.y > 1.6 && labelAt(hit) === LABELS.ground && inside(B.outline, hit.point.x, hit.point.z),
+    nearWall: (x, z) => distToPoly(B.wallPath, x, z),
+  });
+  scene.add(plants);
 }
 
 // ------------------------------------------------------------------ sky, sun, sea
@@ -104,6 +117,38 @@ const water = new Water(new THREE.PlaneGeometry(12000, 12000), {
   sunDirection: new THREE.Vector3(), sunColor: 0xffffff, waterColor: 0x1d3a36, distortionScale: 2.6, fog: true,
 });
 water.rotation.x = -Math.PI / 2; water.position.y = 0; water.material.uniforms.size.value = 3.2; scene.add(water);
+// surf: a band of broken foam where the sea meets the rock round the island, drifting and breathing with the swell
+{
+  let o = offset(B.outline, 6); if (inside(B.outline, o[0].x, o[0].y)) o = offset(B.outline, -6);
+  const n = B.outline.length, pos = [], uv = [], idx = [];
+  let acc = 0;
+  for (let i = 0; i <= n; i++) {
+    const a = B.outline[i % n], b = o[i % n];
+    if (i > 0) acc += a.distanceTo(B.outline[i - 1]);
+    pos.push(a.x - (b.x - a.x) * 0.15, 0.05, a.y - (b.y - a.y) * 0.15, b.x, 0.05, b.y); uv.push(acc / 6, 0, acc / 6, 1);
+    if (i < n) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+  const foam = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, fog: true,
+    uniforms: { ...THREE.UniformsLib.fog, uTime: SHARED.uTime, uMacro: SHARED.uMacro, uBright: { value: 1 } },
+    vertexShader: `varying vec2 vUv; varying vec3 vW; #include <fog_pars_vertex>
+      void main() { vUv = uv; vec4 mv = modelViewMatrix * vec4(position, 1.0); vW = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * mv; #include <fog_vertex> }`.replace('#include <fog_pars_vertex>', '\n#include <fog_pars_vertex>\n').replace('#include <fog_vertex>', '\n#include <fog_vertex>\n'),
+    fragmentShader: `uniform float uTime, uBright; uniform sampler2D uMacro; varying vec2 vUv; varying vec3 vW;
+      #include <fog_pars_fragment>
+      void main() {
+        float swell = 0.5 + 0.5 * sin(uTime * 0.7 + vUv.x * 0.9);
+        float edge = 1.0 - smoothstep(0.05, 0.35 + 0.35 * swell, vUv.y);
+        float n1 = texture2D(uMacro, vW.xz * 0.11 + vec2(uTime * 0.012, -uTime * 0.009)).r;
+        float n2 = texture2D(uMacro, vW.xz * 0.47 - vec2(uTime * 0.02, uTime * 0.017)).g;
+        float f = edge * smoothstep(0.42, 0.62, n1 * 0.6 + n2 * 0.5 + edge * 0.25);
+        gl_FragColor = vec4(vec3(0.86, 0.9, 0.9) * uBright, f * 0.8);
+        #include <fog_fragment>
+      }`,
+  });
+  scene.add(Object.assign(new THREE.Mesh(g, foam), { name: 'foam', userData: { mat: foam } }));
+  window.__foam = foam;
+}
 // the two fresh-water tanks: still, dark green
 const tankMat = new THREE.MeshStandardMaterial({ color: 0x1f3a2c, roughness: 0.06, metalness: 0.1 });
 for (const t of B.tanks) {
@@ -166,6 +211,7 @@ function setLight(i) {
   if (L.night) { const m = nightSky.getObjectByName('moon'); m.position.copy(sunDir).multiplyScalar(3300); m.lookAt(0, 0, 0); }
   for (const t of torches) t.light.intensity = L.night ? t.power : 0;
   torchMat.emissiveIntensity = L.night ? 6 : 0;
+  window.__foam && (window.__foam.uniforms.uBright.value = L.night ? 0.16 : 1);
   $('light').textContent = L.name;
 }
 

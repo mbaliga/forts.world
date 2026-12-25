@@ -14,12 +14,12 @@ export function triplanar(set, o = {}) {
     roughness: o.roughness ?? 1, metalness: o.metalness ?? 0, color: o.color ?? 0xffffff,
     side: o.side ?? THREE.FrontSide, envMapIntensity: o.env ?? 1.35,
   });
-  const scale = 1 / set.size, assumed = o.assumed ? 1 : 0, tide = o.tide ?? 1, mscale = o.macroScale ?? 0.045;
+  const scale = 1 / set.size, assumed = o.assumed ? 1 : 0, tide = o.tide ?? 1, mscale = o.macroScale ?? 0.045, moss = o.moss ?? 0;
   m.userData.assumed = !!o.assumed;
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uEvidence = SHARED.uEvidence; sh.uniforms.uMacro = SHARED.uMacro;
     sh.uniforms.uTri = { value: m.userData.tri ?? scale }; m.userData.shader = sh; sh.uniforms.uAssumed = { value: assumed }; sh.uniforms.uTide = { value: tide };
-    sh.uniforms.uMScale = { value: mscale };
+    sh.uniforms.uMScale = { value: mscale }; sh.uniforms.uMoss = { value: moss };
     // the material has a map, so three defines USE_UV and friends; we keep them but ignore vUv
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vWPos; varying vec3 vWNrm;')
@@ -37,7 +37,7 @@ export function triplanar(set, o = {}) {
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', `#include <common>
         varying vec3 vWPos; varying vec3 vWNrm;
-        uniform float uTri, uAssumed, uEvidence, uTide, uMScale; uniform sampler2D uMacro;
+        uniform float uTri, uAssumed, uEvidence, uTide, uMScale, uMoss; uniform sampler2D uMacro;
         vec3 triW(vec3 n) { vec3 w = pow(abs(n), vec3(6.0)); return w / (w.x + w.y + w.z); }
         vec4 triS(sampler2D t, vec3 p, vec3 w) {
           return texture2D(t, p.zy * vec2(1.0, 1.0)) * w.x + texture2D(t, p.xz) * w.y + texture2D(t, p.xy) * w.z;
@@ -51,13 +51,24 @@ export function triplanar(set, o = {}) {
         // tide line: wet, dark and algae-green near the sea
         float wet = uTide * (1.0 - smoothstep(0.4, 1.9, vWPos.y + (mac.g - 0.5) * 0.8)) * (1.0 - triWt.y * 0.6);
         sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, sampledDiffuseColor.rgb * vec3(0.45, 0.52, 0.42), wet);
+        // weathering on old stone in a monsoon climate: moss on whatever faces the sky, rain streaks and lichen on walls
+        float up = smoothstep(0.55, 0.92, vWNrm.y);
+        float mN = texture2D(uMacro, vWPos.xz * 0.27 + vWPos.y * 0.013).r * 0.7 + texture2D(uMacro, vWPos.xz * 1.9).g * 0.3;
+        float moss = uMoss * up * smoothstep(0.58, 0.74, mN) * smoothstep(1.2, 2.6, vWPos.y);
+        sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, vec3(0.2, 0.22, 0.13) * (0.8 + 0.4 * mN), moss * 0.6);
+        float side = 1.0 - up;
+        float streak = texture2D(uMacro, vec2(dot(vWPos.xz, vec2(0.707, 0.707)) * 0.55, vWPos.y * 0.012)).r;
+        sampledDiffuseColor.rgb *= mix(1.0, 0.78, uMoss * side * smoothstep(0.5, 0.78, streak));
+        float lich = uMoss * side * smoothstep(0.68, 0.86, texture2D(uMacro, (vWPos.xy + vWPos.zy) * 0.09).g) * smoothstep(2.0, 4.0, vWPos.y);
+        sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, vec3(0.6, 0.58, 0.5), lich * 0.22);
         diffuseColor *= sampledDiffuseColor;
         diffuseColor.rgb = mix(diffuseColor.rgb, mix(diffuseColor.rgb, vec3(0.95, 0.62, 0.22), 0.55), uEvidence * uAssumed);`)
       .replace('#include <roughnessmap_fragment>', `
         float roughnessFactor = roughness;
         vec4 texelRoughness = triS(roughnessMap, triP, triWt);
         roughnessFactor *= texelRoughness.g;
-        roughnessFactor = mix(roughnessFactor, 0.28, wet * 0.85);`)
+        roughnessFactor = mix(roughnessFactor, 0.28, wet * 0.85);
+        roughnessFactor = mix(roughnessFactor, 1.0, moss);`)
       .replace('#include <normal_fragment_maps>', `
         {
           vec3 w = triWt; vec3 an = sign(vWNrm);
@@ -76,6 +87,6 @@ export function triplanar(set, o = {}) {
           #endif
         }`);
   };
-  m.customProgramCacheKey = () => `tri-${m.userData.tri ?? scale}-${assumed}-${tide}-${mscale}`;
+  m.customProgramCacheKey = () => `tri-${m.userData.tri ?? scale}-${assumed}-${tide}-${mscale}-${moss}`;
   return m;
 }
