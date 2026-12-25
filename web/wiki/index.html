@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Register · forts.world</title>
+<title>Wiki · forts.world</title>
 <meta name="description" content="A wiki of forts and historical sites: what is known about each, what the 3D model contains, and where every fact comes from.">
+<script src="/shared/site.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Geist+Mono:wght@400;500&display=swap">
@@ -163,32 +164,17 @@ svg.map circle.me2 { fill: var(--ink); }
 .nt { font-size: 13.5px; color: var(--mute); max-width: 74ch; }
 details summary { cursor: pointer; font: 500 12px var(--mono); color: var(--mute); padding: 6px 0; }
 </style>
+<link rel="stylesheet" href="/shared/site.css">
+<style>.wikicount { padding-top: 14px; } @media (max-width: 900px) { .wikicount { display: none; } }</style>
 </head>
 <body>
-<header class="nav">
-  <div class="wrap">
-    <div style="display:grid;gap:5px"><a class="wordmark big" href="/">forts<span>.</span>world</a><div class="counter" id="counter"></div></div>
-    <nav class="links" aria-label="Main">
-      <a class="t" href="/#map">Time map</a>
-      <a class="t hide-m" href="/atlas/">Atlas</a>
-      <a class="t on" href="#/">Register</a>
-      <a class="t hide-m" href="#/record">People and events</a>
-      <a class="t hide-m" href="https://github.com/mbaliga/forts.world" target="_blank" rel="noopener">GitHub</a>
-      <button class="ibtn icon" data-theme-toggle aria-label="Switch light or dark" title="Light / dark"></button>
-    </nav>
-  </div>
-</header>
+<header data-fwbar data-active="wiki"></header>
+<div class="wrap counter wikicount" id="counter"></div>
 
 <main class="wrap" id="app" aria-live="polite"><p class="mute">Loading the wiki…</p></main>
 
-<footer class="site">
-  <div class="wrap cols">
-    <div><h4>Explore</h4><ul><li><a href="/#map">Time map</a></li><li><a href="/ten-forts.html">Walk a fort</a></li><li><a href="/atlas/">Atlas of every site</a></li><li><a href="/search/">Fort search</a></li><li><a href="#/">Register</a></li></ul></div>
-    <div><h4>Contribute</h4><ul><li><a href="https://github.com/mbaliga/forts.world/issues/new?title=Wiki%3A%20" target="_blank" rel="noopener">Report or add a fact</a></li><li><a href="https://github.com/mbaliga/forts.world/tree/main/docs/research" target="_blank" rel="noopener">Research passes</a></li></ul></div>
-    <div><h4>Open source</h4><ul><li><a href="https://github.com/mbaliga/forts.world" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://github.com/mbaliga/forts.world/blob/main/LICENSES.md" target="_blank" rel="noopener">Licences</a></li><li><a href="https://github.com/mbaliga/forts.world/blob/main/NOTICE" target="_blank" rel="noopener">Attribution</a></li></ul></div>
-  </div>
-  <div class="wrap credits"><span>Sites: Wikidata (CC0) / © OpenStreetMap contributors (ODbL) / UNESCO World Heritage Centre (ids, years) / Natural Earth</span><span>Our text Apache-2.0; no Wikipedia text is copied</span></div>
-</footer>
+<p class="wrap more" style="margin-top:56px"><a href="https://github.com/mbaliga/forts.world/issues/new?title=Wiki%3A%20" target="_blank" rel="noopener">Report or add a fact</a> <span>/</span> <a href="https://github.com/mbaliga/forts.world/tree/main/docs/research" target="_blank" rel="noopener">Research passes</a></p>
+<footer data-fwfoot data-credit="Sites: Wikidata (CC0) / © OpenStreetMap contributors (ODbL) / UNESCO World Heritage Centre (ids, years) / Natural Earth. Our text Apache-2.0; no Wikipedia text is copied."></footer>
 
 <script>
 'use strict';
@@ -281,7 +267,7 @@ addEventListener('keydown', (ev) => { if (ev.key === '/' && !/INPUT|TEXTAREA/.te
 
 // ---------- views ----------
 async function viewHome() {
-  const m = await loadMeta(); document.title = 'Register · forts.world';
+  const m = await loadMeta(); document.title = 'Wiki · forts.world';
   const feat = m.featured, reb = feat.filter((f) => f.g === 'rebuilt'), top = feat.filter((f) => f.g === 'top20');
   const fl = (f) => `<a class="wonder" href="#/site/${encodeURIComponent(f.id)}"><span class="n">${esc(f.n)}</span><span class="chips" style="margin:0"><span class="chip">${esc(m.countries.find((c) => c.slug === f.c).name)}</span>${f.h3 ? '<span class="chip k">walk in 3D</span>' : ''}</span></a>`;
   $app.innerHTML = `<h1>Forts and historical sites, and what we can prove about them</h1>
@@ -303,14 +289,14 @@ async function viewHome() {
   mountSearch();
 }
 async function viewCountries() {
-  const m = await loadMeta(); document.title = 'Countries · Register · forts.world';
-  $app.innerHTML = `<div class="crumbs"><a href="#/">Register</a> / <span>Countries</span></div><h1>Countries</h1><p class="sub">${m.countries.length} countries and territories, by number of sites.</p><div style="margin-top:22px">${searchHTML()}</div>
+  const m = await loadMeta(); document.title = 'Countries · Wiki · forts.world';
+  $app.innerHTML = `<div class="crumbs"><a href="#/">Wiki</a> / <span>Countries</span></div><h1>Countries</h1><p class="sub">${m.countries.length} countries and territories, by number of sites.</p><div style="margin-top:22px">${searchHTML()}</div>
   <div class="rows" style="margin-top:20px">${m.countries.map((c) => `<a class="row" href="#/country/${c.slug}"><b>${esc(c.name)}</b><span>${nf(c.n)}${c.m !== c.n ? ' · ' + nf(c.m) + ' in 3D' : ''}</span></a>`).join('')}</div>`; mountSearch();
 }
 async function viewCountry(slug) {
   const m = await loadMeta(); const c = m.bySlug.get(slug); if (!c) return notFound('country');
-  document.title = `${c.name} · Register · forts.world`;
-  $app.innerHTML = `<div class="crumbs"><a href="#/">Register</a> / <a href="#/countries">Countries</a> / <span>${esc(c.name)}</span></div><h1>${esc(c.name)}</h1>
+  document.title = `${c.name} · Wiki · forts.world`;
+  $app.innerHTML = `<div class="crumbs"><a href="#/">Wiki</a> / <a href="#/countries">Countries</a> / <span>${esc(c.name)}</span></div><h1>${esc(c.name)}</h1>
   <p class="sub">${nf(c.n)} sites; ${nf(c.m)} with a 3D model${c.m < c.n ? ', ' + nf(c.n - c.m) + ' awaiting one' : ''}.</p><div style="margin-top:22px">${searchHTML()}</div><div id="cl"><p class="mute" style="margin-top:24px">Loading ${nf(c.n)} sites…</p></div>`; mountSearch();
   const data = await loadCountry(slug); if (location.hash.indexOf('/country/' + slug) < 0) return;
   const st = { key: 'sl', dir: -1, filter: '', page: 1 }; const PER = 100;
@@ -362,13 +348,17 @@ const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc
 function barRow(l, v, mx) { return `<div class="bar"><span>${l}</span><i style="width:${mx ? Math.max(0, v / mx * 100) : 0}%"></i><b>${nf(v)}</b></div>`; }
 const SEC_TAG = { doc: ['Documented', 'The source states this'], inf: ['Inferred', 'Our reasoning, not a source'], conf: ['Conflicts', 'Sources disagree or registration is uncertain'], gap: ['Not established', 'What is still missing'] };
 
+// the record each flagship model is traced from, shown light on dark at the top of its page
+const RECORD = { 'murud-janjira': ['/img/record/janjira-1774-view.webp', 'Murud-Janjira from the sea, after A. Werner, engraved 1774'], 'sindhudurg': ['/img/record/sindhudurg-1765-view.webp', 'Sindhudurg from the sea, John Watson, 1765'] };
+// the first-person walks, deployed at /walk/<fort>/
+const WALK = { 'murud-janjira': '/walk/murud-janjira/', 'sindhudurg': '/walk/sindhudurg/', 'gwalior': '/walk/gwalior/' };
 async function viewSite(id) {
   const found = await findSite(id); if (!found) return notFound('site');
   const { s, data, slug } = found, m = META, cname = m.bySlug.get(slug).name; const tier = m.tiers[s.t] || '', kind = kindName(m.kinds[s.k]);
-  document.title = `${s.n} · Register · forts.world`;
+  document.title = `${s.n} · Wiki · forts.world`;
   const chips = [tier ? `<span class="chip k">${esc(tier)}</span>` : '<span class="chip">no model yet</span>', s.m ? '<span class="chip">3D model</span>' : '', s.whc ? '<span class="chip k">World Heritage</span>' : '', s.ft === 'rebuilt' ? '<span class="chip k">rebuilt by hand</span>' : s.ft ? '<span class="chip">world top 20</span>' : '', kind ? `<span class="chip">${esc(kind)}</span>` : ''].join('');
   const atlasId = s.w ? '#' + String(s.w).replace(/^wd:/, '').replace(/^osm:/, 'osm-').replace(/^prog:/, '').replace(/[^A-Za-z0-9-]/g, '-').toLowerCase() : (s.q ? '#' + s.q.toLowerCase() : '');
-  const actions = [s.h3 ? `<a class="btn go" href="/ten-forts.html?fort=${encodeURIComponent(s.h3)}" target="_blank" rel="noopener">Walk it in 3D</a>` : '', s.m && atlasId ? `<a class="btn ${s.h3 ? 'q' : 'go'}" href="/atlas/${atlasId}" target="_blank" rel="noopener">View the model in the atlas</a>` : '', '<a class="btn q" href="/#map" target="_blank" rel="noopener">Time map</a>', s.q ? `<a class="btn q" href="https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/${s.q}" target="_blank" rel="noopener">Wikipedia</a>` : ''].join('');
+  const actions = [WALK[s.i] ? `<a class="btn go" href="${WALK[s.i]}">Walk in first person</a>` : '', s.h3 ? `<a class="btn ${WALK[s.i] ? 'q' : 'go'}" href="/ten-forts.html?fort=${encodeURIComponent(s.h3)}" target="_blank" rel="noopener">Walk it in 3D</a>` : '', s.m && atlasId ? `<a class="btn ${s.h3 ? 'q' : 'go'}" href="/atlas/${atlasId}" target="_blank" rel="noopener">View the model in the atlas</a>` : '', '<a class="btn q" href="/#map" target="_blank" rel="noopener">Time map</a>', s.q ? `<a class="btn q" href="https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/${s.q}" target="_blank" rel="noopener">Wikipedia</a>` : ''].join('');
   const des = (s.des || []).map(esc); if (s.whc) des.unshift(`UNESCO World Heritage Site, id ${link('https://whc.unesco.org/en/list/' + s.whc, s.whc)}${s.wy ? `, inscribed ${esc(s.wy)}` : ''}`);
   const facts = dd('Site id', `<span class="mono">${esc(s.i)}</span>`) + dd('Native name', esc(s.nat)) + dd('Kind', esc(kind)) + dd('Class (Wikidata)', esc((s.cls || []).join(', '))) + dd('Area', esc(s.ad)) + dd('Country', `<a href="#/country/${slug}">${esc(cname)}</a>`)
     + dd('Inception', s.inc ? `${esc(fmtYear(s.inc))} <span class="faint">(Wikidata)</span>` : '') + dd('Coordinates', `<span class="mono">${s.la}, ${s.lo}</span>`) + dd('Wikipedia editions', s.sl ? nf(s.sl) : '')
@@ -403,8 +393,8 @@ async function viewSite(id) {
   const sources = `<table class="srcs"><thead><tr><th>Source</th><th>Licence</th><th>Link</th></tr></thead><tbody>${srows.map(([t, l, u]) => `<tr><td>${esc(t)}</td><td class="num">${esc(l)}</td><td>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">link</a>` : ''}</td></tr>`).join('')}</tbody></table>`;
   const otags = s.ot ? Object.entries(s.ot).map(([k, v]) => `<tr><td class="num">${esc(k)}</td><td>${esc(v)}</td></tr>`).join('') : '';
   const plates = s.pl || s.ar ? `<div class="strip">${s.pl ? `<figure class="fig"><div class="frame model">${planSVG(s.pl)}</div><figcaption><span class="then">Now / as modelled</span><b>Plan held in the model</b>Outline, walls, buildings and water as traced. Heights and gates without a source are not drawn.</figcaption></figure>` : ''}${(s.ar || []).map((a) => `<figure class="fig"><div class="frame" style="aspect-ratio:${a.w}/${a.h}"><a href="/img/archive/${a.f}" target="_blank" rel="noopener"><img loading="lazy" src="/img/archive/${a.f}" width="${a.w}" height="${a.h}" alt="${esc(a.title)}"></a></div><figcaption><span class="then">${a.year ? esc(a.year) + ' / ' : ''}${esc(a.role)}</span><b>${esc(a.title)}</b>${esc([a.author !== 'Unknown' ? a.author : '', a.holder].filter(Boolean).join(' / '))}<br>${link(a.page, a.licence + ', Wikimedia Commons')}</figcaption></figure>`).join('')}</div>` : '';
-  $app.innerHTML = `<div class="crumbs"><a href="#/">Register</a> / <a href="#/country/${slug}">${esc(cname)}</a>${s.ad ? ' / <span>' + esc(s.ad) + '</span>' : ''}</div>
-  <h1>${esc(s.n)}</h1>${s.nat && s.nat !== s.n ? `<div class="native">${esc(s.nat)}</div>` : ''}<div class="chips">${chips}</div><div class="actions">${actions}</div>
+  $app.innerHTML = `<div class="crumbs"><a href="#/">Wiki</a> / <a href="#/country/${slug}">${esc(cname)}</a>${s.ad ? ' / <span>' + esc(s.ad) + '</span>' : ''}</div>
+  <h1>${esc(s.n)}</h1>${s.nat && s.nat !== s.n ? `<div class="native">${esc(s.nat)}</div>` : ''}<div class="chips">${chips}</div><div class="actions">${actions}</div>${RECORD[s.i] ? `<figure class="fw-band"><img src="${RECORD[s.i][0]}" alt="${esc(RECORD[s.i][1])}"><figcaption>${esc(RECORD[s.i][1])}. Public domain.</figcaption></figure>` : ''}
   ${plates}
   <div class="two"><div><h2>Identity</h2><dl class="facts">${facts}</dl>${des.length ? `<h2>Designations</h2><ul style="margin:0;padding-left:18px">${des.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}</div>
   <div><h2>Location</h2><div id="mp"></div></div></div>
@@ -457,21 +447,21 @@ async function siteThings(s) {
 }
 
 async function viewKinds() {
-  const m = await loadMeta(); document.title = 'People, powers and events · Register · forts.world';
+  const m = await loadMeta(); document.title = 'People, powers and events · Wiki · forts.world';
   const em = m.ent || []; if (!em.length) return notFound('record');
   const tot = {}; for (const c of em) for (const [k, n] of Object.entries(c.count)) tot[k] = (tot[k] || 0) + n;
-  $app.innerHTML = `<div class="crumbs"><a href="#/">Register</a> / <span>People, powers and events</span></div><h1>The people, powers and events tied to these sites</h1>
+  $app.innerHTML = `<div class="crumbs"><a href="#/">Wiki</a> / <span>People, powers and events</span></div><h1>The people, powers and events tied to these sites</h1>
   <p class="sub">Founders, rulers, architects, dynasties, sieges, structures and finds, each attached to a site by a recorded statement. Covered so far: ${em.map((c) => esc(c.country)).join(', ')} (${nf(em.reduce((a, c) => a + c.sites, 0))} sites with at least one link).</p>
   <div class="rows" style="margin-top:26px">${Object.entries(KINDS).filter(([k]) => tot[k]).map(([k, v]) => `<a class="row" href="#/${v[1]}"><b>${v[0]}</b><span>${nf(tot[k])}</span></a>`).join('')}<a class="row" href="#/rulers"><b>Rulers and office-holders</b><span>with a recorded office or title</span></a></div>`;
 }
 async function viewKind(route) {
   const m = await loadMeta(); const rulers = route === 'rulers', kind = rulers ? 'person' : ROUTE_KIND[route]; const em = m.ent || []; if (!em.length) return notFound('record');
   const all = []; for (const c of em) { const E = await loadEnt(c.cc); for (const [q, e] of Object.entries(E.ent)) if (e.k === kind && (!rulers || isRuler(e))) all.push([q, e, E]); }
-  const title = rulers ? 'Rulers and office-holders' : KINDS[kind][0]; document.title = `${title} · Register · forts.world`;
+  const title = rulers ? 'Rulers and office-holders' : KINDS[kind][0]; document.title = `${title} · Wiki · forts.world`;
   const st = viewKind.st ||= {}; const sortKey = st[route] || (kind === 'event' || kind === 'person' || kind === 'power' ? 'date' : 'sites');
   const cmp = { date: (a, b) => yearNum(a[1].y?.[0] || a[1].y?.[1]) - yearNum(b[1].y?.[0] || b[1].y?.[1]) || a[1].l.localeCompare(b[1].l), name: (a, b) => a[1].l.localeCompare(b[1].l), sites: (a, b) => (b[1].st?.length || 0) - (a[1].st?.length || 0) || a[1].l.localeCompare(b[1].l) }[sortKey];
   all.sort(cmp);
-  $app.innerHTML = `<div class="crumbs"><a href="#/">Register</a> / <a href="#/record">People, powers and events</a> / <span>${title}</span></div><h1>${title}</h1>
+  $app.innerHTML = `<div class="crumbs"><a href="#/">Wiki</a> / <a href="#/record">People, powers and events</a> / <span>${title}</span></div><h1>${title}</h1>
   <p class="sub">${nf(all.length)} recorded${rulers ? ', each holding an office or a title in Wikidata' : ''}.</p>
   <div class="sortbar"><span class="label">Order</span>${[['date', 'By date'], ['sites', 'By sites'], ['name', 'By name']].map(([k, t]) => `<button data-sort="${k}" aria-pressed="${sortKey === k}">${t}</button>`).join('')}<input id="tf" type="search" placeholder="Filter" aria-label="Filter this list"></div>
   <div class="tlist" id="tl">${all.map(([q, e, E]) => `<a class="trow" href="${thingHref(E.cc, q)}" data-k="${esc(norm(e.l + ' ' + (e.n || '') + ' ' + (e.d || '')))}"><span class="when">${esc(lifespan(e)) || '<i>undated</i>'}</span><b>${esc(e.l)}${e.n ? ` <span class="nat">${esc(e.n)}</span>` : ''}</b><span class="ns">${e.st ? nf(e.st.length) + (e.st.length === 1 ? ' site' : ' sites') : ''}</span><small>${esc(e.d || '')}</small></a>`).join('')}</div>`;
@@ -480,7 +470,7 @@ async function viewKind(route) {
 }
 async function viewThing(cc, q) {
   const m = await loadMeta(); const c = (m.ent || []).find((x) => x.cc === cc); if (!c) return notFound('record'); const E = await loadEnt(cc), e = E.ent[q]; if (!e) return notFound('record');
-  document.title = `${e.l} · Register · forts.world`; const data = await loadCountry(c.slug);
+  document.title = `${e.l} · Wiki · forts.world`; const data = await loadCountry(c.slug);
   const list = (a) => (a || []).map((x) => refLink(E, x)).join(', ');
   const facts = dd('Kind', esc((e.in || []).map((x) => nameOf(E, x)).join(', ')) || esc(KINDS[e.k][0]))
     + (e.k === 'person' ? dd('Born', esc(fmtDate(e.y?.[0]))) + dd('Died', esc(fmtDate(e.y?.[1]))) : e.k === 'event' ? dd('Date', esc(span(e.y))) : dd('Dates', esc(span(e.y))))
@@ -496,13 +486,13 @@ async function viewThing(cc, q) {
   // members: people of this dynasty, events of this war, holders of the same office are found by scanning the country's set
   const members = Object.entries(E.ent).filter(([, x]) => (x.f || []).includes(q) || (x.po || []).includes(q) || (x.pa || []).includes(q) || (x.w || []).includes(q)).sort((a, b) => yearNum(a[1].y?.[0]) - yearNum(b[1].y?.[0]));
   const mem = members.length ? `<h2>${e.k === 'event' ? 'Engagements in it' : e.k === 'person' ? 'Fought in' : 'Members and engagements'}</h2><div class="things">${members.map(([mq, x]) => `<a class="thing" href="${thingHref(cc, mq)}"><span class="rel">${x.k === 'person' ? ((x.f || []).includes(q) ? 'Member' : 'Took part') : x.k === 'event' ? 'Engagement' : 'Related'}</span><b>${esc(x.l)}</b><span class="when">${esc(lifespan(x))}</span>${x.d ? `<small>${esc(x.d)}</small>` : ''}</a>`).join('')}</div>` : '';
-  $app.innerHTML = `<div class="crumbs"><a href="#/">Register</a> / <a href="#/record">People, powers and events</a> / <a href="#/${KINDS[e.k][1]}">${KINDS[e.k][0]}</a></div>
+  $app.innerHTML = `<div class="crumbs"><a href="#/">Wiki</a> / <a href="#/record">People, powers and events</a> / <a href="#/${KINDS[e.k][1]}">${KINDS[e.k][0]}</a></div>
   <h1>${esc(e.l)}</h1>${e.n ? `<div class="native">${esc(e.n)}</div>` : ''}${e.d ? `<p class="sub">${esc(e.d)}</p>` : ''}
   <h2>Recorded</h2><dl class="facts">${facts}</dl>
   ${sites ? `<h2>At these sites</h2><div class="things">${sites}</div>` : ''}${mem}
   <p class="cap" style="margin-top:22px">Every line above is a Wikidata statement (CC0), read ${esc(E.fetched)}. The description is Wikidata's. Nothing here is written from memory; correct an error ${link('https://www.wikidata.org/wiki/' + q, 'at the source')} and it follows on the next build.</p>`;
 }
-function notFound(what) { $app.innerHTML = `<div class="crumbs"><a href="#/">Register</a></div><h1>Not found</h1><p class="sub">No ${what} by that name. Try the search.</p><div style="margin-top:22px">${searchHTML()}</div>`; mountSearch(); }
+function notFound(what) { $app.innerHTML = `<div class="crumbs"><a href="#/">Wiki</a></div><h1>Not found</h1><p class="sub">No ${what} by that name. Try the search.</p><div style="margin-top:22px">${searchHTML()}</div>`; mountSearch(); }
 
 // ---------- router ----------
 async function route() {

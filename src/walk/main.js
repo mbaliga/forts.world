@@ -50,7 +50,8 @@ const M = {};
 const opts = { basalt: { color: 0xe0d8cc, env: 0.8, moss: 1 }, plaster: { color: 0xf1e9dc, moss: 0.7 }, paving: { color: 0xe4d6c2, env: 0.75, moss: 0.55 }, ground: { color: 0xe6dccb, macroScale: 0.02, detile: 1 }, wood: { tide: 0, color: 0xc7b39a }, tile: { tide: 0, color: 0xe8dcd0, env: 0.7 }, sandstone: { tide: 0, color: 0xf0e4d4, moss: 0.5 }, tilework: { tide: 0, env: 1.2, color: 0xffffff } };
 for (const k of Object.keys(sets)) { opts[k] ||= {}; M[k] = triplanar(sets[k], opts[k]); M[k + ':a'] = triplanar(sets[k], { ...opts[k], assumed: true }); }
 // photo-scanned materials replace the painted stand-ins once they arrive (see scans.js); the walk opens without them
-const ASSETS = new URLSearchParams(location.search).get('assets') || '.';
+// where the scanned stone lives: ?assets= wins, then the base the build was given (the site puts it at /walk/materials)
+const ASSETS = new URLSearchParams(location.search).get('assets') || __WALK_ASSETS__;
 loadScans(ASSETS, renderer, Math.min(aniso, MOBILE ? 4 : 8)).then((scans) => {
   // a fort can borrow another scan for one of its materials (Sindhudurg's walls are rubble, not coursed blocks) and
   // warm or cool a scan toward the stone in photos of the fort (Gwalior's sandstone is honey-buff, not grey)

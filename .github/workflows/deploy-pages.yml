@@ -5,8 +5,11 @@
 # Site layout: /            the home page and time map (web/home) with its generated site data
 #              /atlas/      the Forts of the World atlas (web/forts-of-the-world) with its generated data bundle
 #              /ten-forts.html  the hand-built walkable reconstructions
+#              /walk/<fort>/    the first-person walks (build-walk.mjs), with their CC0 stone in /walk/materials
 #              /search/     the fort search page (web/fort-search)
 #              /wiki/       the public wiki (web/wiki) with its generated data (tools/wiki/build-site.mjs)
+#              /about/, /support/  plain pages (web/home/about, web/home/support)
+#              /shared/     the header, menu, footer and Night look every page loads (web/shared)
 # The full game (dist/index.html) is not deployed yet: one file is over the 25 MiB Pages limit because it bundles the
 # 50 MB trace index. Split that index first (see README, "Before launch").
 name: deploy-pages
@@ -36,6 +39,7 @@ jobs:
           NODE_OPTIONS=--max-old-space-size=6144 node tools/world/build-atlas.mjs web/forts-of-the-world
           node tools/world/build-reconstructions.mjs web/forts-of-the-world/ten-forts.html
           NODE_OPTIONS=--max-old-space-size=6144 node tools/wiki/build-site.mjs
+          for f in murud-janjira sindhudurg gwalior; do node build-walk.mjs --fort $f --min --assets .. --out dist/site-walk/$f/index.html; done
       - name: Assemble the site
         run: |
           rm -rf _site && mkdir -p _site/search _site/atlas _site/wiki
@@ -44,6 +48,8 @@ jobs:
           mv _site/atlas/ten-forts.html _site/ten-forts.html
           cp -r web/fort-search/. _site/search/ && rm -f _site/search/README.md
           cp -r web/wiki/. _site/wiki/ && rm -f _site/wiki/README.md
+          mkdir -p _site/shared && cp -r web/shared/. _site/shared/
+          mkdir -p _site/walk && cp -r dist/site-walk/. _site/walk/ && cp -r assets/walk/materials _site/walk/materials
           cp LICENSES.md NOTICE _site/
           printf 'User-agent: *\nAllow: /\n' > _site/robots.txt
           echo "files: $(find _site -type f | wc -l)  size: $(du -sh _site | cut -f1)"
