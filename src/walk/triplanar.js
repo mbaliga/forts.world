@@ -71,9 +71,13 @@ export function triplanar(set, o = {}) {
         sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, vec3(0.2, 0.22, 0.13) * (0.8 + 0.4 * mN), moss * 0.6);
         float side = 1.0 - up;
         float streak = texture2D(uMacro, vec2(dot(vWPos.xz, vec2(0.707, 0.707)) * 0.55, vWPos.y * 0.012)).r;
-        sampledDiffuseColor.rgb *= mix(1.0, 0.78, uMoss * side * smoothstep(0.5, 0.78, streak));
-        float lich = uMoss * side * smoothstep(0.68, 0.86, texture2D(uMacro, (vWPos.xy + vWPos.zy) * 0.09).g) * smoothstep(2.0, 4.0, vWPos.y);
+        sampledDiffuseColor.rgb *= mix(1.0, 0.78, uMoss * side * smoothstep(0.5, 0.78, streak) * (1.0 - farK));    // far off, streaks read as planks
+        float lich = (1.0 - farK) * uMoss * side * smoothstep(0.68, 0.86, texture2D(uMacro, (vWPos.xy + vWPos.zy) * 0.09).g) * smoothstep(2.0, 4.0, vWPos.y);
         sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, vec3(0.6, 0.58, 0.5), lich * 0.22);
+        if (uDetile > 0.5) {
+          float steep = 1.0 - smoothstep(0.55, 0.8, vWNrm.y);
+          sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, vec3(0.25, 0.2, 0.16) * (0.75 + 0.5 * mN) * macV, steep * 0.8);
+        }
         diffuseColor *= sampledDiffuseColor;
         diffuseColor.rgb = mix(diffuseColor.rgb, mix(diffuseColor.rgb, vec3(0.95, 0.62, 0.22), 0.55), uEvidence * uAssumed);`)
       .replace('#include <roughnessmap_fragment>', `

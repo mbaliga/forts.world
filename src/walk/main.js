@@ -52,11 +52,18 @@ for (const k of Object.keys(sets)) { opts[k] ||= {}; M[k] = triplanar(sets[k], o
 // photo-scanned materials replace the painted stand-ins once they arrive (see scans.js); the walk opens without them
 const ASSETS = new URLSearchParams(location.search).get('assets') || '.';
 loadScans(ASSETS, renderer, Math.min(aniso, MOBILE ? 4 : 8)).then((scans) => {
-  for (const [k, set] of Object.entries(scans)) { if (!M[k]) continue; applySet(M[k], set); applySet(M[k + ':a'], set); }
+  // a fort can borrow another scan for one of its materials (Sindhudurg's walls are rubble, not coursed blocks) and
+  // warm or cool a scan toward the stone in photos of the fort (Gwalior's sandstone is honey-buff, not grey)
+  const use = META.scans || {}, tint = META.scanTint || {};
+  for (const k of Object.keys(M)) {
+    if (k.endsWith(':a')) continue;
+    const set = scans[use[k] || k]; if (!set) continue;
+    for (const mm of [M[k], M[k + ':a']]) { applySet(mm, set); if (tint[k]) mm.color.set(tint[k]); }
+  }
   window.__walk && (window.__walk.scans = Object.keys(scans));
 });
 M.iron = new THREE.MeshStandardMaterial({ color: 0x2b2b2a, roughness: 0.55, metalness: 0.8 }); M['iron:a'] = M.iron;
-M.hill = new THREE.MeshStandardMaterial({ color: 0x5d6b47, roughness: 1 }); M['hill:a'] = M.hill;
+M.hill = new THREE.MeshStandardMaterial({ color: 0x4f5d3c, roughness: 1, side: THREE.DoubleSide });   // seen from inside the ring M['hill:a'] = M.hill;
 
 // mainland hills: a low ring 1.3-2.6 km out to the north, east and south, open to the Arabian Sea in the west
 if (META.hills) {
@@ -254,12 +261,15 @@ function fly(scenic) {
   const e = new THREE.Vector3();
   if (scenic) {
     // a first sight of the whole fort: well out and high, gliding in toward it
-    const p0 = PLACES[0].at, dx = p0[0] - cx, dz = p0[2] - cz, L = Math.hypot(dx, dz) || 1;
-    const out = META.sea === false ? 520 : 380;
-    e.set(cx + dx / L * out, (B.walkY || 20) + (META.sea === false ? 140 : 95), cz + dz / L * out);
+    // each fort names where the first sight is from (META.fly): a place to look at and how far back and up to start
+    const F = META.fly || {}, tp = F.place ? PLACES.find((p) => p.name === F.place) : null;
+    const tx = tp ? tp.at[0] : cx, tz = tp ? tp.at[2] : cz, ty = tp ? tp.at[1] : (B.walkY || 10);
+    const yaw = F.yaw ?? (tp ? tp.yaw : Math.atan2(PLACES[0].at[0] - cx, PLACES[0].at[2] - cz));
+    const back = F.back ?? 400, fx = -Math.sin(yaw), fz = -Math.cos(yaw);
+    e.set(tx - fx * back, ty + (F.up ?? 90), tz - fz * back);
     const gr = col.geo.boundsTree.raycastFirst(new THREE.Ray(new THREE.Vector3(e.x, 2000, e.z), new THREE.Vector3(0, -1, 0)), THREE.DoubleSide);
-    if (gr) e.y = Math.max(e.y, gr.point.y + 120);
-    eagle.start(e, Math.atan2(dx, dz), -0.16, 19);
+    if (gr) e.y = Math.max(e.y, gr.point.y + 50);
+    eagle.start(e, yaw, -Math.atan2(e.y - ty, back) * 0.8, 19);
   } else {
     e.copy(walker.pos); e.y += 2.2;
     eagle.start(e, walker.yaw, 0.32, 15); eagle.flapT = 1.4;                 // a few strong beats to get off the ground
@@ -276,7 +286,7 @@ function land() {
   walker.place(hit.point.x, hit.point.y + 0.02, hit.point.z, yaw);
   eagle.enabled = false; eagle.stop(); mode = 'walk'; document.body.classList.remove('flying');
   $('fly').textContent = 'Fly'; $('fly').classList.remove('on'); $('speed').hidden = true; wind.stop();
-  camera.fov = FOV; camera.updateProjectionMatrix();
+  camera.fov = FOV; camera.updateProjectionMatrix(); scene.fog.density = 0.00028;
   // a short glide down to the feet, unless motion is reduced
   if (!eagle.reduced) landing = { t: 0, from: camera.position.clone(), q: camera.quaternion.clone() };
   else walker.enabled = true;
@@ -380,6 +390,7 @@ function frame() {
   const dt = clock.getDelta();
   if (mode === 'fly') {
     eagle.update(dt); wind.set(eagle.v);
+    scene.fog.density = 0.00028 + 0.00024 * THREE.MathUtils.smoothstep(eagle.pos.y, 15, 160);   // aerial haze softens the far sea and plain
     if ((spdT += dt) > 0.25) { spdT = 0; const g = eagle.below(2000); $('speed').textContent = `${Math.round(eagle.v * 3.6)} km/h · ${g ? Math.round(eagle.pos.y - g.point.y) + ' m up' : 'over the ' + (META.sea === false ? 'plain' : 'sea')}`; }
   } else {
     walker.update(dt);

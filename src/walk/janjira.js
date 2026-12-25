@@ -268,6 +268,7 @@ export const META = {
   placesHint: 'Jump to the gate, the walls, the palace or the mosque',
   note: 'The palace and the buildings inside the walls are roofless ruins today; this walk shows them whole, as they may have stood. Positions come from the 1771 Werner and Dalrymple plan and OpenStreetMap. Heights, interiors and stairs are assumed where nothing records them; turn on Evidence to see which.',
   search: 'Murud-Janjira first-person walk: a photoreal prototype of the island fort for forts.world, with walls, bastions, gates, palace floors and stairs, and an evidence view of what is mapped and what is assumed.',
+  fly: { yaw: -Math.PI / 2, back: 430, up: 85 },   // first sight from the open sea, with the Rajapuri shore behind
   hills: { openTo: Math.PI },   // the bay's hills ring the fort; open sea lies west (world -x)
   plants: { shrubs: 1600, trees: 45, palms: 0 },
 };
@@ -306,7 +307,7 @@ function palace(B, poly, groundAt, digs) {
   B.cistern = { poly: cis, y: F0 - 2.2 };
 
   const at = f.at;
-  const wall = (s0, t0, s1, t1, y, h, t, ops, info, mat = 'plaster') => B.add(wallPanel(at(s0, t0), at(s1, t1), y, h, t, ops), mat, info);
+  const wall = (s0, t0, s1, t1, y, h, t, ops, info, mat = 'basalt') => B.add(wallPanel(at(s0, t0), at(s1, t1), y, h, t, ops), mat, info);
   const sN = 0.5, sS = W - 0.5, tN = 0.5, tS = D - 0.5;           // outer wall centre lines
   for (let k = 0; k < NST; k++) {
     const y = F0 + k * ST, h = ST, top = k === NST - 1;
@@ -326,10 +327,10 @@ function palace(B, poly, groundAt, digs) {
     wall(c1s, c0t, c1s, c1t, y, h, 0.7, arc(cw), L.palaceIn);
     if (k > 0) for (const [a0, b0, a1, b1] of [[c0s, c0t, c1s, c0t], [c0s, c1t, c1s, c1t], [c0s, c0t, c0s, c1t], [c1s, c0t, c1s, c1t]]) {
       const pa = at(a0, b0), pb = at(a1, b1), mid = pa.clone().lerp(pb, 0.5), toIn = at(W / 2, D / 2).sub(mid).normalize();
-      B.add(wallPanel(pa.clone().addScaledVector(toIn, -0.5), pb.clone().addScaledVector(toIn, -0.5), y, 1.05, 0.25), 'plaster', L.palaceIn);
+      B.add(wallPanel(pa.clone().addScaledVector(toIn, -0.5), pb.clone().addScaledVector(toIn, -0.5), y, 1.05, 0.25), 'basalt', L.palaceIn);
     }
     // corner piers of the courtyard
-    for (const [s, t] of [[c0s, c0t], [c1s, c0t], [c0s, c1t], [c1s, c1t]]) { const p = at(s, t); B.add(box(p.x, y + h / 2, p.y, 1.1, h, 1.1, -Math.atan2(f.u.y, f.u.x)), 'plaster', L.palaceIn); }
+    for (const [s, t] of [[c0s, c0t], [c1s, c0t], [c0s, c1t], [c1s, c1t]]) { const p = at(s, t); B.add(box(p.x, y + h / 2, p.y, 1.1, h, 1.1, -Math.atan2(f.u.y, f.u.x)), 'basalt', L.palaceIn); }
     // gallery back walls: a door into each side room
     const door = (q) => ({ at: q, w: 1.2, h: 2.5, sill: 0, arch: true });
     const gb = (s0, t0, s1, t1, len, doors) => wall(s0, t0, s1, t1, y, h, PW, doors, L.palaceIn);
@@ -369,20 +370,20 @@ function palace(B, poly, groundAt, digs) {
     const well = ring(s0, t0 + 0.8, s0 + 3.3, t1);
     if (!top) B.add(prism(ring(OW * 0.5, OW * 0.5, W - OW * 0.5, D - OW * 0.5), yS - SLAB, yS, [ring(c0s - 0.3, c0t - 0.3, c1s + 0.3, c1t + 0.3), well]), 'wood', L.palaceIn);
     else {
-      B.add(prism(ring(0, 0, W, D), yS - SLAB, yS, [ring(c0s - 0.3, c0t - 0.3, c1s + 0.3, c1t + 0.3), well]), 'plaster', L.palace);
+      B.add(prism(ring(0, 0, W, D), yS - SLAB, yS, [ring(c0s - 0.3, c0t - 0.3, c1s + 0.3, c1t + 0.3), well]), 'basalt', L.palace);
       // roof parapets: outer edge with merlons, courtyard edge plain
       for (const [a0, b0, a1, b1] of [[0, 0, W, 0], [W, 0, W, D], [W, D, 0, D], [0, D, 0, 0]]) {
         const pa = at(a0, b0), pb = at(a1, b1), dir = pb.clone().sub(pa), len = dir.length(); dir.normalize();
         const toIn = at(W / 2, D / 2).sub(pa.clone().lerp(pb, 0.5)).normalize();
-        B.add(wallPanel(pa.clone().addScaledVector(toIn, 0.35), pb.clone().addScaledVector(toIn, 0.35), yS, 1.1, 0.7), 'plaster', L.palace);
-        for (let q = 1.2; q < len - 0.6; q += 2.4) { const c = pa.clone().addScaledVector(dir, q).addScaledVector(toIn, 0.35); B.add(box(c.x, yS + 1.1 + 0.45, c.y, 1.0, 0.9, 0.7, -Math.atan2(dir.y, dir.x)), 'plaster', L.palace); }
+        B.add(wallPanel(pa.clone().addScaledVector(toIn, 0.35), pb.clone().addScaledVector(toIn, 0.35), yS, 1.1, 0.7), 'basalt', L.palace);
+        for (let q = 1.2; q < len - 0.6; q += 2.4) { const c = pa.clone().addScaledVector(dir, q).addScaledVector(toIn, 0.35); B.add(box(c.x, yS + 1.1 + 0.45, c.y, 1.0, 0.9, 0.7, -Math.atan2(dir.y, dir.x)), 'basalt', L.palace); }
       }
-      for (const [a0, b0, a1, b1] of [[c0s, c0t, c1s, c0t], [c1s, c0t, c1s, c1t], [c1s, c1t, c0s, c1t], [c0s, c1t, c0s, c0t]]) B.add(wallPanel(at(a0, b0), at(a1, b1), yS, 1.0, 0.5), 'plaster', L.palace);
+      for (const [a0, b0, a1, b1] of [[c0s, c0t, c1s, c0t], [c1s, c0t, c1s, c1t], [c1s, c1t, c0s, c1t], [c0s, c1t, c0s, c0t]]) B.add(wallPanel(at(a0, b0), at(a1, b1), yS, 1.0, 0.5), 'basalt', L.palace);
       // a chhatri (domed pavilion) over the stairwell head
       const cc = at(s0 + 1.6, (t0 + t1) / 2);
-      for (const [ds, dt] of [[-1.9, -2.7], [1.9, -2.7], [-1.9, 2.7], [1.9, 2.7]]) { const p = at(s0 + 1.6 + ds, (t0 + t1) / 2 + dt); B.add(box(p.x, yS + 1.4, p.y, 0.45, 2.8, 0.45, -Math.atan2(f.u.y, f.u.x)), 'plaster', L.palace); }
-      B.add(prism(ring(s0 - 0.6, t0 - 0.4, s0 + 3.8, t1 + 0.4), yS + 2.8, yS + 3.2), 'plaster', L.palace);
-      B.add(dome(cc.x, yS + 3.2, cc.y, 2.1), 'plaster', L.palace);
+      for (const [ds, dt] of [[-1.9, -2.7], [1.9, -2.7], [-1.9, 2.7], [1.9, 2.7]]) { const p = at(s0 + 1.6 + ds, (t0 + t1) / 2 + dt); B.add(box(p.x, yS + 1.4, p.y, 0.45, 2.8, 0.45, -Math.atan2(f.u.y, f.u.x)), 'basalt', L.palace); }
+      B.add(prism(ring(s0 - 0.6, t0 - 0.4, s0 + 3.8, t1 + 0.4), yS + 2.8, yS + 3.2), 'basalt', L.palace);
+      B.add(dome(cc.x, yS + 3.2, cc.y, 2.1), 'basalt', L.palace);
       B.roof = { pos: at(W / 2 + 6, D / 2 - 9), y: yS };
     }
   }

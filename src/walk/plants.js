@@ -118,14 +118,17 @@ export function makePlants({ bounds, collider, isGround, wind, shrubs, trees, ne
     })();
     // one frond: a strip 1 wide and 1 long, arched down along its length; 14 round the crown
     const fparts = [];
-    for (let k = 0; k < 14; k++) for (const tw of [-0.7, 0.7]) {
+    // three tiers, as on a real coconut crown: young fronds rising, mature ones spread, old ones hanging
+    const TIER = [[0.95, 0.4, 0.85], [0.5, 0.6, 1.0], [0.12, 0.95, 0.95]];
+    for (let k = 0; k < 18; k++) for (const tw of [-0.7, 0.7]) {
+      const [rise, droop, len] = TIER[k % 3];
       // each frond is two strips meeting at the rib in a shallow V, so it reads from the side as well as from below
       const pl = new THREE.PlaneGeometry(0.16, 1, 1, 6); pl.translate(0.08, 0, 0); const pp = pl.attributes.position;
       for (let i = 0; i < pp.count; i++) {
         const y = pp.getY(i) + 0.5, x = pp.getX(i), lx = x * Math.cos(tw) * Math.sign(tw), ly = Math.abs(x) * Math.sin(Math.abs(tw)) * 0.9;
-        pp.setXYZ(i, lx, y * 0.5 - y * y * 0.55 - ly, y * 0.92);
+        pp.setXYZ(i, lx * len, (y * rise - y * y * droop) * len - ly, y * 0.92 * len);
       }
-      pl.rotateY((k / 14) * Math.PI * 2 + (k % 2) * 0.2); fparts.push(pl);
+      pl.rotateY((k / 18) * Math.PI * 2 * 3.0 / 3 + (k % 3) * 0.7); fparts.push(pl);
     }
     const crownG2 = mergeGeometries(fparts.map((g) => g.toNonIndexed())); crownG2.computeVertexNormals();
     const pt = new THREE.InstancedMesh(ptrunk, new THREE.MeshStandardMaterial({ color: 0x6b5e50, roughness: 0.95 }), palms);
