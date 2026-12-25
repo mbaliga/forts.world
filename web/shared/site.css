@@ -111,3 +111,15 @@ html.fw-locked { overflow: hidden; }
   .fw-group a { font-size: 26px; padding: 12px 0; }
 }
 .fw-sheet[hidden] { display: none !important; }
+
+/* pictures on the content pages: a full-width band, or a tall plate beside the opening on wide screens */
+.fw-band { margin: 48px 0 0; }
+.fw-band img { display: block; width: 100%; height: clamp(110px, 15vw, 210px); object-fit: cover; object-position: 30% 60%; border-radius: 16px; }
+.fw-band figcaption, .fw-figside figcaption { margin-top: 10px; font: 400 11.5px var(--fw-mono); color: var(--fw-faint); }
+.fw-figside { margin: 40px 0 0; }
+.fw-figside img { display: block; width: min(100%, 360px); border-radius: 16px; }
+@media (min-width: 1000px) {
+  .fw-page:has(> .fw-figside) { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 64px; }
+  .fw-page:has(> .fw-figside) > * { grid-column: 1; }
+  .fw-page > .fw-figside { grid-column: 2; grid-row: 1 / span 6; margin-top: 8px; align-self: start; position: sticky; top: 90px; }
+}
