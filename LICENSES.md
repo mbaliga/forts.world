@@ -27,7 +27,7 @@ Copyright 2026 Madhav Baliga (A System of Cells).
 | `data/plans/` | Plans, maps and photographs used as tracing references | Each file's licence, author and source page are in its folder's `manifest.json` (or, where the download was retried, in `data/plans/search/<id>.json`). Most are public domain or CC0; three are CC BY 3.0 and two are CC BY-SA 4.0 (the Chittorgarh and Gwalior fort maps). They are reference material, not textures, and are never shipped in pages. |
 | `assets/walk/materials/` | Photo-scanned texture sets for the first-person walks, fetched by `tools/walk/fetch-assets.mjs` | [CC0](https://creativecommons.org/publicdomain/zero/1.0/), from [Poly Haven](https://polyhaven.com); each set's source page and authors are in `assets/walk/materials/manifest.json`. Reference photos used to check the walks are not kept here. |
 | `web/home/img/people/` | Watercolour portraits of the time map's viewpoints, made for this project by Madhav Baliga with ChatGPT image generation (2026-11-27) | © 2026 Madhav Baliga, all rights reserved; not covered by the Apache licence. Ask before reusing them. |
-| `web/fort-search/vendor/` | Leaflet | BSD-2-Clause, licence file alongside. |
+| `web/fort-search/vendor/` | MapLibre GL JS 5.9.0 | BSD-3-Clause, licence file alongside. The base map is OpenFreeMap's, credited on the map. |
 | npm dependencies (not committed) | three.js (inlined into built pages), MapLibre GL JS (inlined into `south-asia-detail.html`), esbuild | MIT, BSD-3-Clause, MIT. |
 
 Fonts are linked from Google Fonts (SIL Open Font Licence) and are not redistributed here.
