@@ -72,10 +72,12 @@ const ledgerPath = 'docs/fort-fidelity/ledger.csv';
 if (existsSync(ledgerPath)) {
   const lines = readFileSync(ledgerPath, 'utf8').split('\n'); const lh = Object.fromEntries(parseCsvLine(lines[0]).map((k, i) => [k, i]));
   const blank = () => ({ plan: 0, curated: 0, outline: 0, terrain: 0, none: 0 });
-  const world = blank(), byCountry = {}, wanted = []; let total = 0, excluded = 0;
+  const world = blank(), byCountry = {}, wanted = []; let total = 0, excluded = 0, authored = 0;
+  const gk = Object.keys(lh).find((k) => k.startsWith('genericness'));
   for (let i = 1; i < lines.length; i++) { if (!lines[i]) continue; const f = parseCsvLine(lines[i]);
     if (f[lh.status] === 'excluded') { excluded++; continue; }
     const c = evidenceClass(f[lh.tier_reached] || ''); total++; world[c]++;
+    if (gk && f[lh[gk]] === '1') authored++; // hand-built scenes (1 = authored)
     (byCountry[f[lh.country]] ||= blank())[c]++;
     // "T2 needs: ..." in a hand-written note is a named gap: the record that would move this site up a tier
     const note = f[lh.notes_or_branch] || '', m = /T2 needs:?\s*([^.]{12,170}?)(?:\.\s+docs\/|\.\s*$|\.\s|$)/.exec(note);
@@ -92,7 +94,7 @@ if (existsSync(ledgerPath)) {
   });
   const passes = existsSync('docs/research') ? readdirSync('docs/research').filter((f) => /-pass\.md$/.test(f)).length : 0;
   const plans = existsSync('data/plans') ? readdirSync('data/plans', { withFileTypes: true }).filter((d) => d.isDirectory()).length : 0;
-  const survey = { asOf: log[0]?.date || null, mapped: dated.length + und.lon.length, ledger: total, excluded, world, countries: countries.slice(0, 40), india: byCountry.India || blank(), passes, plans, wanted: wanted.slice(0, 60), log };
+  const survey = { asOf: log[0]?.date || null, mapped: dated.length + und.lon.length, ledger: total, excluded, authored, world, countries: countries.slice(0, 40), india: byCountry.India || blank(), passes, plans, wanted: wanted.slice(0, 60), log };
   writeFileSync(path.join(out, 'survey.json'), JSON.stringify(survey));
   console.log(`survey: ledger ${total}, plan ${world.plan}, curated ${world.curated}, outline ${world.outline}, terrain ${world.terrain}, none ${world.none}; ${passes} passes, ${plans} plan sets, ${wanted.length} named gaps, ${log.length} run notes`);
 }

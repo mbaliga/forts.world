@@ -1,0 +1,91 @@
+{
+  "basalt": {
+    "dir": "basalt",
+    "id": "rock_wall_08",
+    "size": 3,
+    "name": "Rock Wall 08",
+    "source": "https://polyhaven.com/a/rock_wall_08",
+    "licence": "CC0",
+    "authors": [
+      "Amal Kumar"
+    ]
+  },
+  "laterite": {
+    "dir": "laterite",
+    "id": "rock_wall_04",
+    "size": 3,
+    "name": "Rock Wall 04",
+    "source": "https://polyhaven.com/a/rock_wall_04",
+    "licence": "CC0",
+    "authors": [
+      "Dario Barresi",
+      "Charlotte Baglioni"
+    ]
+  },
+  "plaster": {
+    "dir": "plaster",
+    "id": "plaster_stone_wall_02",
+    "size": 4,
+    "name": "Plaster Stone Wall 02",
+    "source": "https://polyhaven.com/a/plaster_stone_wall_02",
+    "licence": "CC0",
+    "authors": [
+      "Charlotte Baglioni"
+    ]
+  },
+  "paving": {
+    "dir": "paving",
+    "id": "stone_pavers",
+    "size": 3,
+    "name": "Stone Pavers",
+    "source": "https://polyhaven.com/a/stone_pavers",
+    "licence": "CC0",
+    "authors": [
+      "Amal Kumar"
+    ]
+  },
+  "ground": {
+    "dir": "ground",
+    "id": "dry_ground_rocks",
+    "size": 4,
+    "name": "Dry Ground Rocks",
+    "source": "https://polyhaven.com/a/dry_ground_rocks",
+    "licence": "CC0",
+    "authors": [
+      "Rob Tuytel"
+    ]
+  },
+  "wood": {
+    "dir": "wood",
+    "id": "wood_planks_grey",
+    "size": 2,
+    "name": "Wood Planks Grey",
+    "source": "https://polyhaven.com/a/wood_planks_grey",
+    "licence": "CC0",
+    "authors": [
+      "Rob Tuytel"
+    ]
+  },
+  "tile": {
+    "dir": "tile",
+    "id": "clay_roof_tiles_02",
+    "size": 2,
+    "name": "Clay Roof Tiles 02",
+    "source": "https://polyhaven.com/a/clay_roof_tiles_02",
+    "licence": "CC0",
+    "authors": [
+      "Amal Kumar"
+    ]
+  },
+  "sandstone": {
+    "dir": "sandstone",
+    "id": "sandstone_blocks_05",
+    "size": 4,
+    "name": "Sandstone Blocks 05",
+    "source": "https://polyhaven.com/a/sandstone_blocks_05",
+    "licence": "CC0",
+    "authors": [
+      "Rob Tuytel"
+    ]
+  }
+}

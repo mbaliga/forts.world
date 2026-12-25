@@ -17,6 +17,9 @@ importers:
       three:
         specifier: 0.159.0
         version: 0.159.0
+      three-mesh-bvh:
+        specifier: 0.8.3
+        version: 0.8.3(three@0.159.0)
     devDependencies:
       topojson-client:
         specifier: 3.1.0
@@ -280,6 +283,11 @@ packages:
   supercluster@8.0.1:
     resolution: {integrity: sha512-IiOea5kJ9iqzD2t7QJq/cREyLHTtSmUT6gQsweojg9WH2sYJqZK9SswTu6jrscO6D1G5v5vYZ9ru/eq85lXeZQ==}
 
+  three-mesh-bvh@0.8.3:
+    resolution: {integrity: sha512-4G5lBaF+g2auKX3P0yqx+MJC6oVt6sB5k+CchS6Ob0qvH0YIhuUk1eYr7ktsIpY+albCqE80/FVQGV190PmiAg==}
+    peerDependencies:
+      three: '>= 0.159.0'
+
   three@0.159.0:
     resolution: {integrity: sha512-eCmhlLGbBgucuo4VEA9IO3Qpc7dh8Bd4VKzr7WfW4+8hMcIfoAVi1ev0pJYN9PTTsCslbcKgBwr2wNZ1EvLInA==}
 
@@ -510,6 +518,10 @@ snapshots:
   supercluster@8.0.1:
     dependencies:
       kdbush: 4.1.0
+
+  three-mesh-bvh@0.8.3(three@0.159.0):
+    dependencies:
+      three: 0.159.0
 
   three@0.159.0: {}
 

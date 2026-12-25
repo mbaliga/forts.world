@@ -1,0 +1,322 @@
+// First-person walk of one fort (prototype; the fort module is chosen at build time as 'walk-fort'). One self-contained page: geometry is built from the hand trace,
+// textures are painted procedurally, nothing is fetched. See docs/walk/README.md for the plan this belongs to.
+import * as THREE from 'three';
+import { loadScans, applySet } from './scans.js';
+import { Sky } from 'three/examples/jsm/objects/Sky.js';
+import { Water } from 'three/examples/jsm/objects/Water.js';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { HBAOPass } from 'three/examples/jsm/postprocessing/HBAOPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { MeshBVH } from 'three-mesh-bvh';
+import { buildFort, LABELS, META } from 'walk-fort';
+import { infoAt, inside, distToPoly, offset } from './kit.js';
+import { triplanar, SHARED } from './triplanar.js';
+import * as TX from './tex.js';
+import { Walker } from './player.js';
+import { makeGrass } from './grass.js';
+import { makePlants } from './plants.js';
+
+const $ = (id) => document.getElementById(id);
+const coarse = matchMedia('(pointer: coarse)').matches;
+const small = Math.min(screen.width, screen.height) < 700;
+const MOBILE = coarse || small;
+const Q = MOBILE
+  ? { pr: Math.min(devicePixelRatio, 1.5), tex: 512, shadow: 1024, water: 256, aa: false, ao: false }
+  : { pr: Math.min(devicePixelRatio, 2), tex: 1024, shadow: 2048, water: 512, aa: true, ao: true };
+if (/[?&]ao=0/.test(location.search)) Q.ao = false;
+const FIXED = /[?&]fixed=1/.test(location.search);           // no frame-rate adaptation (for screenshots)
+
+// ------------------------------------------------------------------ renderer and scene
+const canvas = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: Q.aa, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Q.pr); renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.55;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(MOBILE ? 70 : 68, innerWidth / innerHeight, 0.1, 4500);
+
+// ------------------------------------------------------------------ world
+const B = buildFort();
+const N = Q.tex;
+const sets = { basalt: TX.basaltAshlar(N), plaster: TX.limePlaster(N), paving: TX.paving(N), ground: TX.ground(N), wood: TX.wood(N >> 1), tile: TX.roofTiles(N >> 1), ...(META.materials || []).reduce((o, k) => (o[k] = TX[k](k === 'tilework' ? N >> 1 : N), o), {}) };
+SHARED.uMacro.value = TX.macro(256);
+const aniso = renderer.capabilities.getMaxAnisotropy();
+for (const s of Object.values(sets)) for (const t of [s.map, s.normalMap, s.roughMap]) t.anisotropy = Math.min(aniso, MOBILE ? 4 : 8);
+const M = {};
+const opts = { basalt: { color: 0xe0d8cc, env: 0.8, moss: 1 }, plaster: { color: 0xf1e9dc, moss: 0.7 }, paving: { color: 0xe4d6c2, env: 0.75, moss: 0.55 }, ground: { color: 0xe6dccb, macroScale: 0.02 }, wood: { tide: 0, color: 0xc7b39a }, tile: { tide: 0, color: 0xe8dcd0, env: 0.7 }, sandstone: { tide: 0, color: 0xf0e4d4, moss: 0.5 }, tilework: { tide: 0, env: 1.2, color: 0xffffff } };
+for (const k of Object.keys(sets)) { opts[k] ||= {}; M[k] = triplanar(sets[k], opts[k]); M[k + ':a'] = triplanar(sets[k], { ...opts[k], assumed: true }); }
+// photo-scanned materials replace the painted stand-ins once they arrive (see scans.js); the walk opens without them
+// where the scanned stone lives: ?assets= wins, then the base the build was given (the site puts it at /walk/materials)
+const ASSETS = new URLSearchParams(location.search).get('assets') || __WALK_ASSETS__;
+loadScans(ASSETS, renderer, Math.min(aniso, MOBILE ? 4 : 8)).then((scans) => {
+  for (const [k, set] of Object.entries(scans)) { if (!M[k]) continue; applySet(M[k], set); applySet(M[k + ':a'], set); }
+  window.__walk && (window.__walk.scans = Object.keys(scans));
+});
+M.iron = new THREE.MeshStandardMaterial({ color: 0x2b2b2a, roughness: 0.55, metalness: 0.8 }); M['iron:a'] = M.iron;
+M.hill = new THREE.MeshStandardMaterial({ color: 0x5d6b47, roughness: 1 }); M['hill:a'] = M.hill;
+
+// mainland hills: a low ring 1.3-2.6 km out to the north, east and south, open to the Arabian Sea in the west
+if (META.hills) {
+  const g = new THREE.CylinderGeometry(1, 1, 1, 160, 6, true); const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const a = Math.atan2(p.getZ(i), p.getX(i)), t = p.getY(i) + 0.5;     // t 0 bottom .. 1 top
+    const west = Math.max(0, Math.cos(a - META.hills.openTo)) ** 3;      // 1 towards the open sea
+    const r = 1500 + 600 * Math.sin(a * 3.1) * 0.5 + 400 * Math.sin(a * 7.3) ** 2 + 900 * west;
+    const hgt = (70 + 60 * Math.sin(a * 5.7) ** 2 + 35 * Math.sin(a * 13.1)) * (1 - west * 0.97);
+    const rr = r + (1 - t) * 380;
+    p.setXYZ(i, Math.cos(a) * rr, -4 + t * t * hgt, Math.sin(a) * rr);
+  }
+  g.computeVertexNormals();
+  B.add(g, 'hill', LABELS.backdrop, { collide: false });
+}
+for (const m of B.meshes(M)) { if (m.name.startsWith('hill')) { m.castShadow = false; m.receiveShadow = false; } scene.add(m); }
+
+const col = B.collider();
+col.geo.boundsTree = new MeshBVH(col.geo, { maxLeafTris: 8 });
+const colMesh = new THREE.Mesh(col.geo);
+
+// grass over the open ground of the island
+{
+  let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; for (const p of B.outline) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); z0 = Math.min(z0, p.y); z1 = Math.max(z1, p.y); }
+  const grass = makeGrass({
+    count: MOBILE ? 14000 : 42000, bounds: [x0, z0, x1, z1], collider: col.geo.boundsTree, wind: SHARED.uTime,
+    isGround: (hit) => hit.point.y > 1.3 && infoAt(col.table, Math.floor(hit.face.a / 3)) === LABELS.ground && inside(B.outline, hit.point.x, hit.point.z),
+  });
+  scene.add(grass);
+  // tufts in the joints of the wall-walk and bastion tops, as on the real ramparts
+  const labelAt = (hit) => infoAt(col.table, Math.floor(hit.face.a / 3));
+  if (B.walkY) scene.add(makeGrass({
+    count: MOBILE ? 1500 : 4500, bounds: [x0, z0, x1, z1], collider: col.geo.boundsTree, wind: SHARED.uTime, seed: 7, size: 0.75,
+    isGround: (hit) => { const l = labelAt(hit); return hit.point.y > B.walkY - 0.1 && hit.point.y < B.walkY + 0.3 && (l === LABELS.wall || (l && l.name && l.name.startsWith('Bastion'))); },
+  }));
+  const plants = makePlants({
+    bounds: [x0, z0, x1, z1], collider: col.geo.boundsTree, wind: SHARED.uTime, ...(() => { const pl = META.plants || { shrubs: 1600, trees: 45, palms: 0 }, k = MOBILE ? 0.33 : 1; return { shrubs: Math.round(pl.shrubs * k), trees: Math.round(pl.trees * k), palms: Math.round((pl.palms || 0) * k) }; })(),
+    isGround: (hit) => hit.point.y > 1.6 && labelAt(hit) === LABELS.ground && inside(B.outline, hit.point.x, hit.point.z),
+    nearWall: (x, z) => distToPoly(B.wallPath, x, z),
+  });
+  scene.add(plants);
+}
+
+// ------------------------------------------------------------------ sky, sun, sea
+const sky = new Sky(); sky.scale.setScalar(4000); scene.add(sky);
+const skyU = sky.material.uniforms;
+skyU.turbidity.value = 6; skyU.rayleigh.value = 1.4; skyU.mieCoefficient.value = 0.004; skyU.mieDirectionalG.value = 0.86;
+const envSky = new Sky(); envSky.scale.setScalar(1000); const envScene = new THREE.Scene(); envScene.add(envSky);
+const pmrem = new THREE.PMREMGenerator(renderer); let envRT = null;
+
+const sun = new THREE.DirectionalLight(0xffffff, 3); sun.castShadow = true;
+sun.shadow.mapSize.set(Q.shadow, Q.shadow);
+const SH = 46; Object.assign(sun.shadow.camera, { left: -SH, right: SH, top: SH, bottom: -SH, near: 1, far: 400 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04; scene.add(sun, sun.target);
+const hemi = new THREE.HemisphereLight(0xd2dcea, 0x6b5a45, 0.35); scene.add(hemi);
+scene.fog = new THREE.FogExp2(0xbcc8d2, 0.00028);
+
+const water = new Water(new THREE.PlaneGeometry(12000, 12000), {
+  textureWidth: Q.water, textureHeight: Q.water, waterNormals: TX.waterNormals(256),
+  sunDirection: new THREE.Vector3(), sunColor: 0xffffff, waterColor: 0x1d3a36, distortionScale: 2.6, fog: true,
+});
+water.rotation.x = -Math.PI / 2; water.position.y = 0; water.material.uniforms.size.value = 3.2; scene.add(water);
+water.visible = META.sea !== false;
+// surf: a band of broken foam where the sea meets the rock round the island, drifting and breathing with the swell
+if (META.sea !== false) {
+  let o = offset(B.outline, 6); if (inside(B.outline, o[0].x, o[0].y)) o = offset(B.outline, -6);
+  const n = B.outline.length, pos = [], uv = [], idx = [];
+  let acc = 0;
+  for (let i = 0; i <= n; i++) {
+    const a = B.outline[i % n], b = o[i % n];
+    if (i > 0) acc += a.distanceTo(B.outline[i - 1]);
+    pos.push(a.x - (b.x - a.x) * 0.15, 0.05, a.y - (b.y - a.y) * 0.15, b.x, 0.05, b.y); uv.push(acc / 6, 0, acc / 6, 1);
+    if (i < n) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+  const foam = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, fog: true,
+    uniforms: { ...THREE.UniformsLib.fog, uTime: SHARED.uTime, uMacro: SHARED.uMacro, uBright: { value: 1 } },
+    vertexShader: `varying vec2 vUv; varying vec3 vW; #include <fog_pars_vertex>
+      void main() { vUv = uv; vec4 mvPosition = modelViewMatrix * vec4(position, 1.0); vW = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * mvPosition; #include <fog_vertex> }`.replace('#include <fog_pars_vertex>', '\n#include <fog_pars_vertex>\n').replace('#include <fog_vertex>', '\n#include <fog_vertex>\n'),
+    fragmentShader: `uniform float uTime, uBright; uniform sampler2D uMacro; varying vec2 vUv; varying vec3 vW;
+      #include <fog_pars_fragment>
+      void main() {
+        float swell = 0.5 + 0.5 * sin(uTime * 0.7 + vUv.x * 0.9);
+        float edge = 1.0 - smoothstep(0.05, 0.35 + 0.35 * swell, vUv.y);
+        float n1 = texture2D(uMacro, vW.xz * 0.11 + vec2(uTime * 0.012, -uTime * 0.009)).r;
+        float n2 = texture2D(uMacro, vW.xz * 0.47 - vec2(uTime * 0.02, uTime * 0.017)).g;
+        float f = edge * smoothstep(0.42, 0.62, n1 * 0.6 + n2 * 0.5 + edge * 0.25);
+        gl_FragColor = vec4(vec3(0.86, 0.9, 0.9) * uBright, f * 0.8);
+        #include <fog_fragment>
+      }`,
+  });
+  scene.add(Object.assign(new THREE.Mesh(g, foam), { name: 'foam', userData: { mat: foam } }));
+  window.__foam = foam;
+}
+// the two fresh-water tanks: still, dark green
+const tankMat = new THREE.MeshStandardMaterial({ color: 0x1f3a2c, roughness: 0.06, metalness: 0.1 });
+for (const t of B.tanks) {
+  const s = new THREE.Shape(t.poly.map((p) => new THREE.Vector2(p.x, -p.y)));
+  const g = new THREE.ShapeGeometry(s); g.rotateX(-Math.PI / 2); g.translate(0, t.y, 0);
+  scene.add(new THREE.Mesh(g, tankMat));
+}
+
+// oil torches on posts (an assumption: placed where people would gather, not from a source)
+const torches = [], torchMat = new THREE.MeshStandardMaterial({ color: 0x2a1a0c, emissive: 0xff9a40, emissiveIntensity: 0 });
+{
+  const postMat = new THREE.MeshStandardMaterial({ color: 0x3a2c20, roughness: 0.9 });
+  const spots = B.torches;
+  const max = MOBILE ? 3 : spots.length;
+  spots.slice(0, max).forEach(([x, y, z], i) => {
+    const o = new THREE.Vector3(x, y, z);
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 2.2, 6), postMat); post.position.set(o.x, y + 1.1, o.z);
+    const flame = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 6), torchMat); flame.scale.y = 1.7; flame.position.set(o.x, y + 2.35, o.z);
+    const light = new THREE.PointLight(0xff8a3a, 0, 18, 1.7); light.position.set(o.x, y + 2.5, o.z);
+    scene.add(post, flame, light); torches.push({ light, flame, post, power: MOBILE ? 140 : 110, phase: i * 1.7 });
+  });
+}
+// night sky: stars and a moon in place of the daylight sky model
+const nightSky = new THREE.Group(); nightSky.visible = false; scene.add(nightSky);
+{
+  const n = 2600, pos = new Float32Array(n * 3), colr = new Float32Array(n * 3);
+  let r = 12345; const rnd = () => ((r = (r * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < n; i++) {
+    const z = 0.04 + 0.96 * rnd(), a = rnd() * Math.PI * 2, h = Math.sqrt(1 - z * z);
+    pos.set([Math.cos(a) * h * 3500, z * 3500, Math.sin(a) * h * 3500], i * 3);
+    const b = 0.35 + 0.65 * rnd() ** 3, w = rnd(); colr.set([b * (0.85 + 0.15 * w), b * 0.9, b * (1.05 - 0.15 * w)], i * 3);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(colr, 3));
+  nightSky.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 1.6, sizeAttenuation: false, vertexColors: true, fog: false, toneMapped: false })));
+  const moon = new THREE.Mesh(new THREE.CircleGeometry(38, 40), new THREE.MeshBasicMaterial({ color: 0xf3f0e6, fog: false, toneMapped: false }));
+  moon.name = 'moon'; nightSky.add(moon);
+}
+const nightBg = new THREE.Color(0x060a14);
+const LIGHTS = [
+  { name: 'Morning', az: 100, el: 13, exp: 0.5, sun: 3.0, col: 0xffe2bd, haze: 0xc9cfd3 },
+  { name: 'Midday', az: 175, el: 63, exp: 0.42, sun: 3.6, col: 0xfff6ea, haze: 0xbfcad3 },
+  { name: 'Evening', az: 258, el: 7, exp: 0.62, sun: 2.6, col: 0xffb877, haze: 0xd8bfa6 },
+  // moonlight: the sky model lit by a high, cold "sun" at very low exposure, with oil torches at the gate, courts and wall
+  { name: 'Night', az: 215, el: 34, exp: 0.14, sun: 1.6, col: 0x9fb6e6, haze: 0x0b1220, night: true },
+];
+let lightIx = 3; const sunDir = new THREE.Vector3();
+function setLight(i) {
+  lightIx = i; const L = LIGHTS[i], az = THREE.MathUtils.degToRad(L.az), el = THREE.MathUtils.degToRad(L.el);
+  sunDir.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)).normalize();
+  skyU.sunPosition.value.copy(sunDir); envSky.material.uniforms.sunPosition.value.copy(sunDir);
+  for (const k of ['turbidity', 'rayleigh', 'mieCoefficient', 'mieDirectionalG']) envSky.material.uniforms[k].value = skyU[k].value;
+  if (envRT) envRT.dispose();
+  envRT = pmrem.fromScene(envScene); scene.environment = envRT.texture;
+  sun.color.set(L.col); sun.intensity = L.sun; renderer.toneMappingExposure = L.exp;
+  scene.fog.color.set(L.haze); water.material.uniforms.sunDirection.value.copy(sunDir);
+  water.material.uniforms.sunColor.value.set(L.col);
+  hemi.intensity = L.night ? 0.5 : 0.45 + 0.25 * Math.sin(el);
+  sky.visible = !L.night; nightSky.visible = !!L.night; scene.background = L.night ? nightBg : null;
+  if (L.night) { const m = nightSky.getObjectByName('moon'); m.position.copy(sunDir).multiplyScalar(3300); m.lookAt(0, 0, 0); }
+  for (const t of torches) { t.light.intensity = L.night ? t.power : 0; t.post.visible = t.flame.visible = !!L.night; }
+  torchMat.emissiveIntensity = L.night ? 6 : 0;
+  window.__foam && (window.__foam.uniforms.uBright.value = L.night ? 0.16 : 1);
+  $('light').textContent = L.name;
+}
+
+// ------------------------------------------------------------------ the walker and places
+const walker = new Walker(camera, canvas, colMesh);
+const PLACES = B.places;
+function go(i) {
+  const p = PLACES[i]; walker.place(p.at[0], p.at[1] + 0.05, p.at[2], p.yaw);
+  // drop onto whatever is below the point, in case the spot is slightly off a floor
+  const ray = new THREE.Ray(new THREE.Vector3(p.at[0], p.at[1] + 1.6, p.at[2]), new THREE.Vector3(0, -1, 0));
+  const hit = col.geo.boundsTree.raycastFirst(ray, THREE.DoubleSide);
+  if (hit) walker.place(p.at[0], hit.point.y + 0.02, p.at[2], p.yaw);
+  $('places').hidden = true; flash(p.name);
+}
+walker.onFall = () => go(0);
+
+// ------------------------------------------------------------------ HUD
+let evidence = false, flashT = 0;
+function flash(t) { const f = $('flash'); f.textContent = t; f.classList.add('on'); flashT = 2.2; }
+function setEvidence(on) {
+  evidence = on; SHARED.uEvidence.value = on ? 1 : 0;
+  $('ev').classList.toggle('on', on); $('ev').setAttribute('aria-pressed', on); $('legend').hidden = !on; lastLook = null;
+}
+$('ev').onclick = () => setEvidence(!evidence);
+$('light').onclick = () => setLight((lightIx + 1) % LIGHTS.length);
+$('go').onclick = () => { $('places').hidden = !$('places').hidden; };
+const list = $('placelist');
+PLACES.forEach((p, i) => { const b = document.createElement('button'); b.textContent = p.name; b.onclick = () => go(i); list.appendChild(b); });
+$('help').onclick = () => { $('intro').hidden = false; walker.enabled = false; document.exitPointerLock?.(); };
+const runBtn = $('run');
+runBtn.onpointerdown = (e) => { e.stopPropagation(); walker.run = !walker.run; runBtn.classList.toggle('on', walker.run); };
+document.body.classList.toggle('touch', coarse);
+$('start').onclick = () => {
+  $('intro').hidden = true; walker.enabled = true;
+  if (!coarse && canvas.requestPointerLock) { try { const r = canvas.requestPointerLock(); r?.catch?.(() => {}); } catch { /* drag to look instead */ } }
+};
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'KeyV') setEvidence(!evidence);
+  if (e.code === 'KeyL') setLight((lightIx + 1) % LIGHTS.length);
+  if (e.code === 'KeyM') $('places').hidden = !$('places').hidden;
+  if (/^Digit[1-9]$/.test(e.code)) { const i = +e.code.slice(5) - 1; if (PLACES[i]) go(i); }
+});
+
+let lastLook = null, lookT = 0;
+const lookRay = new THREE.Ray(), fwd = new THREE.Vector3();
+function updateLook() {
+  camera.getWorldDirection(fwd); lookRay.set(camera.position, fwd);
+  const hit = col.geo.boundsTree.raycastFirst(lookRay, THREE.DoubleSide, 0, 60);
+  let info = hit ? infoAt(col.table, Math.floor(hit.face.a / 3)) : null;
+  if (info === LABELS.ground && !evidence) info = null;               // plain ground needs no caption
+  if (info === lastLook) return; lastLook = info;
+  const el = $('look');
+  if (!info) { el.hidden = true; return; }
+  el.hidden = false;
+  el.querySelector('b').textContent = info.name;
+  const tag = el.querySelector('i'); tag.textContent = info.ev === 'assumed' ? 'Assumed' : 'Mapped'; tag.className = info.ev === 'assumed' ? 'a' : 'd';
+  el.querySelector('span').textContent = info.basis; el.classList.toggle('full', evidence);
+}
+
+// ------------------------------------------------------------------ ambient occlusion (desktop): contact shadow in
+// corners, under arches and where walls meet the ground, which is most of what makes masonry read as real
+let composer = null;
+function makeComposer() {
+  const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+  composer = new EffectComposer(renderer, rt);
+  composer.addPass(new RenderPass(scene, camera));
+  const ao = new HBAOPass(scene, camera, innerWidth, innerHeight);
+  ao.updateHbaoMaterial({ radius: 1.6, distanceExponent: 1.4, bias: 0.02, samples: 16 });
+  ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 4, rings: 2, samples: 16 });
+  composer.addPass(ao); composer.addPass(new OutputPass());
+  composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(innerWidth, innerHeight);
+}
+if (Q.ao) makeComposer();
+
+// ------------------------------------------------------------------ loop, with resolution that follows the frame rate
+const clock = new THREE.Clock(); let pr = Q.pr, fpsAcc = 0, fpsN = 0, fpsT = 0;
+const snap = new THREE.Vector3();
+function frame() {
+  const dt = clock.getDelta();
+  walker.update(dt);
+  water.material.uniforms.time.value += dt * 0.55; SHARED.uTime.value += dt;
+  // shadow box follows the walker, snapped to its texels so edges do not crawl
+  const tex = (2 * SH) / Q.shadow;
+  snap.copy(camera.position); snap.x = Math.round(snap.x / tex) * tex; snap.z = Math.round(snap.z / tex) * tex; snap.y = Math.round(snap.y);
+  sun.target.position.copy(snap); sun.position.copy(snap).addScaledVector(sunDir, 200); sun.target.updateMatrixWorld();
+  renderer.shadowMap.needsUpdate = true;
+  if (LIGHTS[lightIx].night) { const tt = performance.now() / 1000; for (const t of torches) { const f = 0.85 + 0.1 * Math.sin(tt * 11 + t.phase) + 0.06 * Math.sin(tt * 23.7 + t.phase * 3); t.light.intensity = t.power * f; t.flame.scale.y = 1.7 * f; } }
+  if (composer) composer.render(dt); else renderer.render(scene, camera);
+  if ((lookT += dt) > 0.15) { lookT = 0; updateLook(); }
+  if (flashT > 0 && (flashT -= dt) <= 0) $('flash').classList.remove('on');
+  fpsAcc += dt; fpsN++;
+  if (!FIXED && (fpsT += dt) > 2.5) {
+    const fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; fpsT = 0;
+    if (fps < 30 && composer) { composer = null; }                       // drop occlusion first
+    else if (fps < 42 && pr > 0.7) { pr = Math.max(0.7, pr - 0.2); setPR(pr); }
+    else if (fps > 57 && pr < Q.pr) { pr = Math.min(Q.pr, pr + 0.1); setPR(pr); }
+  }
+  requestAnimationFrame(frame);
+}
+renderer.shadowMap.autoUpdate = false;
+function setPR(v) { renderer.setPixelRatio(v); if (composer) { composer.setPixelRatio(v); composer.setSize(innerWidth, innerHeight); } }
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer?.setSize(innerWidth, innerHeight); });
+
+setLight(lightIx); setEvidence(false); go(0); $('places').hidden = true; $('flash').classList.remove('on');
+$('loading').hidden = true; $('start').disabled = false;
+requestAnimationFrame(frame);
+window.__walk = { B, walker, go, setLight, setEvidence, PLACES, renderer, camera, M };
