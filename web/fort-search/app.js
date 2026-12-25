@@ -1,5 +1,5 @@
 // Fort Search: a static search box over the notable sites plus a MapLibre map (OpenFreeMap base) with lazy-loaded 5-degree marker tiles.
-// Data: data/search.json (notable), data/search-osm.json (named map-only markers, loaded on demand), data/tiles/*.json.
+// Data: data/search.json (best-known notable sites) then data/search-more.json (the rest), data/search-osm.json (named map-only markers, loaded on demand), data/tiles/*.json.
 (() => {
 'use strict';
 const KN = ['', 'Castle', 'Fort', 'Ruin', 'Fortification'];
@@ -14,7 +14,7 @@ try { const d = new Intl.DisplayNames(['en'], { type: 'region' }); regionName = 
 
 // ---- data (column arrays; map-only items are appended when asked for)
 const D = { id: [], name: [], native: [], cc: [], lat: [], lon: [], kind: [], sl: [], flags: [], admin: [], prog: [], status: [] };
-let nNotable = 0, TL = null;
+let nNotable = 0, TL = null; let moreP = Promise.resolve();
 const vocab = new Map();        // token -> number[] of item indexes
 let vocabSorted = [];
 const addIndex = (from, to) => {
@@ -176,7 +176,7 @@ $('#chips').addEventListener('click', async (e) => {
   const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
   if (b.dataset.k) { on ? st.kinds.add(+b.dataset.k) : st.kinds.delete(+b.dataset.k); }
   else if (b.dataset.f === 'prog') st.prog = on;
-  else if (b.dataset.f === 'osm') { st.osm = on; if (on && !st.mapOnlyLoaded) { st.mapOnlyLoaded = true; b.disabled = true; try { const O = await getJSON('data/search-osm.json'), s = D.id.length; for (let i = 0; i < O.n; i++) { D.id.push(O.id[i]); D.name.push(O.name[i]); D.native.push(''); D.cc.push(O.cc[i]); D.lat.push(O.lat[i]); D.lon.push(O.lon[i]); D.kind.push(O.kind[i]); D.sl.push(0); D.flags.push(FL.OSM); D.admin.push(''); D.prog.push(''); D.status.push(''); } addIndex(s, D.id.length); } catch (err) { console.error(err); } b.disabled = false; } }
+  else if (b.dataset.f === 'osm') { st.osm = on; if (on && !st.mapOnlyLoaded) { st.mapOnlyLoaded = true; b.disabled = true; try { await moreP; const O = await getJSON('data/search-osm.json'), s = D.id.length; for (let i = 0; i < O.n; i++) { D.id.push(O.id[i]); D.name.push(O.name[i]); D.native.push(''); D.cc.push(O.cc[i]); D.lat.push(O.lat[i]); D.lon.push(O.lon[i]); D.kind.push(O.kind[i]); D.sl.push(0); D.flags.push(FL.OSM); D.admin.push(''); D.prog.push(''); D.status.push(''); } addIndex(s, D.id.length); } catch (err) { console.error(err); } b.disabled = false; } }
   refresh(); draw();
 });
 
@@ -187,10 +187,15 @@ $('#chips').addEventListener('click', async (e) => {
     for (const k of Object.keys(D)) D[k] = S[k] || [];
     nNotable = S.n; TL = T;
     addIndex(0, nNotable);
+    // The rest of the notable sites come in a second file, after the first results are on screen.
+    if (S.more) moreP = getJSON('data/' + S.more).then((M) => {
+      const s0 = D.id.length; for (const k of Object.keys(D)) if (M[k]) D[k].push(...M[k]);
+      nNotable += M.n; addIndex(s0, D.id.length); if ($('#q').value.trim()) refresh(); draw();
+    }).catch((err) => console.error(err));
     const h = location.hash.slice(1).split('/').map(Number);
     if (h.length === 3 && h.every(Number.isFinite)) map.jumpTo({ center: [h[2], h[1]], zoom: h[0] - 1 });
     const q0 = new URLSearchParams(location.search).get('q'); if (q0) $('#q').value = q0;
-    $('#count').textContent = `${nNotable.toLocaleString()} notable sites`;
+    $('#count').textContent = `${(S.total || nNotable).toLocaleString()} notable sites`;
     refresh(); draw();
   } catch (err) { $('#count').textContent = 'Could not load data (' + err.message + ')'; console.error(err); }
 })();

@@ -1371,7 +1371,7 @@ document.getElementById('brand').addEventListener('click', goHome);
 function route() {
   const h = location.hash.slice(1), mv = document.getElementById('mapview'), m = /^map(?:-([a-z]+))?$/.exec(h);
   if (m) { mv.hidden = false; document.documentElement.style.overflow = 'hidden'; clearInterval(cycTimer);
-    if (SITES) { big.resize(); tl.resize(); const p = byId[m[1]];
+    if (SITES) { needUndated(); big.resize(); tl.resize(); const p = byId[m[1]];
       if (p && p !== TODAY) { if (big.focus !== p) look(p); } else if (!mapReady) { tl.set(1450); look(TODAY); for (const id of ['battuta', 'ming', 'pilot']) { big.on.push(id); auto.add(id); } syncUI(); big.request(); }
       mapReady = true; } }
   else { mv.hidden = true; document.documentElement.style.overflow = ''; if (playing) setPlaying(false); tip.hidden = true; pop.hidden = true; if (SITES) startCycle();
@@ -1383,13 +1383,16 @@ const redraw = () => { hero.pats = {}; big.pats = {}; hero.request(); big.reques
 new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { paintThemeButtons(); redraw(); });
 document.fonts?.ready.then(redraw);
+// Sites with no founding year (undated.json, about 4.8 MB) only show on the full time map, so fetch them when it opens.
+let undP = null;
+const needUndated = () => { if (!undP && SITES) undP = loadUndated().catch((e) => { undP = null; console.error(e); }); };
 async function loadUndated() {
   const u = await fetch(DATA + 'undated.json').then((r) => r.json()), n = u.lon.length;
   const U = { n, lon: new Float32Array(n), lat: new Float32Array(n), kind: Uint8Array.from(u.kind), elev: new Int16Array(n), name: u.name, cc: u.cc, links: u.links };
   for (let i = 0; i < n; i++) { U.lon[i] = u.lon[i] / 1000; U.lat[i] = u.lat[i] / 1000; U.elev[i] = Math.max(0, demAt(DEM.g30, U.lon[i], U.lat[i])); }
   addU(U); UND = U; big.layout(); big.request(); renderLayers();
 }
-load().then(() => { document.getElementById('loading').remove(); loadUndated().catch((e) => console.error(e)); hero.resize(); showHero(reduce ? 'mughal' : cycle[0]); startCycle(); onYear(tl.year, true); route(); })
+load().then(() => { document.getElementById('loading').remove(); hero.resize(); showHero(reduce ? 'mughal' : cycle[0]); startCycle(); onYear(tl.year, true); route(); })
   .catch((err) => { console.error(err); document.getElementById('loading').textContent = 'The map data could not be loaded. Reload the page to try again.'; });
 route();
 </script>
