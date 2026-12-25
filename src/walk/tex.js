@@ -135,6 +135,49 @@ export function basaltAshlar(N, seed = 11) {
   return { map: toTex(c, true), normalMap: normalsFrom(H, N, 7), roughMap: toTex(rough, false), size: 4 };
 }
 
+// Buff sandstone ashlar (Gwalior and much of north and central India), sooted and stained. Tile: 4 m.
+export function sandstone(N, seed = 91) {
+  const n = makeNoise(seed), L = coursed(N, 10, 0.1, 0.32, seed + 1), H = new Float32Array(N * N);
+  const c = paint(N, (x, y, i) => {
+    const u = x / N, v = y / N, b = L.id[i], dj = L.dj[i];
+    const joint = 1 - sm(0.0012, 0.004, dj);
+    const tint = hash(b * 7 + 3), grain = fbm(n, u, v, 48, 4), big = fbm(n, u, v, 4, 3), mid = fbm(n, u + 0.37, v, 12, 4);
+    let s = 0.5 + 0.08 * tint + 0.03 * grain + 0.04 * mid;
+    const soot = sm(-0.1, 0.7, mid + 0.3 * big) * 0.16 + sm(0.2, 0.6, fbm(n, u * 3, v * 0.25, 6, 3)) * 0.08;   // dark weathering and rain streaks
+    let rr = s * 1.08 - soot, gg = s * 0.9 - soot * 0.95, bb = s * 0.66 - soot * 0.85;
+    const edge = 1 - sm(0.004, 0.02, dj); rr -= edge * 0.05; gg -= edge * 0.05; bb -= edge * 0.04;
+    const m = 0.42 + 0.05 * grain;
+    rr = rr * (1 - joint) + m * joint; gg = gg * (1 - joint) + m * 0.94 * joint; bb = bb * (1 - joint) + m * 0.82 * joint;
+    H[i] = (1 - joint) * (0.6 + 0.2 * big + 0.1 * mid + 0.08 * grain);
+    return [Math.max(0, rr) * 255, Math.max(0, gg) * 255, Math.max(0, bb) * 255];
+  });
+  const rough = paint(N, (x, y, i) => { const v = (0.78 + 0.18 * (1 - H[i])) * 255; return [v, v, v]; });
+  return { map: toTex(c, true), normalMap: normalsFrom(H, N, 6), roughMap: toTex(rough, false), size: 4 };
+}
+
+// Glazed tile panels as on Man Mandir's walls: turquoise ground, yellow and green bands, a running motif. Tile: 1.6 m.
+export function tilework(N, seed = 97) {
+  const n = makeNoise(seed), H = new Float32Array(N * N), cells = 8;
+  const c = paint(N, (x, y, i) => {
+    const u = x / N, v = y / N, cu = u * cells, cv = v * cells, fu = cu - Math.floor(cu), fv = cv - Math.floor(cv);
+    const grout = Math.max(1 - sm(0.0, 0.05, fu) * sm(0.0, 0.05, 1 - fu), 1 - sm(0.0, 0.05, fv) * sm(0.0, 0.05, 1 - fv));
+    const band = Math.floor(cv) % 4;
+    let col;
+    if (band === 0) col = [0.86, 0.68, 0.18];                                   // yellow
+    else if (band === 2) col = [0.22, 0.48, 0.28];                              // green
+    else {
+      const dx = fu - 0.5, dy = fv - 0.5, motif = sm(0.18, 0.12, Math.abs(Math.abs(dx) + Math.abs(dy) - 0.25));   // a lozenge on turquoise
+      col = [0.12 + 0.75 * motif, 0.52 + 0.2 * motif, 0.62 - 0.4 * motif];
+    }
+    const wear = sm(0.2, 0.7, fbm(n, u, v, 6, 4)) * 0.35 + 0.08 * fbm(n, u, v, 60, 2);
+    const k = 1 - wear * 0.6;
+    H[i] = 1 - grout;
+    return [(col[0] * k * (1 - grout) + 0.5 * grout) * 255, (col[1] * k * (1 - grout) + 0.47 * grout) * 255, (col[2] * k * (1 - grout) + 0.4 * grout) * 255];
+  });
+  const rough = paint(N, (x, y, i) => { const v = (0.25 + 0.6 * (1 - H[i])) * 255; return [v, v, v]; });
+  return { map: toTex(c, true), normalMap: normalsFrom(H, N, 3), roughMap: toTex(rough, false), size: 1.6 };
+}
+
 // Laterite / trap rubble with lime render worn away (palace and buildings). Tile: 3 m.
 export function limePlaster(N, seed = 21) {
   const n = makeNoise(seed), H = new Float32Array(N * N);

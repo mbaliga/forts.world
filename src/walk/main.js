@@ -40,13 +40,13 @@ const camera = new THREE.PerspectiveCamera(MOBILE ? 70 : 68, innerWidth / innerH
 // ------------------------------------------------------------------ world
 const B = buildFort();
 const N = Q.tex;
-const sets = { basalt: TX.basaltAshlar(N), plaster: TX.limePlaster(N), paving: TX.paving(N), ground: TX.ground(N), wood: TX.wood(N >> 1), tile: TX.roofTiles(N >> 1) };
+const sets = { basalt: TX.basaltAshlar(N), plaster: TX.limePlaster(N), paving: TX.paving(N), ground: TX.ground(N), wood: TX.wood(N >> 1), tile: TX.roofTiles(N >> 1), ...(META.materials || []).reduce((o, k) => (o[k] = TX[k](k === 'tilework' ? N >> 1 : N), o), {}) };
 SHARED.uMacro.value = TX.macro(256);
 const aniso = renderer.capabilities.getMaxAnisotropy();
 for (const s of Object.values(sets)) for (const t of [s.map, s.normalMap, s.roughMap]) t.anisotropy = Math.min(aniso, MOBILE ? 4 : 8);
 const M = {};
-const opts = { basalt: { color: 0xe0d8cc, env: 0.8, moss: 1 }, plaster: { color: 0xf1e9dc, moss: 0.7 }, paving: { color: 0xe4d6c2, env: 0.75, moss: 0.55 }, ground: { color: 0xe6dccb, macroScale: 0.02 }, wood: { tide: 0, color: 0xc7b39a }, tile: { tide: 0, color: 0xe8dcd0, env: 0.7 } };
-for (const k of Object.keys(sets)) { M[k] = triplanar(sets[k], opts[k]); M[k + ':a'] = triplanar(sets[k], { ...opts[k], assumed: true }); }
+const opts = { basalt: { color: 0xe0d8cc, env: 0.8, moss: 1 }, plaster: { color: 0xf1e9dc, moss: 0.7 }, paving: { color: 0xe4d6c2, env: 0.75, moss: 0.55 }, ground: { color: 0xe6dccb, macroScale: 0.02 }, wood: { tide: 0, color: 0xc7b39a }, tile: { tide: 0, color: 0xe8dcd0, env: 0.7 }, sandstone: { tide: 0, color: 0xf0e4d4, moss: 0.5 }, tilework: { tide: 0, env: 1.2, color: 0xffffff } };
+for (const k of Object.keys(sets)) { opts[k] ||= {}; M[k] = triplanar(sets[k], opts[k]); M[k + ':a'] = triplanar(sets[k], { ...opts[k], assumed: true }); }
 // photo-scanned materials replace the painted stand-ins once they arrive (see scans.js); the walk opens without them
 const ASSETS = new URLSearchParams(location.search).get('assets') || '.';
 loadScans(ASSETS, renderer, Math.min(aniso, MOBILE ? 4 : 8)).then((scans) => {
@@ -57,7 +57,7 @@ M.iron = new THREE.MeshStandardMaterial({ color: 0x2b2b2a, roughness: 0.55, meta
 M.hill = new THREE.MeshStandardMaterial({ color: 0x5d6b47, roughness: 1 }); M['hill:a'] = M.hill;
 
 // mainland hills: a low ring 1.3-2.6 km out to the north, east and south, open to the Arabian Sea in the west
-{
+if (META.hills) {
   const g = new THREE.CylinderGeometry(1, 1, 1, 160, 6, true); const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
     const a = Math.atan2(p.getZ(i), p.getX(i)), t = p.getY(i) + 0.5;     // t 0 bottom .. 1 top
@@ -86,7 +86,7 @@ const colMesh = new THREE.Mesh(col.geo);
   scene.add(grass);
   // tufts in the joints of the wall-walk and bastion tops, as on the real ramparts
   const labelAt = (hit) => infoAt(col.table, Math.floor(hit.face.a / 3));
-  scene.add(makeGrass({
+  if (B.walkY) scene.add(makeGrass({
     count: MOBILE ? 1500 : 4500, bounds: [x0, z0, x1, z1], collider: col.geo.boundsTree, wind: SHARED.uTime, seed: 7, size: 0.75,
     isGround: (hit) => { const l = labelAt(hit); return hit.point.y > B.walkY - 0.1 && hit.point.y < B.walkY + 0.3 && (l === LABELS.wall || (l && l.name && l.name.startsWith('Bastion'))); },
   }));
@@ -117,8 +117,9 @@ const water = new Water(new THREE.PlaneGeometry(12000, 12000), {
   sunDirection: new THREE.Vector3(), sunColor: 0xffffff, waterColor: 0x1d3a36, distortionScale: 2.6, fog: true,
 });
 water.rotation.x = -Math.PI / 2; water.position.y = 0; water.material.uniforms.size.value = 3.2; scene.add(water);
+water.visible = META.sea !== false;
 // surf: a band of broken foam where the sea meets the rock round the island, drifting and breathing with the swell
-{
+if (META.sea !== false) {
   let o = offset(B.outline, 6); if (inside(B.outline, o[0].x, o[0].y)) o = offset(B.outline, -6);
   const n = B.outline.length, pos = [], uv = [], idx = [];
   let acc = 0;
