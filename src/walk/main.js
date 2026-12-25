@@ -14,6 +14,7 @@ import { infoAt, inside, distToPoly, offset } from './kit.js';
 import { triplanar, SHARED } from './triplanar.js';
 import * as TX from './tex.js';
 import { Walker } from './player.js';
+import { Eagle } from './eagle.js';
 import { makeGrass } from './grass.js';
 import { makePlants } from './plants.js';
 
@@ -33,7 +34,7 @@ const canvas = $('c');
 function noWebGL() {
   const l = document.getElementById('loading');
   if (l) l.innerHTML = 'This browser can\u2019t show 3D here (WebGL is off or not supported). Try an up-to-date Chrome, Edge, Firefox or Safari, or turn on hardware acceleration. <a href="/#walk">Back to forts.world</a>';
-  const b = document.getElementById('start'); if (b) b.hidden = true;
+  for (const id of ['start', 'startfly']) { const b = document.getElementById(id); if (b) b.hidden = true; }
 }
 let renderer;
 try {
@@ -46,6 +47,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(MOBILE ? 70 : 68, innerWidth / innerHeight, 0.1, 4500);
+const FOV = camera.fov;
 
 // ------------------------------------------------------------------ world
 const B = buildFort();
@@ -55,17 +57,24 @@ SHARED.uMacro.value = TX.macro(256);
 const aniso = renderer.capabilities.getMaxAnisotropy();
 for (const s of Object.values(sets)) for (const t of [s.map, s.normalMap, s.roughMap]) t.anisotropy = Math.min(aniso, MOBILE ? 4 : 8);
 const M = {};
-const opts = { basalt: { color: 0xe0d8cc, env: 0.8, moss: 1 }, plaster: { color: 0xf1e9dc, moss: 0.7 }, paving: { color: 0xe4d6c2, env: 0.75, moss: 0.55 }, ground: { color: 0xe6dccb, macroScale: 0.02 }, wood: { tide: 0, color: 0xc7b39a }, tile: { tide: 0, color: 0xe8dcd0, env: 0.7 }, sandstone: { tide: 0, color: 0xf0e4d4, moss: 0.5 }, tilework: { tide: 0, env: 1.2, color: 0xffffff } };
+const opts = { basalt: { color: 0xe0d8cc, env: 0.8, moss: 1 }, plaster: { color: 0xf1e9dc, moss: 0.7 }, paving: { color: 0xe4d6c2, env: 0.75, moss: 0.55 }, ground: { color: 0xe6dccb, macroScale: 0.02, detile: 1 }, wood: { tide: 0, color: 0xc7b39a }, tile: { tide: 0, color: 0xe8dcd0, env: 0.7 }, sandstone: { tide: 0, color: 0xf0e4d4, moss: 0.5 }, tilework: { tide: 0, env: 1.2, color: 0xffffff } };
 for (const k of Object.keys(sets)) { opts[k] ||= {}; M[k] = triplanar(sets[k], opts[k]); M[k + ':a'] = triplanar(sets[k], { ...opts[k], assumed: true }); }
 // photo-scanned materials replace the painted stand-ins once they arrive (see scans.js); the walk opens without them
 // where the scanned stone lives: ?assets= wins, then the base the build was given (the site puts it at /walk/materials)
 const ASSETS = new URLSearchParams(location.search).get('assets') || __WALK_ASSETS__;
 loadScans(ASSETS, renderer, Math.min(aniso, MOBILE ? 4 : 8)).then((scans) => {
-  for (const [k, set] of Object.entries(scans)) { if (!M[k]) continue; applySet(M[k], set); applySet(M[k + ':a'], set); }
+  // a fort can borrow another scan for one of its materials (Sindhudurg's walls are rubble, not coursed blocks) and
+  // warm or cool a scan toward the stone in photos of the fort (Gwalior's sandstone is honey-buff, not grey)
+  const use = META.scans || {}, tint = META.scanTint || {};
+  for (const k of Object.keys(M)) {
+    if (k.endsWith(':a')) continue;
+    const set = scans[use[k] || k]; if (!set) continue;
+    for (const mm of [M[k], M[k + ':a']]) { applySet(mm, set); if (tint[k]) mm.color.set(tint[k]); }
+  }
   window.__walk && (window.__walk.scans = Object.keys(scans));
 });
 M.iron = new THREE.MeshStandardMaterial({ color: 0x2b2b2a, roughness: 0.55, metalness: 0.8 }); M['iron:a'] = M.iron;
-M.hill = new THREE.MeshStandardMaterial({ color: 0x5d6b47, roughness: 1 }); M['hill:a'] = M.hill;
+M.hill = new THREE.MeshStandardMaterial({ color: 0x4f5d3c, roughness: 1, side: THREE.DoubleSide });   // seen from inside the ring M['hill:a'] = M.hill;
 
 // mainland hills: a low ring 1.3-2.6 km out to the north, east and south, open to the Arabian Sea in the west
 if (META.hills) {
@@ -107,6 +116,14 @@ const colMesh = new THREE.Mesh(col.geo);
     nearWall: (x, z) => distToPoly(B.wallPath, x, z),
   });
   scene.add(plants);
+  // on a hill fort the slopes and the land round the walls are in view too, above all from the air: scrub and trees there
+  if (B.terrainBounds) {
+    const k = MOBILE ? 0.3 : 1;
+    scene.add(makePlants({
+      bounds: B.terrainBounds, collider: col.geo.boundsTree, wind: SHARED.uTime, shrubs: Math.round(12000 * k), trees: Math.round(1200 * k), palms: 0,
+      isGround: (hit) => labelAt(hit) === LABELS.ground && !inside(B.outline, hit.point.x, hit.point.z), nearWall: () => 30,
+    }));
+  }
 }
 
 // ------------------------------------------------------------------ sky, sun, sea
@@ -116,6 +133,7 @@ skyU.turbidity.value = 6; skyU.rayleigh.value = 1.4; skyU.mieCoefficient.value =
 const envSky = new Sky(); envSky.scale.setScalar(1000); const envScene = new THREE.Scene(); envScene.add(envSky);
 const pmrem = new THREE.PMREMGenerator(renderer); let envRT = null;
 
+scene.add(camera);                                                    // the eagle's wings hang from the camera
 const sun = new THREE.DirectionalLight(0xffffff, 3); sun.castShadow = true;
 sun.shadow.mapSize.set(Q.shadow, Q.shadow);
 const SH = 46; Object.assign(sun.shadow.camera, { left: -SH, right: SH, top: SH, bottom: -SH, near: 1, far: 400 });
@@ -230,6 +248,8 @@ function setLight(i) {
 const walker = new Walker(camera, canvas, colMesh);
 const PLACES = B.places;
 function go(i) {
+  if (mode === 'fly') { eagle.enabled = false; eagle.stop(); mode = 'walk'; document.body.classList.remove('flying'); $('fly').textContent = 'Fly'; $('fly').classList.remove('on'); $('speed').hidden = true; wind.stop(); camera.fov = FOV; camera.updateProjectionMatrix(); walker.enabled = !$('intro').hidden ? false : true; }
+  landing = null;
   const p = PLACES[i]; walker.place(p.at[0], p.at[1] + 0.05, p.at[2], p.yaw);
   // drop onto whatever is below the point, in case the spot is slightly off a floor
   const ray = new THREE.Ray(new THREE.Vector3(p.at[0], p.at[1] + 1.6, p.at[2]), new THREE.Vector3(0, -1, 0));
@@ -238,6 +258,79 @@ function go(i) {
   $('places').hidden = true; flash(p.name);
 }
 walker.onFall = () => go(0);
+
+// ------------------------------------------------------------------ the eagle: fly instead of walking, land anywhere
+let cx = 0, cz = 0; for (const p of B.outline) { cx += p.x; cz += p.y; } cx /= B.outline.length; cz /= B.outline.length;
+const eagle = new Eagle(camera, canvas, colMesh, { floorY: META.sea === false ? 0.4 : 0.9, centre: new THREE.Vector3(cx, 0, cz), radius: META.sea === false ? 3200 : 2400 });
+let mode = 'walk', landing = null;
+const calmBox = $('calm'), windBox = $('wind');
+calmBox.checked = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const setCalm = () => { eagle.reduced = calmBox.checked; }; calmBox.onchange = setCalm; setCalm();
+function fly(scenic) {
+  if (mode === 'fly') return;
+  landing = null; walker.enabled = false;
+  const e = new THREE.Vector3();
+  if (scenic) {
+    // a first sight of the whole fort: well out and high, gliding in toward it
+    // each fort names where the first sight is from (META.fly): a place to look at and how far back and up to start
+    const F = META.fly || {}, tp = F.place ? PLACES.find((p) => p.name === F.place) : null;
+    const tx = tp ? tp.at[0] : cx, tz = tp ? tp.at[2] : cz, ty = tp ? tp.at[1] : (B.walkY || 10);
+    const yaw = F.yaw ?? (tp ? tp.yaw : Math.atan2(PLACES[0].at[0] - cx, PLACES[0].at[2] - cz));
+    const back = F.back ?? 400, fx = -Math.sin(yaw), fz = -Math.cos(yaw);
+    e.set(tx - fx * back, ty + (F.up ?? 90), tz - fz * back);
+    const gr = col.geo.boundsTree.raycastFirst(new THREE.Ray(new THREE.Vector3(e.x, 2000, e.z), new THREE.Vector3(0, -1, 0)), THREE.DoubleSide);
+    if (gr) e.y = Math.max(e.y, gr.point.y + 50);
+    eagle.start(e, yaw, -Math.atan2(e.y - ty, back) * 0.8, 19);
+  } else {
+    e.copy(walker.pos); e.y += 2.2;
+    eagle.start(e, walker.yaw, 0.32, 15); eagle.flapT = 1.4;                 // a few strong beats to get off the ground
+  }
+  eagle.enabled = true; mode = 'fly'; document.body.classList.add('flying'); $('fly').textContent = 'Land'; $('fly').classList.add('on');
+  $('speed').hidden = false; wind.start();
+  if (!coarse && canvas.requestPointerLock && !document.pointerLockElement) { try { const r = canvas.requestPointerLock(); r?.catch?.(() => {}); } catch { /* drag */ } }
+}
+function land() {
+  if (mode !== 'fly') return false;
+  const hit = eagle.below(3000);
+  if (!hit || hit.face.normal.y < 0.5) { flash(hit ? 'Too steep to land here' : 'Fly over the fort to land'); return false; }
+  const yaw = eagle.yaw;
+  walker.place(hit.point.x, hit.point.y + 0.02, hit.point.z, yaw);
+  eagle.enabled = false; eagle.stop(); mode = 'walk'; document.body.classList.remove('flying');
+  $('fly').textContent = 'Fly'; $('fly').classList.remove('on'); $('speed').hidden = true; wind.stop();
+  camera.fov = FOV; camera.updateProjectionMatrix(); scene.fog.density = 0.00028;
+  // a short glide down to the feet, unless motion is reduced
+  if (!eagle.reduced) landing = { t: 0, from: camera.position.clone(), q: camera.quaternion.clone() };
+  else walker.enabled = true;
+  return true;
+}
+$('fly').onclick = () => (mode === 'fly' ? land() : fly(false));
+const flapBtn = $('flap');
+flapBtn.onpointerdown = (e) => { e.stopPropagation(); eagle.flapHeld = true; flapBtn.classList.add('on'); };
+for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) flapBtn.addEventListener(ev, () => { eagle.flapHeld = false; flapBtn.classList.remove('on'); });
+
+// wind: filtered noise that rises with speed (Web Audio, started by a tap, never before)
+const wind = (() => {
+  let ctx = null, gain = null, filt = null;
+  return {
+    start() {
+      if (!windBox.checked) return;
+      try {
+        if (!ctx) {
+          ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const n = ctx.sampleRate * 2, buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0); let last = 0;
+          for (let i = 0; i < n; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
+          const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+          filt = ctx.createBiquadFilter(); filt.type = 'bandpass'; filt.Q.value = 0.7; filt.frequency.value = 500;
+          gain = ctx.createGain(); gain.gain.value = 0; src.connect(filt).connect(gain).connect(ctx.destination); src.start();
+        }
+        ctx.resume?.();
+      } catch { ctx = null; }
+    },
+    set(v) { if (!ctx || !gain) return; const k = windBox.checked && !document.hidden ? Math.min(1, (v / 40) ** 2) : 0; gain.gain.setTargetAtTime(0.02 + 0.3 * k, ctx.currentTime, 0.2); filt.frequency.setTargetAtTime(300 + 1400 * k, ctx.currentTime, 0.3); },
+    stop() { if (gain && ctx) gain.gain.setTargetAtTime(0, ctx.currentTime, 0.3); },
+  };
+})();
+windBox.onchange = () => { if (!windBox.checked) wind.stop(); else if (mode === 'fly') wind.start(); };
 
 // ------------------------------------------------------------------ HUD
 let evidence = false, flashT = 0;
@@ -251,26 +344,30 @@ $('light').onclick = () => setLight((lightIx + 1) % LIGHTS.length);
 $('go').onclick = () => { $('places').hidden = !$('places').hidden; };
 const list = $('placelist');
 PLACES.forEach((p, i) => { const b = document.createElement('button'); b.textContent = p.name; b.onclick = () => go(i); list.appendChild(b); });
-$('help').onclick = () => { $('intro').hidden = false; walker.enabled = false; document.exitPointerLock?.(); };
+$('help').onclick = () => { $('intro').hidden = false; walker.enabled = false; eagle.enabled = false; document.exitPointerLock?.(); };
 const runBtn = $('run');
 runBtn.onpointerdown = (e) => { e.stopPropagation(); walker.run = !walker.run; runBtn.classList.toggle('on', walker.run); };
 document.body.classList.toggle('touch', coarse);
+$('startfly').onclick = () => { $('intro').hidden = true; if (mode === 'fly') { eagle.enabled = true; wind.start(); } else fly(true); };
 $('start').onclick = () => {
-  $('intro').hidden = true; walker.enabled = true;
+  $('intro').hidden = true;
+  if (mode === 'fly') { eagle.enabled = true; wind.start(); return; }
+  walker.enabled = true;
   if (!coarse && canvas.requestPointerLock) { try { const r = canvas.requestPointerLock(); r?.catch?.(() => {}); } catch { /* drag to look instead */ } }
 };
 document.addEventListener('keydown', (e) => {
   if (e.code === 'KeyV') setEvidence(!evidence);
   if (e.code === 'KeyL') setLight((lightIx + 1) % LIGHTS.length);
   if (e.code === 'KeyM') $('places').hidden = !$('places').hidden;
+  if (e.code === 'KeyF' && $('intro').hidden) { if (mode === 'fly') land(); else fly(false); }
   if (/^Digit[1-9]$/.test(e.code)) { const i = +e.code.slice(5) - 1; if (PLACES[i]) go(i); }
 });
 
-let lastLook = null, lookT = 0;
+let lastLook = null, lookT = 0, spdT = 0;
 const lookRay = new THREE.Ray(), fwd = new THREE.Vector3();
 function updateLook() {
   camera.getWorldDirection(fwd); lookRay.set(camera.position, fwd);
-  const hit = col.geo.boundsTree.raycastFirst(lookRay, THREE.DoubleSide, 0, 60);
+  const hit = col.geo.boundsTree.raycastFirst(lookRay, THREE.DoubleSide, 0, mode === 'fly' ? 600 : 60);
   let info = hit ? infoAt(col.table, Math.floor(hit.face.a / 3)) : null;
   if (info === LABELS.ground && !evidence) info = null;               // plain ground needs no caption
   if (info === lastLook) return; lastLook = info;
@@ -302,11 +399,26 @@ const clock = new THREE.Clock(); let pr = Q.pr, fpsAcc = 0, fpsN = 0, fpsT = 0;
 const snap = new THREE.Vector3();
 function frame() {
   const dt = clock.getDelta();
-  walker.update(dt);
+  if (mode === 'fly') {
+    eagle.update(dt); wind.set(eagle.v);
+    scene.fog.density = 0.00028 + 0.00024 * THREE.MathUtils.smoothstep(eagle.pos.y, 15, 160);   // aerial haze softens the far sea and plain
+    if ((spdT += dt) > 0.25) { spdT = 0; const g = eagle.below(2000); $('speed').textContent = `${Math.round(eagle.v * 3.6)} km/h · ${g ? Math.round(eagle.pos.y - g.point.y) + ' m up' : 'over the ' + (META.sea === false ? 'plain' : 'sea')}`; }
+  } else {
+    walker.update(dt);
+    if (landing) {                                    // ease from the eagle's last view down to the walker's eyes
+      landing.t += dt / 0.9; const t = Math.min(1, landing.t), s = t * t * (3 - 2 * t);
+      const eye = camera.position.clone(), q = camera.quaternion.clone();
+      camera.position.lerpVectors(landing.from, eye, s); camera.quaternion.copy(landing.q).slerp(q, s);
+      if (t >= 1) { landing = null; walker.enabled = $('intro').hidden; }
+    }
+  }
   water.material.uniforms.time.value += dt * 0.55; SHARED.uTime.value += dt;
   // shadow box follows the walker, snapped to its texels so edges do not crawl
-  const tex = (2 * SH) / Q.shadow;
-  snap.copy(camera.position); snap.x = Math.round(snap.x / tex) * tex; snap.z = Math.round(snap.z / tex) * tex; snap.y = Math.round(snap.y);
+  const sh = mode === 'fly' ? 170 : SH;
+  if (sun.shadow.camera.right !== sh) { Object.assign(sun.shadow.camera, { left: -sh, right: sh, top: sh, bottom: -sh }); sun.shadow.camera.updateProjectionMatrix(); }
+  const tex = (2 * sh) / Q.shadow;
+  snap.copy(camera.position);
+  if (mode === 'fly') { camera.getWorldDirection(fwd); snap.addScaledVector(fwd, Math.min(220, Math.max(0, camera.position.y) * 0.9)); snap.y = B.walkY || 10; } snap.x = Math.round(snap.x / tex) * tex; snap.z = Math.round(snap.z / tex) * tex; snap.y = Math.round(snap.y);
   sun.target.position.copy(snap); sun.position.copy(snap).addScaledVector(sunDir, 200); sun.target.updateMatrixWorld();
   renderer.shadowMap.needsUpdate = true;
   if (LIGHTS[lightIx].night) { const tt = performance.now() / 1000; for (const t of torches) { const f = 0.85 + 0.1 * Math.sin(tt * 11 + t.phase) + 0.06 * Math.sin(tt * 23.7 + t.phase * 3); t.light.intensity = t.power * f; t.flame.scale.y = 1.7 * f; } }
@@ -327,6 +439,6 @@ function setPR(v) { renderer.setPixelRatio(v); if (composer) { composer.setPixel
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer?.setSize(innerWidth, innerHeight); });
 
 setLight(lightIx); setEvidence(false); go(0); $('places').hidden = true; $('flash').classList.remove('on');
-$('loading').hidden = true; $('start').disabled = false;
+$('loading').hidden = true; $('start').disabled = false; $('startfly').disabled = false;
 requestAnimationFrame(frame);
-window.__walk = { B, walker, go, setLight, setEvidence, PLACES, renderer, camera, M };
+window.__walk = { B, walker, eagle, go, fly, land, mode: () => mode, setLight, setEvidence, PLACES, renderer, camera, M };

@@ -64,6 +64,19 @@ button { font: inherit; color: inherit; }
 #run { display: none; position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: calc(max(22px, env(safe-area-inset-bottom)) + 64px); z-index: 5; width: 62px; height: 62px; border-radius: 50%; font-size: 13px; font-weight: 600; }
 #run.on { background: rgba(242,160,61,.92); color: #1a1208; }
 body.touch #run { display: block; }
+#flap { display: none; position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: calc(max(22px, env(safe-area-inset-bottom)) + 64px); z-index: 5; width: 72px; height: 72px; border-radius: 50%; font-size: 13px; font-weight: 600; touch-action: none; }
+#flap.on { background: rgba(242,160,61,.92); color: #1a1208; }
+body.flying.touch #flap { display: block; } body.flying #run { display: none !important; }
+#fly.on { background: rgba(242,160,61,.92); color: #1a1208; }
+body.flying #dot { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; background: none; border: 1.5px solid rgba(255,255,255,.8); }
+#speed { position: fixed; left: max(14px, env(safe-area-inset-left)); bottom: calc(max(22px, env(safe-area-inset-bottom)) + 4px); z-index: 4; border-radius: 10px; padding: 5px 10px; font-size: 12.5px; font-variant-numeric: tabular-nums; pointer-events: none; }
+body.touch #speed { left: 50%; transform: translateX(-50%); bottom: auto; top: calc(max(12px, env(safe-area-inset-top)) + 86px); }
+#intro .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#intro .two button { margin-top: 6px; width: 100%; padding: 13px; border: 0; border-radius: 12px; font-weight: 600; font-size: 16px; cursor: pointer; }
+#startfly { background: rgba(255,255,255,.14); color: inherit; border: 1px solid var(--line) !important; }
+#startfly:disabled { opacity: .5; cursor: progress; }
+#intro .opts { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; margin: 0 0 12px; color: var(--dim); }
+#intro .opts label { display: flex; gap: 7px; align-items: center; cursor: pointer; }
 body.touch .keys { display: none; } body:not(.touch) .touchonly { display: none; }
 #intro { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: radial-gradient(ellipse at 50% 30%, rgba(10,12,14,.35), rgba(10,12,14,.82)); }
 #intro .card { max-width: 560px; border-radius: 20px; padding: 26px 26px 22px; }
@@ -94,6 +107,7 @@ body.touch .keys { display: none; } body:not(.touch) .touchonly { display: none;
 <div id="bar">
   <button id="go" class="glass" title="Jump to a place (M)">Places</button>
   <button id="light" class="glass" title="Change the time of day (L)">Night</button>
+  <button id="fly" class="glass" title="Fly as an eagle, or land and walk (F)">Fly</button>
   <button id="ev" class="glass" aria-pressed="false" title="Show what is mapped and what is assumed (V)">Evidence</button>
   <button id="help" class="glass" title="Help" aria-label="Help">?</button>
 </div>
@@ -108,6 +122,8 @@ body.touch .keys { display: none; } body:not(.touch) .touchonly { display: none;
 <div id="flash"></div>
 <div id="stick" hidden><div></div></div>
 <button id="run" class="glass" aria-label="Toggle running">Run</button>
+<button id="flap" class="glass" aria-label="Hold to flap">Flap</button>
+<div id="speed" class="glass" hidden></div>
 <div id="intro">
   <div class="card glass">
     <h1>${esc(META.name)}</h1>
@@ -118,15 +134,18 @@ body.touch .keys { display: none; } body:not(.touch) .touchonly { display: none;
       <li><kbd>Mouse</kbd><span>Look around (click the view first; <kbd>Esc</kbd> frees the mouse)</span></li>
       <li><span class="ks"><kbd>M</kbd> <kbd>1–9</kbd></span><span>Places to jump to</span></li>
       <li><span class="ks"><kbd>V</kbd> <kbd>L</kbd></span><span>Evidence view · time of day</span></li>
+      <li><kbd>F</kbd><span>Fly as an eagle: steer with the mouse or <kbd>A D</kbd>, climb and dive with <kbd>↑ ↓</kbd>, <kbd>W</kbd> or <kbd>Space</kbd> to flap, <kbd>S</kbd> to slow, <kbd>Shift</kbd> to dive; <kbd>F</kbd> again lands you</span></li>
     </ul>
     <ul class="touchonly">
       <li><kbd>Left thumb</kbd><span>Drag in the lower left to walk; push to the edge to run</span></li>
       <li><kbd>Right thumb</kbd><span>Drag anywhere else to look around</span></li>
       <li><kbd>Places</kbd><span>${esc(META.placesHint)}</span></li>
+      <li><kbd>Fly</kbd><span>Be the eagle: drag to steer, use the left stick to turn, climb and dive, hold Flap to gain speed; Land puts you on your feet</span></li>
     </ul>
     <p class="note">${esc(META.note)}</p>
     <p class="credit">Contains map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Stone textures: Poly Haven (CC0). Built with three.js and three-mesh-bvh (MIT). <a href="/NOTICE" target="_blank" rel="noopener">Notices</a> · <a href="/">forts.world</a></p>
-    <button id="start" disabled>Enter the fort</button>
+    <div class="opts"><label><input type="checkbox" id="calm"> Reduce motion</label><label><input type="checkbox" id="wind" checked> Wind sound when flying</label></div>
+    <div class="two"><button id="start" disabled>Walk in</button><button id="startfly" disabled>Fly in as an eagle</button></div>
     <div id="loading" role="status">Building the fort…</div>
   </div>
 </div>

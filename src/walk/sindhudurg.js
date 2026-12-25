@@ -295,7 +295,9 @@ export const META = {
   intro: 'You land at the main gate from Malvan. Go in, climb the ramparts, stand on the cavalier and walk among the houses that still stand inside the walls.',
   placesHint: 'Jump to the gate, the ramparts, the cavalier or the houses',
   note: "The wall line comes from John Watson's 1765 chart and the houses from OpenStreetMap. The wall's height, the bastions, the gate's form, the roofs and the stairs are assumed; turn on Evidence to see which.",
+  scans: { basalt: 'laterite' },   // photos (Commons, 2010s): the walls are rough rubble on red laterite rock, not coursed blocks
   search: "Sindhudurg first-person walk: a photoreal prototype of Shivaji's island sea fort off Malvan for forts.world, with ramparts, bastions, the main gate, the cavalier and the village inside the walls, and an evidence view of what is mapped and what is assumed.",
+  fly: { yaw: -Math.PI / 2, back: 450, up: 80 },   // from the sea, with the Malvan shore behind as in the photos
   hills: { openTo: Math.PI * 0.95 },
   plants: { shrubs: 1100, trees: 60, palms: 260 },
 };
