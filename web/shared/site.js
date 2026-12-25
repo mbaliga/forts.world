@@ -7,15 +7,15 @@
   root.dataset.theme = saved === 'light' ? 'light' : 'dark';
 
   const NAV = [
+    ['walk', 'Walk in', '/#walk'],
     ['map', 'Map', '/#map'],
-    ['forts', 'Forts', '/atlas/'],
+    ['forts', 'Every fort', '/atlas/'],
     ['wiki', 'Wiki', '/wiki/'],
-    ['method', 'How we know', '/#method'],
     ['support', 'Support', '/support/'],
     ['about', 'About', '/about/'],
   ];
   const GROUPS = [
-    ['Explore', [['map', 'Time map', '/#map'], ['forts', 'Every fort', '/atlas/'], ['search', 'Search', '/search/'], ['walk', 'Walk inside a fort', '/ten-forts.html']]],
+    ['Explore', [['map', 'Time map', '/#map'], ['forts', 'Every fort', '/atlas/'], ['search', 'Search', '/search/'], ['walk', 'Walk inside a fort', '/#walk']]],
     ['Learn', [['wiki', 'Wiki', '/wiki/'], ['method', 'How we know', '/#method'], ['log', 'Field log', '/#log']]],
     ['Take part', [['support', 'Support the survey', '/support/'], ['record', 'Send a record', '/support/#record'], ['about', 'About', '/about/']]],
   ];
@@ -69,9 +69,38 @@
 <div class="fwfoot-credit"><span>${esc(credit)}</span><span>Code Apache-2.0</span></div>`;
   }
 
+  // a bar laid over a full-bleed picture stays clear until the page scrolls
+  function over(el) {
+    if (!el.hasAttribute('data-over')) return;
+    document.body.classList.add('fw-home');
+    const on = () => document.body.classList.toggle('fw-scrolled', scrollY > 40);
+    addEventListener('scroll', on, { passive: true }); on();
+  }
+
+  // info tips: <button class="fw-i" data-tip="id"> shows the hidden element #id in a small popover
+  function tips() {
+    let pop = null, owner = null;
+    const close = () => { if (pop) pop.remove(); if (owner) owner.setAttribute('aria-expanded', 'false'); pop = owner = null; };
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-tip]');
+      if (!b) { if (pop && !pop.contains(e.target)) close(); return; }
+      const same = b === owner; close(); if (same) return;
+      const src = document.getElementById(b.dataset.tip); if (!src) return;
+      pop = document.createElement('div'); pop.className = 'fw-pop'; pop.setAttribute('role', 'note'); pop.innerHTML = src.innerHTML;
+      document.body.appendChild(pop); owner = b; b.setAttribute('aria-expanded', 'true');
+      const r = b.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+      let x = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12);
+      let y = r.top - h - 10; if (y < 12) y = r.bottom + 10;
+      pop.style.left = `${x + scrollX}px`; pop.style.top = `${y + scrollY}px`;
+    });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    addEventListener('resize', close);
+  }
+
   function mount() {
-    document.querySelectorAll('[data-fwbar]').forEach(bar);
+    document.querySelectorAll('[data-fwbar]').forEach((el) => { bar(el); over(el); });
     document.querySelectorAll('[data-fwfoot]').forEach(foot);
+    tips();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();

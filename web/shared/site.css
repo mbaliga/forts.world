@@ -1,6 +1,8 @@
 /* forts.world shared chrome: the Night look and one header, menu and footer for every page.
    Linked after each page's own <style>, so these tokens win over the page's dark set. site.js sets the theme before paint. */
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap");
+/* Geist and Geist Mono, self-hosted (SIL Open Font License, shared/fonts/OFL.txt) */
+@font-face { font-family: "Geist"; src: url("/shared/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/shared/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
   --fw-bg: #0f1316; --fw-bg2: #151b1f; --fw-ink: #e9edee; --fw-mute: #9aa4a6; --fw-faint: #5f6a6d;
@@ -61,9 +63,9 @@
 .fw-sheet form { margin: 26px 0 8px; }
 .fw-sheet input { width: 100%; box-sizing: border-box; font: 400 16px var(--fw-sans); color: var(--fw-ink); background: var(--fw-bg2); border: 1px solid var(--fw-line); border-radius: 12px; padding: 13px 14px; }
 .fw-sheet input::placeholder { color: var(--fw-faint); }
-.fw-group { margin-top: 30px; }
+.fw-group { margin-top: 34px; }
 .fw-group h2 { margin: 0 0 6px; font: 500 11px/1 var(--fw-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--fw-faint); }
-.fw-group a { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--fw-line); color: var(--fw-ink); text-decoration: none; font: 500 20px/1.2 var(--fw-sans); letter-spacing: -.01em; }
+.fw-group a { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; color: var(--fw-ink); text-decoration: none; font: 500 20px/1.2 var(--fw-sans); letter-spacing: -.01em; }
 .fw-group a::after { content: "›"; color: var(--fw-faint); font-weight: 400; }
 .fw-group a[aria-current="page"] { color: var(--fw-accent); }
 .fw-sheet .fw-cta { display: block; text-align: center; margin-top: 30px; padding: 15px; font-size: 16px; }
@@ -96,3 +98,16 @@ html.fw-locked { overflow: hidden; }
 .fw-btn { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--fw-line); background: transparent; color: var(--fw-ink); font: 500 13px var(--fw-sans); cursor: pointer; text-decoration: none; }
 .fw-btn:hover { border-color: var(--fw-faint); }
 .fw-note { font: 400 12.5px/1.6 var(--fw-mono); color: var(--fw-faint); }
+
+/* the info tip, shared by every page */
+.fw-i { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--fw-ink) 30%, transparent); background: transparent; color: var(--fw-mute); font: 600 11px/1 var(--fw-mono); cursor: pointer; flex: none; }
+.fw-i:hover, .fw-i[aria-expanded="true"] { color: var(--fw-ink); border-color: var(--fw-accent); }
+.fw-pop { position: absolute; z-index: 70; width: min(320px, 84vw); padding: 14px 16px; border-radius: 14px; background: var(--fw-bg2); border: 1px solid var(--fw-line); color: var(--fw-ink); font: 400 13.5px/1.5 var(--fw-sans); box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+.fw-pop p { margin: 0 0 8px; } .fw-pop p:last-child { margin: 0; } .fw-pop b { font-weight: 600; }
+@media (min-width: 900px) {
+  .fw-sheet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; align-content: start; }
+  .fw-sheet-top, .fw-sheet form, .fw-sheet > .fw-cta { grid-column: 1 / -1; }
+  .fw-sheet > .fw-cta { justify-self: start; padding: 14px 26px; }
+  .fw-group a { font-size: 26px; padding: 12px 0; }
+}
+.fw-sheet[hidden] { display: none !important; }
