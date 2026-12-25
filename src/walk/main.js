@@ -135,7 +135,7 @@ if (META.sea !== false) {
     transparent: true, depthWrite: false, fog: true,
     uniforms: { ...THREE.UniformsLib.fog, uTime: SHARED.uTime, uMacro: SHARED.uMacro, uBright: { value: 1 } },
     vertexShader: `varying vec2 vUv; varying vec3 vW; #include <fog_pars_vertex>
-      void main() { vUv = uv; vec4 mv = modelViewMatrix * vec4(position, 1.0); vW = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * mv; #include <fog_vertex> }`.replace('#include <fog_pars_vertex>', '\n#include <fog_pars_vertex>\n').replace('#include <fog_vertex>', '\n#include <fog_vertex>\n'),
+      void main() { vUv = uv; vec4 mvPosition = modelViewMatrix * vec4(position, 1.0); vW = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * mvPosition; #include <fog_vertex> }`.replace('#include <fog_pars_vertex>', '\n#include <fog_pars_vertex>\n').replace('#include <fog_vertex>', '\n#include <fog_vertex>\n'),
     fragmentShader: `uniform float uTime, uBright; uniform sampler2D uMacro; varying vec2 vUv; varying vec3 vW;
       #include <fog_pars_fragment>
       void main() {
