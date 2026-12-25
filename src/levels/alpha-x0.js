@@ -20,5 +20,7 @@ import junagarhBikanerT1 from './junagarh-bikaner-t1.js';
 import uparkotT1 from './uparkot-t1.js';
 import mirjanT1 from './mirjan-t1.js';
 import mudgalT1 from './mudgal-t1.js';
+import dharurT1 from './dharur-fort-q97142771-t1.js';
+import racholT1 from './rachol-fort-q10283882-t1.js';
 import lakhpatT1 from './lakhpat-fort-q98871090-t1.js';
-export default [uparkotT1, junagarhBikanerT1, mirjanT1, mudgalT1, lakhpatT1, sheikhupuraT1, diuT1, thirumayamT1, golcondaT1, attockT1, derawarT1, allahabadT1, tornaT1, sigiriyaT1, lahoreT1, ranthamboreT1, galleT1, mehrangarhT1, tughlaqabadT1, panhalaT1, velloreT1];
+export default [dharurT1, racholT1, uparkotT1, junagarhBikanerT1, mirjanT1, mudgalT1, lakhpatT1, sheikhupuraT1, diuT1, thirumayamT1, golcondaT1, attockT1, derawarT1, allahabadT1, tornaT1, sigiriyaT1, lahoreT1, ranthamboreT1, galleT1, mehrangarhT1, tughlaqabadT1, panhalaT1, velloreT1];
