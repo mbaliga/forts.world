@@ -15,7 +15,7 @@ Copyright 2026 Madhav Baliga (A System of Cells).
 
 | Where | What | Licence and attribution |
 |---|---|---|
-| `data/geometry/`, `data/traces/`, `src/levels/*.trace.js`, `data/world-raw/` (OSM extracts), `web/fort-search/data/`, the generated `web/forts-of-the-world/data/` | Outlines, walls, buildings, roads and water from OpenStreetMap, and the traces and scenes built on them | © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). These derived databases stay under ODbL; pages and scenes drawn from them are Produced Works and must credit OpenStreetMap. |
+| `data/geometry/`, `data/traces/`, `src/levels/*.trace.js` (except `janjira.trace.js`, below), `data/world-raw/` (OSM extracts), `web/fort-search/data/`, the generated `web/forts-of-the-world/data/` | Outlines, walls, buildings, roads and water from OpenStreetMap, and the traces and scenes built on them | © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). These derived databases stay under ODbL; pages and scenes drawn from them are Produced Works and must credit OpenStreetMap. |
 | Heights in the traces, `src/data/strategic-dem-grid.js`, `src/goa/terrain.json` | Mapzen Terrain Tiles (Terrarium) on AWS Open Data | Credit lines from [tilezen/joerd attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md); for South Asia: SRTM and GMTED2010 courtesy of the U.S. Geological Survey, ETOPO1 U.S. NOAA. Full list in `NOTICE`. |
 | `data/world/`, `data/sites.csv`, `data/sites-raw/`, the wiki in `docs/wiki/` | Site records merged from Wikidata, OpenStreetMap, the UNESCO World Heritage List, Smith & Newton 2024 and the project catalogue | Wikidata is [CC0](https://creativecommons.org/publicdomain/zero/1.0/); the OpenStreetMap rows are ODbL 1.0, so the merged tables are offered under ODbL 1.0 with these credits. The UNESCO extract (`data/sites-raw/unesco/in-region.json.gz`) holds only ids, names, coordinates, categories and inscription years, credited to the UNESCO World Heritage Centre; the raw list XML with UNESCO's descriptions is not kept. |
 | `src/data/smith-newton-2024.json`, `data/third-party/smith-newton-2024/` | Fortification records from the supplementary workbook of Smith, M. L. & Newton, C. (2024), "Cartographies of warfare in the Indian subcontinent", *Journal of Big Data*, [doi:10.1186/s40537-024-00962-1](https://doi.org/10.1186/s40537-024-00962-1) | The article is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The workbook is published with it and carries no separate statement, so it is treated as CC BY 4.0. Converted to JSON (`tools/import-smith-newton.py`). |
@@ -42,6 +42,13 @@ These were part of the earlier IN-RTS experiment and stay there. Do not add them
 | Historical borders from historical-basemaps (`src/data/atlas-data.js`) | GPL-3.0: bundling it would put the built page under the GPL. The file here is a stub; the atlas says borders are missing. |
 | HydroRIVERS extract (`src/data/hydrorivers.js`) | The HydroSHEDS licence forbids distributing the data on its own, which a public repository does. The file here is a stub; Natural Earth rivers remain. |
 | Janjira ground colours (`janjira.tint.js`) | Resampled pixels of a drone photograph whose licence was never recorded. |
+
+
+## Recorded with an open question
+
+| What | Where it comes from | What is still needed |
+|---|---|---|
+| Murud-Janjira walls, bastions, tanks and building footprints (`src/levels/janjira.trace.js`) | Hand-traced in an earlier study of the fort (`Janjira_Interactive.html`) and checked against a drone photograph. No pixels of the photograph are kept; the file holds measured positions and sizes. It is not OpenStreetMap data. | The drone photograph's author, source page and licence were not recorded. Record them here, or re-check the trace against an openly licensed photograph or the 1774 Werner and Dalrymple plan (public domain) and name that instead. |
 
 ## Adding material
 
