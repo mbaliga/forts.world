@@ -32,6 +32,7 @@ export async function loadScans(base, renderer, maxAniso) {
 // Point a triplanar material at a new texture set; uTri carries the tile size into the shader.
 export function applySet(material, set) {
   material.map = set.map; material.normalMap = set.normalMap; material.roughnessMap = set.roughMap;
+  material.color.set(0xffffff); // the scan carries its own colour; drop the stand-in tint
   material.userData.tri = 1 / set.size;
   if (material.userData.shader) material.userData.shader.uniforms.uTri.value = 1 / set.size;
   material.needsUpdate = true;
