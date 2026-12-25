@@ -24,6 +24,14 @@ const L = {
   plain: { name: 'City plain', ev: 'assumed', basis: 'Backdrop only: the city of Gwalior lies on the plain below; it is not modelled.' },
 };
 
+// smooth value noise for small ground relief (a sine pattern read as a grid from the air)
+function vhash(i, j) { let h = (i * 374761393 + j * 668265263) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+function vnoise(x, z) {
+  const i = Math.floor(x), j = Math.floor(z), fx = x - i, fz = z - j, u = fx * fx * (3 - 2 * fx), v = fz * fz * (3 - 2 * fz);
+  const a = vhash(i, j), b = vhash(i + 1, j), c = vhash(i, j + 1), d = vhash(i + 1, j + 1);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+
 export function buildGwalior() {
   const B = new Builder();
   const all = [...TRACE.elements, ...TRACE.constructed], E = (id) => all.find((e) => e.id === id);
@@ -202,7 +210,7 @@ export function buildGwalior() {
   const pos = tg.attributes.position;
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), z = pos.getZ(i);
-    const det = Math.sin(x * 0.7) * Math.sin(z * 0.61) * 0.15 + Math.sin(x * 0.19 + z * 0.27) * 0.3;
+    const det = (vnoise(x * 0.11, z * 0.11) - 0.5) * 0.5 + (vnoise(x * 0.031 + 17, z * 0.031 - 5) - 0.5) * 0.9;   // irregular, not a sine grid
     pos.setY(i, groundAt(x, z) + det);
   }
   tg.computeVertexNormals();
@@ -210,7 +218,7 @@ export function buildGwalior() {
   const plain = new THREE.PlaneGeometry(9000, 9000); plain.rotateX(-Math.PI / 2); plain.translate((x0 + x1) / 2, -1.5, (z0 + z1) / 2);
   B.add(plain, 'ground', L.plain, { collide: false });
 
-  B.groundAt = groundAt; B.islandGround = groundAt; B.outline = outline; B.wallPath = E('wall-1549').path.map(P); B.walkY = null;
+  B.terrainBounds = [x0, z0, x1, z1]; B.groundAt = groundAt; B.islandGround = groundAt; B.outline = outline; B.wallPath = E('wall-1549').path.map(P); B.walkY = null;
   places(B, gates, manFront);
   return B;
 }
@@ -303,8 +311,10 @@ export const META = {
   intro: 'You start at the foot of the road up. Climb through the chain of gates to Hathiya Pol, stand before the tiled front of Man Mandir and walk south to Teli ka Mandir.',
   placesHint: 'Jump to the gates, Man Mandir, Teli ka Mandir or Johar Kund',
   note: 'Gates and palace footprints come from the 1901 plan, roads, walls and tanks from OpenStreetMap, and the ground from an elevation model. Heights, facades and interiors are assumed; turn on Evidence to see which.',
+  scanTint: { sandstone: 0xf6c995, paving: 0xe2c29a },   // photos: honey-buff sandstone walls and sandstone-flagged road
   search: 'Gwalior Fort first-person walk: a photoreal prototype of the hill fort for forts.world, with the gate chain, Man Mandir and its tiled towers, Teli ka Mandir and the scarp walls, and an evidence view of what is mapped and what is assumed.',
   sea: false, hills: null,
+  fly: { place: 'Facing the Man Mandir front', back: 420, up: 60 },   // first sight: the Man Mandir's cliff-top front
   materials: ['sandstone', 'tilework'],
   plants: { shrubs: 2200, trees: 90, palms: 0 },
 };
