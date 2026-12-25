@@ -210,7 +210,7 @@ export function buildGwalior() {
   const plain = new THREE.PlaneGeometry(9000, 9000); plain.rotateX(-Math.PI / 2); plain.translate((x0 + x1) / 2, -1.5, (z0 + z1) / 2);
   B.add(plain, 'ground', L.plain, { collide: false });
 
-  B.groundAt = groundAt; B.islandGround = groundAt; B.outline = outline; B.wallPath = E('wall-1549').path.map(P); B.walkY = null;
+  B.terrainBounds = [x0, z0, x1, z1]; B.groundAt = groundAt; B.islandGround = groundAt; B.outline = outline; B.wallPath = E('wall-1549').path.map(P); B.walkY = null;
   places(B, gates, manFront);
   return B;
 }

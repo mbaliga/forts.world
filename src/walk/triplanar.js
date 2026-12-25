@@ -14,12 +14,12 @@ export function triplanar(set, o = {}) {
     roughness: o.roughness ?? 1, metalness: o.metalness ?? 0, color: o.color ?? 0xffffff,
     side: o.side ?? THREE.FrontSide, envMapIntensity: o.env ?? 1.35,
   });
-  const scale = 1 / set.size, assumed = o.assumed ? 1 : 0, tide = o.tide ?? 1, mscale = o.macroScale ?? 0.045, moss = o.moss ?? 0;
+  const detile = o.detile ? 1 : 0, scale = 1 / set.size, assumed = o.assumed ? 1 : 0, tide = o.tide ?? 1, mscale = o.macroScale ?? 0.045, moss = o.moss ?? 0;
   m.userData.assumed = !!o.assumed;
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uEvidence = SHARED.uEvidence; sh.uniforms.uMacro = SHARED.uMacro;
     sh.uniforms.uTri = { value: m.userData.tri ?? scale }; m.userData.shader = sh; sh.uniforms.uAssumed = { value: assumed }; sh.uniforms.uTide = { value: tide };
-    sh.uniforms.uMScale = { value: mscale }; sh.uniforms.uMoss = { value: moss };
+    sh.uniforms.uMScale = { value: mscale }; sh.uniforms.uMoss = { value: moss }; sh.uniforms.uDetile = { value: detile };
     // the material has a map, so three defines USE_UV and friends; we keep them but ignore vUv
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vWPos; varying vec3 vWNrm;')
@@ -37,7 +37,7 @@ export function triplanar(set, o = {}) {
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', `#include <common>
         varying vec3 vWPos; varying vec3 vWNrm;
-        uniform float uTri, uAssumed, uEvidence, uTide, uMScale, uMoss; uniform sampler2D uMacro;
+        uniform float uTri, uAssumed, uEvidence, uTide, uMScale, uMoss, uDetile; uniform sampler2D uMacro;
         vec3 triW(vec3 n) { vec3 w = pow(abs(n), vec3(6.0)); return w / (w.x + w.y + w.z); }
         vec4 triS(sampler2D t, vec3 p, vec3 w) {
           return texture2D(t, p.zy * vec2(1.0, 1.0)) * w.x + texture2D(t, p.xz) * w.y + texture2D(t, p.xy) * w.z;
@@ -45,8 +45,21 @@ export function triplanar(set, o = {}) {
       .replace('#include <map_fragment>', `
         vec3 triP = vWPos * uTri; vec3 triWt = triW(vWNrm);
         vec4 sampledDiffuseColor = triS(map, triP, triWt);
+        // ground seen over hundreds of metres: a second, larger and turned copy of the tile, mixed in patches by a
+        // slow noise, hides the repeat that a single 4 m tile shows from the air
+        float dtw = 0.0;
+        if (uDetile > 0.5) {
+          dtw = smoothstep(0.38, 0.62, texture2D(uMacro, vWPos.xz * 0.019).g);
+          vec3 p2 = vec3(triP.z, triP.y, -triP.x) * 0.43 + 0.31;
+          sampledDiffuseColor = mix(sampledDiffuseColor, triS(map, p2, triWt), dtw);
+        }
+        // far away (seen from the air), a tile repeated thousands of times turns to moire: fade the detail to the
+        // texture's mean colour and let two slow layers of macro variation carry the surface instead
+        float farK = smoothstep(220.0 - 120.0 * uDetile, 900.0 - 300.0 * uDetile, distance(vWPos, cameraPosition));
+        if (farK > 0.001) sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, texture2D(map, triP.xz, 12.0).rgb, farK);
         vec2 mac = texture2D(uMacro, vWPos.xz * uMScale).rg;
         float macV = mix(0.78, 1.18, mac.r) * mix(0.92, 1.06, texture2D(uMacro, vWPos.xz * uMScale * 7.3 + vWPos.y * 0.05).g);
+        macV *= mix(0.84, 1.12, texture2D(uMacro, vWPos.xz * 0.0017).g) * mix(0.9, 1.08, texture2D(uMacro, vWPos.zx * 0.0061 + 0.37).r);
         sampledDiffuseColor.rgb *= macV;
         // tide line: wet, dark and algae-green near the sea
         float wet = uTide * (1.0 - smoothstep(0.4, 1.9, vWPos.y + (mac.g - 0.5) * 0.8)) * (1.0 - triWt.y * 0.6);
@@ -80,13 +93,13 @@ export function triplanar(set, o = {}) {
           vec3 nX = normalize(vec3(tx.z * an.x, tx.y, tx.x));
           vec3 nY = normalize(vec3(ty.x, ty.z * an.y, ty.y));
           vec3 nZ = normalize(vec3(tz.x, tz.y, tz.z * an.z));
-          vec3 wn = normalize(mix(vWNrm, normalize(nX * w.x + nY * w.y + nZ * w.z), 0.85));
+          vec3 wn = normalize(mix(vWNrm, normalize(nX * w.x + nY * w.y + nZ * w.z), 0.85 * (1.0 - farK)));
           normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);
           #ifdef DOUBLE_SIDED
             normal *= faceDirection;
           #endif
         }`);
   };
-  m.customProgramCacheKey = () => `tri-${m.userData.tri ?? scale}-${assumed}-${tide}-${mscale}-${moss}`;
+  m.customProgramCacheKey = () => `tri-${m.userData.tri ?? scale}-${assumed}-${tide}-${mscale}-${moss}-${detile}`;
   return m;
 }

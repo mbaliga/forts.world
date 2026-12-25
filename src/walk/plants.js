@@ -46,7 +46,7 @@ export function makePlants({ bounds, collider, isGround, wind, shrubs, trees, ne
   const group = new THREE.Group();
   let s = 4242; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
   const ray = new THREE.Ray(new THREE.Vector3(), new THREE.Vector3(0, -1, 0));
-  const drop = (x, z) => { ray.origin.set(x, 60, z); ray.direction.set(0, -1, 0); const h = collider.raycastFirst(ray, THREE.DoubleSide); return h && isGround(h) && h.face.normal.y > 0.8 ? h : null; };
+  const drop = (x, z) => { ray.origin.set(x, 800, z); ray.direction.set(0, -1, 0); const h = collider.raycastFirst(ray, THREE.DoubleSide); return h && isGround(h) && h.face.normal.y > 0.8 ? h : null; };
   const clear = (p, rad, hgt) => {
     // nothing overhead and no wall within rad at canopy height, so crowns do not poke through buildings
     ray.origin.set(p.x, p.y + 0.5, p.z); ray.direction.set(0, 1, 0);
