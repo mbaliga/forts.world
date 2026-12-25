@@ -193,6 +193,25 @@ export function ground(N, seed = 41) {
   return { map: toTex(c, true), normalMap: normalsFrom(H, N, 5), roughMap: toTex(rough, false), size: 10 };
 }
 
+// Mangalore-pattern clay roof tiles, weathered dark and patched with moss (Konkan houses). Tile: 2 m, rows run along x.
+export function roofTiles(N, seed = 81) {
+  const n = makeNoise(seed), H = new Float32Array(N * N), rows = 10, cols = 8;
+  const c = paint(N, (x, y, i) => {
+    const u = x / N, v = y / N, rv = v * rows, r = Math.floor(rv), fv = rv - r, cu = u * cols + (r % 2) * 0.5, k = Math.floor(cu), fu = cu - k;
+    const ridge = Math.sin(fu * Math.PI * 2) * 0.5 + 0.5;                 // two shallow channels per tile
+    const lap = sm(0.82, 0.97, fv);                                        // the lower edge of each course casts a step
+    const t = hash(r * 31 + k * 7 + 1), dirt = fbm(n, u, v, 5, 4), mossy = sm(0.25, 0.6, fbm(n, u + 0.4, v, 4, 4)) * 0.6;
+    let rr = 0.55 + 0.12 * t, gg = 0.3 + 0.06 * t, bb = 0.22 + 0.04 * t;
+    const age = 0.62 + 0.25 * dirt; rr *= age; gg *= age; bb *= age;
+    rr = rr * (1 - mossy) + 0.2 * mossy; gg = gg * (1 - mossy) + 0.22 * mossy; bb = bb * (1 - mossy) + 0.13 * mossy;
+    const sh = 1 - 0.45 * lap - 0.15 * (1 - ridge);
+    H[i] = 0.5 * ridge + 0.5 * (1 - lap);
+    return [rr * sh * 255, gg * sh * 255, bb * sh * 255];
+  });
+  const rough = paint(N, (x, y, i) => { const v = 200 + 40 * (1 - H[i]); return [v, v, v]; });
+  return { map: toTex(c, true), normalMap: normalsFrom(H, N, 6), roughMap: toTex(rough, false), size: 2 };
+}
+
 // Teak planks (doors, beams, upper floors). Tile: 2 m.
 export function wood(N, seed = 51) {
   const n = makeNoise(seed), H = new Float32Array(N * N), boards = 8;

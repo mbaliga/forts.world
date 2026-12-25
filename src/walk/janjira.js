@@ -7,7 +7,7 @@
 // `assumed` = form invented for the walk (interiors, stairs, cannons, landing, building elevations).
 import * as THREE from 'three';
 import { TRACE } from '../levels/murud-janjira.trace.js';
-import { P, Builder, box, prism, flat, frustum, dome, wallPanel, stair, inside, distToPoly, offset, densify, frame } from './kit.js';
+import { cannon, P, Builder, box, prism, flat, frustum, dome, wallPanel, stair, inside, distToPoly, offset, densify, frame } from './kit.js';
 
 const WALK = 12;          // wall-walk height: Wikipedia gives the wall as about 40 ft (12 m)
 const PARA = 13.15, MERLON = 0.95, BASE = -3, WALL_T = 5, PARA_T = 0.9;
@@ -104,7 +104,7 @@ export function buildJanjira() {
     if (cannonAt.includes(b.i)) {
       // aim out to sea: away from the island centre
       const out = b.c.clone().normalize(), c = b.c.clone().addScaledVector(out, b.r - 3.2);
-      cannon(B, c.x, WALK + 0.05, c.y, Math.atan2(out.y, out.x), b.i === 9 ? 1.35 : 1);
+      cannon(B, c.x, WALK + 0.05, c.y, Math.atan2(out.y, out.x), b.i === 9 ? 1.35 : 1, L.cannon);
     }
   }
 
@@ -269,23 +269,11 @@ export const META = {
   note: 'Positions come from the 1771 Werner and Dalrymple plan and OpenStreetMap. Heights, interiors and stairs are assumed where nothing records them; turn on Evidence to see which.',
   search: 'Murud-Janjira first-person walk: a photoreal prototype of the island fort for forts.world, with walls, bastions, gates, palace floors and stairs, and an evidence view of what is mapped and what is assumed.',
   hills: { openTo: Math.PI },   // the bay's hills ring the fort; open sea lies west (world -x)
+  plants: { shrubs: 1600, trees: 45, palms: 0 },
 };
 export const buildFort = buildJanjira;
 
 // ------------------------------------------------------------------ cannon on a wooden carriage
-function cannon(B, x, y, z, ang, s = 1) {
-  const g = [];
-  const barrel = new THREE.CylinderGeometry(0.17 * s, 0.26 * s, 3.4 * s, 18); barrel.rotateZ(Math.PI / 2 - 0.06);
-  barrel.translate(0.6 * s, 1.05 * s, 0); g.push(barrel);
-  const ring = new THREE.TorusGeometry(0.2 * s, 0.05 * s, 8, 18); ring.rotateY(Math.PI / 2); ring.translate(2.27 * s, 1.14 * s, 0); g.push(ring);
-  const knob = new THREE.SphereGeometry(0.16 * s, 12, 8); knob.translate(-1.2 * s, 0.98 * s, 0); g.push(knob);
-  for (const gg of g) { gg.rotateY(-ang); gg.translate(x, y, z); B.add(gg, 'iron', { name: 'Cannon', ev: 'assumed', basis: 'Wikipedia names Kalal Bangadi, Chavri and Landa Kasam and says many cannons still lie on the towers. Which bastion holds which is not placed; this barrel is generic.' }); }
-  const wood = [];
-  for (const sd of [-1, 1]) { const ch = new THREE.BoxGeometry(2.2 * s, 0.7 * s, 0.16 * s); ch.translate(0, 0.65 * s, sd * 0.33 * s); wood.push(ch); }
-  wood.push(new THREE.BoxGeometry(2.0 * s, 0.14 * s, 0.8 * s).translate(0, 0.35 * s, 0));
-  for (const ax of [-0.7, 0.7]) for (const sd of [-1, 1]) { const w = new THREE.CylinderGeometry(0.32 * s, 0.32 * s, 0.14 * s, 16); w.rotateX(Math.PI / 2); w.translate(ax * s, 0.32 * s, sd * 0.5 * s); wood.push(w); }
-  for (const gg of wood) { gg.rotateY(-ang); gg.translate(x, y, z); B.add(gg, 'wood', { name: 'Gun carriage', ev: 'assumed', basis: 'Generic wooden field carriage; the fort\'s guns sit on stone platforms today.' }); }
-}
 
 // ------------------------------------------------------------------ palace with storeys, rooms and a stair
 function palace(B, poly, groundAt, digs) {

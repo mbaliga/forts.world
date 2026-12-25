@@ -40,12 +40,12 @@ const camera = new THREE.PerspectiveCamera(MOBILE ? 70 : 68, innerWidth / innerH
 // ------------------------------------------------------------------ world
 const B = buildFort();
 const N = Q.tex;
-const sets = { basalt: TX.basaltAshlar(N), plaster: TX.limePlaster(N), paving: TX.paving(N), ground: TX.ground(N), wood: TX.wood(N >> 1) };
+const sets = { basalt: TX.basaltAshlar(N), plaster: TX.limePlaster(N), paving: TX.paving(N), ground: TX.ground(N), wood: TX.wood(N >> 1), tile: TX.roofTiles(N >> 1) };
 SHARED.uMacro.value = TX.macro(256);
 const aniso = renderer.capabilities.getMaxAnisotropy();
 for (const s of Object.values(sets)) for (const t of [s.map, s.normalMap, s.roughMap]) t.anisotropy = Math.min(aniso, MOBILE ? 4 : 8);
 const M = {};
-const opts = { basalt: { color: 0xe0d8cc, env: 0.8, moss: 1 }, plaster: { color: 0xf1e9dc, moss: 0.7 }, paving: { color: 0xe4d6c2, env: 0.75, moss: 0.55 }, ground: { color: 0xe6dccb, macroScale: 0.02 }, wood: { tide: 0, color: 0xc7b39a } };
+const opts = { basalt: { color: 0xe0d8cc, env: 0.8, moss: 1 }, plaster: { color: 0xf1e9dc, moss: 0.7 }, paving: { color: 0xe4d6c2, env: 0.75, moss: 0.55 }, ground: { color: 0xe6dccb, macroScale: 0.02 }, wood: { tide: 0, color: 0xc7b39a }, tile: { tide: 0, color: 0xe8dcd0, env: 0.7 } };
 for (const k of Object.keys(sets)) { M[k] = triplanar(sets[k], opts[k]); M[k + ':a'] = triplanar(sets[k], { ...opts[k], assumed: true }); }
 // photo-scanned materials replace the painted stand-ins once they arrive (see scans.js); the walk opens without them
 const ASSETS = new URLSearchParams(location.search).get('assets') || '.';
@@ -91,7 +91,7 @@ const colMesh = new THREE.Mesh(col.geo);
     isGround: (hit) => { const l = labelAt(hit); return hit.point.y > B.walkY - 0.1 && hit.point.y < B.walkY + 0.3 && (l === LABELS.wall || (l && l.name && l.name.startsWith('Bastion'))); },
   }));
   const plants = makePlants({
-    bounds: [x0, z0, x1, z1], collider: col.geo.boundsTree, wind: SHARED.uTime, shrubs: MOBILE ? 500 : 1600, trees: MOBILE ? 22 : 45,
+    bounds: [x0, z0, x1, z1], collider: col.geo.boundsTree, wind: SHARED.uTime, ...(() => { const pl = META.plants || { shrubs: 1600, trees: 45, palms: 0 }, k = MOBILE ? 0.33 : 1; return { shrubs: Math.round(pl.shrubs * k), trees: Math.round(pl.trees * k), palms: Math.round((pl.palms || 0) * k) }; })(),
     isGround: (hit) => hit.point.y > 1.6 && labelAt(hit) === LABELS.ground && inside(B.outline, hit.point.x, hit.point.z),
     nearWall: (x, z) => distToPoly(B.wallPath, x, z),
   });
@@ -168,7 +168,7 @@ const torches = [], torchMat = new THREE.MeshStandardMaterial({ color: 0x2a1a0c,
     const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 2.2, 6), postMat); post.position.set(o.x, y + 1.1, o.z);
     const flame = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 6), torchMat); flame.scale.y = 1.7; flame.position.set(o.x, y + 2.35, o.z);
     const light = new THREE.PointLight(0xff8a3a, 0, 18, 1.7); light.position.set(o.x, y + 2.5, o.z);
-    scene.add(post, flame, light); torches.push({ light, flame, power: MOBILE ? 140 : 110, phase: i * 1.7 });
+    scene.add(post, flame, light); torches.push({ light, flame, post, power: MOBILE ? 140 : 110, phase: i * 1.7 });
   });
 }
 // night sky: stars and a moon in place of the daylight sky model
@@ -208,7 +208,7 @@ function setLight(i) {
   hemi.intensity = L.night ? 0.5 : 0.45 + 0.25 * Math.sin(el);
   sky.visible = !L.night; nightSky.visible = !!L.night; scene.background = L.night ? nightBg : null;
   if (L.night) { const m = nightSky.getObjectByName('moon'); m.position.copy(sunDir).multiplyScalar(3300); m.lookAt(0, 0, 0); }
-  for (const t of torches) t.light.intensity = L.night ? t.power : 0;
+  for (const t of torches) { t.light.intensity = L.night ? t.power : 0; t.post.visible = t.flame.visible = !!L.night; }
   torchMat.emissiveIntensity = L.night ? 6 : 0;
   window.__foam && (window.__foam.uniforms.uBright.value = L.night ? 0.16 : 1);
   $('light').textContent = L.name;

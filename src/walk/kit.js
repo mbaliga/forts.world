@@ -178,3 +178,18 @@ export function frame(o, uC, vC) {
   const at = (s, t) => o.clone().addScaledVector(u, s).addScaledVector(v, t);
   return { o, u, v, W, D, at };
 }
+
+// a cast cannon on a wooden field carriage, muzzle along +x before rotating by ang
+export function cannon(B, x, y, z, ang, s = 1, label = { name: 'Cannon', ev: 'assumed', basis: 'A generic barrel and carriage; which gun stood where is not recorded here.' }) {
+  const g = [];
+  const barrel = new THREE.CylinderGeometry(0.17 * s, 0.26 * s, 3.4 * s, 18); barrel.rotateZ(Math.PI / 2 - 0.06);
+  barrel.translate(0.6 * s, 1.05 * s, 0); g.push(barrel);
+  const ring = new THREE.TorusGeometry(0.2 * s, 0.05 * s, 8, 18); ring.rotateY(Math.PI / 2); ring.translate(2.27 * s, 1.14 * s, 0); g.push(ring);
+  const knob = new THREE.SphereGeometry(0.16 * s, 12, 8); knob.translate(-1.2 * s, 0.98 * s, 0); g.push(knob);
+  for (const gg of g) { gg.rotateY(-ang); gg.translate(x, y, z); B.add(gg, 'iron', label); }
+  const wood = [];
+  for (const sd of [-1, 1]) { const ch = new THREE.BoxGeometry(2.2 * s, 0.7 * s, 0.16 * s); ch.translate(0, 0.65 * s, sd * 0.33 * s); wood.push(ch); }
+  wood.push(new THREE.BoxGeometry(2.0 * s, 0.14 * s, 0.8 * s).translate(0, 0.35 * s, 0));
+  for (const ax of [-0.7, 0.7]) for (const sd of [-1, 1]) { const w = new THREE.CylinderGeometry(0.32 * s, 0.32 * s, 0.14 * s, 16); w.rotateX(Math.PI / 2); w.translate(ax * s, 0.32 * s, sd * 0.5 * s); wood.push(w); }
+  for (const gg of wood) { gg.rotateY(-ang); gg.translate(x, y, z); B.add(gg, 'wood', { name: 'Gun carriage', ev: 'assumed', basis: 'Generic wooden field carriage; the fort\'s guns sit on stone platforms today.' }); }
+}

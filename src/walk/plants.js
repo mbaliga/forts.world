@@ -42,7 +42,7 @@ function swayMaterial(map, wind, amount, color) {
   return m;
 }
 
-export function makePlants({ bounds, collider, isGround, wind, shrubs, trees, nearWall }) {
+export function makePlants({ bounds, collider, isGround, wind, shrubs, trees, nearWall, palms = 0 }) {
   const group = new THREE.Group();
   let s = 4242; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
   const ray = new THREE.Ray(new THREE.Vector3(), new THREE.Vector3(0, -1, 0));
@@ -93,6 +93,60 @@ export function makePlants({ bounds, collider, isGround, wind, shrubs, trees, ne
   }
   trunk.count = crown.count = n;
   for (const o of [trunk, crown]) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; group.add(o); }
+
+  // coconut palms: a leaning, slightly curved trunk 9-16 m tall and a crown of drooping fronds (Konkan coast)
+  if (palms > 0) {
+    const segs = 8, tparts = [];
+    for (let k = 0; k < segs; k++) {
+      const c = new THREE.CylinderGeometry(0.15, 0.19, 1 / segs, 7); const t0 = k / segs, t1 = (k + 1) / segs;
+      const bend = (t) => 0.06 * t * t;                                   // trunk curves away from its lean
+      c.translate(0, (t0 + t1) / 2, 0); c.translate(bend((t0 + t1) / 2), 0, 0); tparts.push(c);
+    }
+    const ptrunk = mergeGeometries(tparts.map((g) => g.toNonIndexed()));
+    const frond = (() => {
+      const cv = document.createElement('canvas'); cv.width = 256; cv.height = 1024; const g = cv.getContext('2d');
+      let ss = 5; const rr = () => ((ss = (ss * 1664525 + 1013904223) >>> 0) / 4294967296);
+      g.strokeStyle = 'rgb(120,118,64)'; g.lineWidth = 6; g.beginPath(); g.moveTo(128, 1024); g.lineTo(128, 0); g.stroke();
+      for (let y = 980; y > 20; y -= 14) {
+        const len = 118 * Math.sin((1 - y / 1024) * Math.PI * 0.95 + 0.1);
+        for (const sd of [-1, 1]) {
+          const t = rr(); g.strokeStyle = `rgb(${(58 + 40 * t) | 0},${(82 + 40 * t) | 0},${(34 + 20 * t) | 0})`; g.lineWidth = 5;
+          g.beginPath(); g.moveTo(128, y); g.quadraticCurveTo(128 + sd * len * 0.5, y - 10, 128 + sd * len, y - 34 - 10 * rr()); g.stroke();
+        }
+      }
+      const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+    })();
+    // one frond: a strip 1 wide and 1 long, arched down along its length; 14 round the crown
+    const fparts = [];
+    for (let k = 0; k < 14; k++) for (const tw of [-0.7, 0.7]) {
+      // each frond is two strips meeting at the rib in a shallow V, so it reads from the side as well as from below
+      const pl = new THREE.PlaneGeometry(0.16, 1, 1, 6); pl.translate(0.08, 0, 0); const pp = pl.attributes.position;
+      for (let i = 0; i < pp.count; i++) {
+        const y = pp.getY(i) + 0.5, x = pp.getX(i), lx = x * Math.cos(tw) * Math.sign(tw), ly = Math.abs(x) * Math.sin(Math.abs(tw)) * 0.9;
+        pp.setXYZ(i, lx, y * 0.5 - y * y * 0.55 - ly, y * 0.92);
+      }
+      pl.rotateY((k / 14) * Math.PI * 2 + (k % 2) * 0.2); fparts.push(pl);
+    }
+    const crownG2 = mergeGeometries(fparts.map((g) => g.toNonIndexed())); crownG2.computeVertexNormals();
+    const pt = new THREE.InstancedMesh(ptrunk, new THREE.MeshStandardMaterial({ color: 0x6b5e50, roughness: 0.95 }), palms);
+    const pc = new THREE.InstancedMesh(crownG2, swayMaterial(frond, wind, 0.03, 0xd8dcc8), palms);
+    let np = 0;
+    for (let t = 0; np < palms && t < palms * 40; t++) {
+      const [x, z] = rnd(); const hit = drop(x, z); if (!hit) continue;
+      const H = 9 + r() * 7;
+      if (!clear(hit.point, 3.5, H)) continue;
+      const yaw = r() * Math.PI * 2, lean = 0.05 + r() * 0.12;
+      q.setFromEuler(new THREE.Euler(0, yaw, lean, 'YXZ'));
+      p.set(x, hit.point.y - 0.2, z); sc.set(1, H, 1); pt.setMatrixAt(np, m.compose(p, q, sc));
+      // the crown sits on the trunk's tip: follow the lean and the bend up the trunk
+      const tip = new THREE.Vector3(0.06, H, 0).applyQuaternion(q).add(p);
+      const fl = 4 + r() * 1.5; sc.set(fl, fl, fl); pc.setMatrixAt(np, m.compose(tip, new THREE.Quaternion().setFromAxisAngle(Y, r() * 6.28), sc));
+      np++;
+    }
+    pt.count = pc.count = np;
+    for (const o of [pt, pc]) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; group.add(o); }
+    group.userData.palms = np;
+  }
   group.userData.counts = { shrubs: shrub.count, trees: n };
   return group;
 }
