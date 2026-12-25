@@ -1,6 +1,6 @@
 {
   "note": "Edit this file on the walk branch to run fetch-walk-assets. Materials: CC0 scans from Poly Haven, committed to assets/walk/materials with their source pages. Photos: reference only, uploaded as a short-lived job artifact, never committed or shipped.",
-  "run": 2,
+  "run": 3,
   "materials": {
     "basalt": {
       "size": 3,
@@ -17,7 +17,8 @@
         "stone wall",
         "rock wall",
         "castle"
-      ]
+      ],
+      "pick": "rock_wall_08"
     },
     "laterite": {
       "size": 3,
@@ -29,7 +30,8 @@
       "keywords": [
         "laterite",
         "red stone"
-      ]
+      ],
+      "pick": "rock_wall_04"
     },
     "plaster": {
       "size": 4,
@@ -42,7 +44,8 @@
       ],
       "keywords": [
         "plaster"
-      ]
+      ],
+      "pick": "plaster_stone_wall_02"
     },
     "paving": {
       "size": 3,
@@ -56,7 +59,8 @@
         "cobblestone",
         "stone floor",
         "paving"
-      ]
+      ],
+      "pick": "stone_pavers"
     },
     "ground": {
       "size": 4,
@@ -96,7 +100,8 @@
       "keywords": [
         "roof tiles",
         "clay roof"
-      ]
+      ],
+      "pick": "clay_roof_tiles_02"
     },
     "sandstone": {
       "size": 4,
@@ -109,11 +114,12 @@
       "keywords": [
         "sandstone",
         "yellow stone"
-      ]
+      ],
+      "pick": "sandstone_blocks_05"
     }
   },
   "photos": {
-    "per_fort": 10,
+    "per_fort": 0,
     "forts": {
       "murud-janjira": [
         "Murud-Janjira",
@@ -134,65 +140,5 @@
         "Gwalior fort wall"
       ]
     }
-  },
-  "preview": {
-    "basalt": [
-      "defense_wall",
-      "defense_wall_02",
-      "old_stone_wall",
-      "old_stone_wall_02",
-      "medieval_blocks_02",
-      "medieval_blocks_06",
-      "rock_wall_08",
-      "mossy_stone_wall",
-      "coral_fort_wall_03",
-      "castle_wall_varriation",
-      "japanese_stone_wall",
-      "byzantine_stone_wall"
-    ],
-    "laterite": [
-      "coral_stone_wall",
-      "brick_wall_04",
-      "stone_pavers",
-      "rock_wall_04",
-      "rock_wall_05",
-      "red_sandstone_wall",
-      "rock_wall_03"
-    ],
-    "plaster": [
-      "beige_wall_001",
-      "beige_wall_002",
-      "clay_plaster",
-      "plaster_stone_wall_01",
-      "plaster_stone_wall_02",
-      "blue_plaster_weathered",
-      "painted_plaster_wall"
-    ],
-    "paving": [
-      "stone_pavers",
-      "monastery_stone_floor",
-      "red_sandstone_pavement",
-      "floor_pattern_02",
-      "cobblestone_large_01",
-      "seaworn_stone_tiles",
-      "concrete_pavement"
-    ],
-    "sandstone": [
-      "large_sandstone_blocks",
-      "large_sandstone_blocks_01",
-      "old_sandstone_02",
-      "yellow_stone_wall",
-      "sandstone_blocks_04",
-      "sandstone_blocks_05",
-      "sandstone_brick_wall_01",
-      "seaworn_sandstone_brick",
-      "red_sandstone_wall",
-      "white_sandstone_blocks_02"
-    ],
-    "tile": [
-      "clay_roof_tiles_02",
-      "clay_roof_tiles_03",
-      "roof_tiles"
-    ]
   }
 }
