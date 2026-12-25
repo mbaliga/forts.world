@@ -41,7 +41,7 @@ export const TRACE = {
   {"id":"today","year":"Today","label":"As mapped","short":"Today","lens":"none","summary":"The ruined, state-protected fort as OpenStreetMap maps it now on Terrarium terrain: the outline and wall line, with nearby roads. Moat and buildings are described but not mapped.","basis":"OSM ways inside the grid; Terrarium DEM. Constructed view: written descriptions only.","conjecture":"Heights are unknown (kerb-high on the documented layer). Missing: a plan with gate, tower, moat and building positions, and any survey heights.","sources":[],"facts":["Wikipedia \"Ganjam\" (quoting W.W. Hunter) and Orissa Guide / OdishaBytes pages (secondary): the fort is in ruins and protected by the state; conservation has cleared bushes, desilted the moat and built a road; the Rushikulya meets the Bay of Bengal nearby."]}
  ],
  "diffs": {
-  "1768": {"remove":["road-3","road-5","road-6","road-7","road-8","road-9","road-2","road-4","road-10"],"add":[],"modify":{"outline":{"ev":"inferred","conf":0.3,"name":"Fort outline · carried back, inferred","note":"the present mapped outline assumed unchanged since 1768; no plan of the fort was found"},"outline-wall":{"ev":"inferred","conf":0.3}}}
+  "1768": {"remove":["road-3","road-5","road-6","road-7","road-8","road-9","road-2","road-4","road-10"],"add":[],"modify":{"outline":{"ev":"inferred","conf":0.3,"name":"Fort outline · carried back, inferred","note":"the present mapped outline assumed unchanged since 1768; no plan of the fort was found"},"outline-wall":{"ev":"inferred","conf":0.3,"note":"inferred: the present mapped wall line assumed unchanged since 1768; no plan of the fort was found"}}}
  }
 };
 export default TRACE;
