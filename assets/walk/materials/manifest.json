@@ -1,0 +1,90 @@
+{
+  "basalt": {
+    "dir": "basalt",
+    "id": "castle_wall_slates",
+    "size": 3,
+    "name": "Castle Wall Slates",
+    "source": "https://polyhaven.com/a/castle_wall_slates",
+    "licence": "CC0",
+    "authors": [
+      "Rob Tuytel"
+    ]
+  },
+  "laterite": {
+    "dir": "laterite",
+    "id": "red_laterite_soil_stones",
+    "size": 3,
+    "name": "Red Laterite Soil Stones",
+    "source": "https://polyhaven.com/a/red_laterite_soil_stones",
+    "licence": "CC0",
+    "authors": [
+      "Amal Kumar"
+    ]
+  },
+  "plaster": {
+    "dir": "plaster",
+    "id": "plastered_stone_wall",
+    "size": 4,
+    "name": "Plastered Stone Wall",
+    "source": "https://polyhaven.com/a/plastered_stone_wall",
+    "licence": "CC0",
+    "authors": [
+      "Rob Tuytel"
+    ]
+  },
+  "paving": {
+    "dir": "paving",
+    "id": "cobblestone_floor_08",
+    "size": 3,
+    "name": "Cobblestone Floor 08",
+    "source": "https://polyhaven.com/a/cobblestone_floor_08",
+    "licence": "CC0",
+    "authors": [
+      "Rob Tuytel"
+    ]
+  },
+  "ground": {
+    "dir": "ground",
+    "id": "dry_ground_rocks",
+    "size": 4,
+    "name": "Dry Ground Rocks",
+    "source": "https://polyhaven.com/a/dry_ground_rocks",
+    "licence": "CC0",
+    "authors": [
+      "Rob Tuytel"
+    ]
+  },
+  "wood": {
+    "dir": "wood",
+    "id": "wood_planks_grey",
+    "size": 2,
+    "name": "Wood Planks Grey",
+    "source": "https://polyhaven.com/a/wood_planks_grey",
+    "licence": "CC0",
+    "authors": [
+      "Rob Tuytel"
+    ]
+  },
+  "tile": {
+    "dir": "tile",
+    "id": "clay_roof_tiles",
+    "size": 2,
+    "name": "Clay Roof Tiles",
+    "source": "https://polyhaven.com/a/clay_roof_tiles",
+    "licence": "CC0",
+    "authors": [
+      "Amal Kumar"
+    ]
+  },
+  "sandstone": {
+    "dir": "sandstone",
+    "id": "sandstone_blocks_08",
+    "size": 4,
+    "name": "Sandstone Blocks 08",
+    "source": "https://polyhaven.com/a/sandstone_blocks_08",
+    "licence": "CC0",
+    "authors": [
+      "Rob Tuytel"
+    ]
+  }
+}
