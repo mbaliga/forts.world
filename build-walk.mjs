@@ -23,7 +23,7 @@ const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:search" content="${esc(META.search)}">
 <title>${esc(META.name)}, walk in first person · forts.world</title>
 <style>
@@ -71,9 +71,9 @@ body.touch .keys { display: none; } body:not(.touch) .touchonly { display: none;
 #intro .sub { color: var(--dim); margin: 0 0 14px; }
 #intro p { margin: 0 0 12px; }
 #intro ul { margin: 0 0 16px; padding: 0; list-style: none; display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; font-size: 14px; }
-#intro ul li { display: contents; } #intro kbd { font: 600 12px ui-monospace, Menlo, monospace; background: rgba(255,255,255,.12); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
+#intro ul li { display: contents; } #intro .ks { display: flex; gap: 4px; } #intro kbd { font: 600 12px ui-monospace, Menlo, monospace; background: rgba(255,255,255,.12); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
 #intro .note { color: var(--dim); font-size: 13px; }
-#intro .credit { color: var(--dim); font-size: 12px; line-height: 1.5; margin: 10px 0 0; } #intro .credit a { color: var(--ink); }
+#intro .credit { color: rgba(244,239,230,.86); font-size: 12px; line-height: 1.5; margin: 10px 0 0; } #intro .credit a, #loading a { color: var(--ink); }
 #start { margin-top: 6px; width: 100%; padding: 13px; border: 0; border-radius: 12px; background: #f2ede4; color: #17140f; font-weight: 600; font-size: 16px; cursor: pointer; }
 #start:disabled { opacity: .5; cursor: progress; }
 #loading { color: var(--dim); font-size: 13px; text-align: center; margin-top: 8px; }
@@ -116,8 +116,8 @@ body.touch .keys { display: none; } body:not(.touch) .touchonly { display: none;
     <ul class="keys">
       <li><kbd>W A S D</kbd><span>Walk · hold <kbd>Shift</kbd> to run · <kbd>Space</kbd> to jump</span></li>
       <li><kbd>Mouse</kbd><span>Look around (click the view first; <kbd>Esc</kbd> frees the mouse)</span></li>
-      <li><kbd>M</kbd> <kbd>1–9</kbd><span>Places to jump to</span></li>
-      <li><kbd>V</kbd> <kbd>L</kbd><span>Evidence view · time of day</span></li>
+      <li><span class="ks"><kbd>M</kbd> <kbd>1–9</kbd></span><span>Places to jump to</span></li>
+      <li><span class="ks"><kbd>V</kbd> <kbd>L</kbd></span><span>Evidence view · time of day</span></li>
     </ul>
     <ul class="touchonly">
       <li><kbd>Left thumb</kbd><span>Drag in the lower left to walk; push to the edge to run</span></li>
@@ -127,7 +127,7 @@ body.touch .keys { display: none; } body:not(.touch) .touchonly { display: none;
     <p class="note">${esc(META.note)}</p>
     <p class="credit">Contains map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Stone textures: Poly Haven (CC0). Built with three.js and three-mesh-bvh (MIT). <a href="/NOTICE" target="_blank" rel="noopener">Notices</a> · <a href="/">forts.world</a></p>
     <button id="start" disabled>Enter the fort</button>
-    <div id="loading">Building the fort…</div>
+    <div id="loading" role="status">Building the fort…</div>
   </div>
 </div>
 <script>requestAnimationFrame(function(){setTimeout(function(){

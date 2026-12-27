@@ -18,7 +18,7 @@ hand-built or plan-traced scenes.
 | `web/home/` | The home page and time map: the site's front page (`/`). Viewpoint layers, relief contours, a fisheye timeline. Data built by `tools/world/build-home.mjs` |
 | `web/forts-of-the-world/` | The atlas (`/atlas/`): every site, search, filters, records and a 3D viewer (its data bundle is generated) |
 | `web/wiki/` | The public wiki (`/wiki/`): search, country pages and a page for every site, with history only where it can be sourced. Data built by `tools/wiki/build-site.mjs` into `web/wiki/data/` |
-| `web/fort-search/` | Fort search with a Leaflet map |
+| `web/fort-search/` | Fort search with a MapLibre map on OpenFreeMap tiles |
 | `data/` | Site tables (`sites.csv`, `world/`), plans and photos with their licences (`plans/`), open geometry (`geometry/`), traces (`traces/`) |
 | `docs/fort-fidelity/` | The programme: `WORKFLOW.md`, `STANDARD.md`, the ledger (`ledger.csv`, one row per site), pipeline design, run notes |
 | `docs/research/` | Per-fort research passes (documented versus inferred) |
@@ -70,8 +70,6 @@ comes in through GitHub Actions, started by editing a request file and pushing t
 - The full game page bundles the 50 MB trace index, which is over Pages' 25 MiB file limit. Split the index into
   shards loaded on demand (or serve it from R2) before the game itself goes on the site. The map page and the
   ten-forts page fit.
-- `web/fort-search` draws its base map from `tile.openstreetmap.org`, whose usage policy does not allow heavy public
-  traffic. Switch to a free tile service meant for it (for example OpenFreeMap) or self-hosted tiles.
 - 30 legacy tests fail, as they did in IN-RTS before the move (outdated counts and scene expectations from earlier
   phases). New work should not add to them.
 

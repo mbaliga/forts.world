@@ -18,7 +18,7 @@
 /* Night, mapped onto each page's own variables */
 :root[data-theme="dark"] {
   /* home and wiki */
-  --paper: #0f1316; --sea: #0f1316; --land: #151b1f; --coast: rgba(233,237,238,.28); --ink: #e9edee; --mute: #9aa4a6; --faint: #5f6a6d;
+  --paper: #0f1316; --sea: #0f1316; --land: #151b1f; --coast: rgba(233,237,238,.28); --ink: #e9edee; --mute: #9aa4a6; --faint: #7f8a8d;
   --line: rgba(233,237,238,.12); --glass: rgba(15,19,22,.68); --fog: rgba(15,19,22,.82); --halo: rgba(15,19,22,.9); --dot: rgba(233,237,238,.7);
   --accent: #e0a458;
   --serif: var(--fw-sans); /* Night is one sans-serif throughout */

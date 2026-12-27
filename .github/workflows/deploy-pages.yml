@@ -33,6 +33,15 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: corepack enable && pnpm i --frozen-lockfile
+      # The evidence check (every cited OSM id exists, inferred parts say so). On main a failure stops the deploy,
+      # so the live site never publishes a trace that breaks the standard; on dev it is a warning and the preview still updates.
+      - name: Evidence check
+        run: |
+          if node tools/check_sources.mjs > check.log 2>&1; then tail -1 check.log
+          else grep -E "ERROR" check.log | head -50; tail -1 check.log
+            if [ "${GITHUB_REF_NAME}" = "main" ]; then echo "::error::The evidence check failed, so the live site was not updated."; exit 1
+            else echo "::warning::The evidence check failed; the dev preview is updated anyway."; fi
+          fi
       - name: Build the site data, the atlas bundle and the ten-forts page
         run: |
           node tools/world/build-home.mjs web/home/data
