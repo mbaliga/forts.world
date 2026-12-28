@@ -72,3 +72,24 @@ export function gateTowers({ wallPath, gateAt, id, r = 5, h, hNote, basis, eras,
 }
 // rectangle polygon centred at c, w x d metres, rotated rot degrees (counter-clockwise from +x)
 export function rectAt(c, w, d, rot = 0) { const a = rot * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a); return [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]].map(([x, y]) => [+(c[0] + x * ca - y * sa).toFixed(1), +(c[1] + x * sa + y * ca).toFixed(1)]); }
+
+// Clip an open polyline to the square [-lim, lim]^2 (the terrain window). Returns stretches of >= 2 points, each at least minLen metres long.
+export function clipPathToBox(path, lim, minLen = 6) {
+  const out = []; let cur = [];
+  const flush = () => { if (cur.length >= 2 && plen(cur) >= minLen) out.push(cur); cur = []; };
+  for (let i = 0; i < path.length - 1; i++) {
+    const [x0, y0] = path[i], [x1, y1] = path[i + 1], dx = x1 - x0, dy = y1 - y0;
+    let t0 = 0, t1 = 1, ok = true;
+    for (const [p, q] of [[-dx, x0 + lim], [dx, lim - x0], [-dy, y0 + lim], [dy, lim - y0]]) {
+      if (p === 0) { if (q < 0) ok = false; } else { const r = q / p; if (p < 0) { if (r > t1) ok = false; else if (r > t0) t0 = r; } else { if (r < t0) ok = false; else if (r < t1) t1 = r; } }
+    }
+    if (!ok || t0 > t1) { flush(); continue; }
+    const a = [+(x0 + t0 * dx).toFixed(1), +(y0 + t0 * dy).toFixed(1)], b = [+(x0 + t1 * dx).toFixed(1), +(y0 + t1 * dy).toFixed(1)];
+    if (cur.length && (cur[cur.length - 1][0] !== a[0] || cur[cur.length - 1][1] !== a[1])) flush();
+    if (!cur.length) cur.push(a);
+    cur.push(b);
+    if (t1 < 1) flush();
+  }
+  flush();
+  return out;
+}
