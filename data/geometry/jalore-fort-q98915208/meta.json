@@ -2,9 +2,9 @@
  "id": "jalore-fort-q98915208",
  "lat": 25.336944,
  "lon": 72.616111,
- "radiusM": 800,
+ "radiusM": 1400,
  "osm": true,
  "tiles": 9,
- "fetched": "2026-11-14T18:35:12.064Z",
+ "fetched": "2026-12-25T22:05:42.480Z",
  "licence": "OSM ODbL; Terrarium per AWS Open Data docs"
 }
