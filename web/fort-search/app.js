@@ -14,7 +14,7 @@ try { const d = new Intl.DisplayNames(['en'], { type: 'region' }); regionName = 
 
 // ---- data (column arrays; map-only items are appended when asked for)
 const D = { id: [], name: [], native: [], cc: [], lat: [], lon: [], kind: [], sl: [], flags: [], admin: [], prog: [], status: [] };
-let nNotable = 0, TL = null; let moreP = Promise.resolve();
+let nNotable = 0, TL = null; let moreP = null, loadMore = () => Promise.resolve();
 const vocab = new Map();        // token -> number[] of item indexes
 let vocabSorted = [];
 const addIndex = (from, to) => {
@@ -165,7 +165,7 @@ map.on('moveend', () => {
 });
 
 // ---- controls
-$('#q').addEventListener('input', refresh);
+$('#q').addEventListener('input', () => { loadMore(); refresh(); });
 $('#q').addEventListener('keydown', (e) => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = Math.min(st.hits.length - 1, Math.max(0, st.sel + (e.key === 'ArrowDown' ? 1 : -1))); st.sel = n; document.querySelectorAll('#results li').forEach((li) => li.classList.toggle('sel', +li.dataset.n === n)); document.querySelector('#results li.sel')?.scrollIntoView({ block: 'nearest' }); }
   else if (e.key === 'Enter') pick(st.sel >= 0 ? st.sel : 0);
@@ -176,7 +176,7 @@ $('#chips').addEventListener('click', async (e) => {
   const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
   if (b.dataset.k) { on ? st.kinds.add(+b.dataset.k) : st.kinds.delete(+b.dataset.k); }
   else if (b.dataset.f === 'prog') st.prog = on;
-  else if (b.dataset.f === 'osm') { st.osm = on; if (on && !st.mapOnlyLoaded) { st.mapOnlyLoaded = true; b.disabled = true; try { await moreP; const O = await getJSON('data/search-osm.json'), s = D.id.length; for (let i = 0; i < O.n; i++) { D.id.push(O.id[i]); D.name.push(O.name[i]); D.native.push(''); D.cc.push(O.cc[i]); D.lat.push(O.lat[i]); D.lon.push(O.lon[i]); D.kind.push(O.kind[i]); D.sl.push(0); D.flags.push(FL.OSM); D.admin.push(''); D.prog.push(''); D.status.push(''); } addIndex(s, D.id.length); } catch (err) { console.error(err); } b.disabled = false; } }
+  else if (b.dataset.f === 'osm') { st.osm = on; if (on && !st.mapOnlyLoaded) { st.mapOnlyLoaded = true; b.disabled = true; try { await loadMore(); const O = await getJSON('data/search-osm.json'), s = D.id.length; for (let i = 0; i < O.n; i++) { D.id.push(O.id[i]); D.name.push(O.name[i]); D.native.push(''); D.cc.push(O.cc[i]); D.lat.push(O.lat[i]); D.lon.push(O.lon[i]); D.kind.push(O.kind[i]); D.sl.push(0); D.flags.push(FL.OSM); D.admin.push(''); D.prog.push(''); D.status.push(''); } addIndex(s, D.id.length); } catch (err) { console.error(err); } b.disabled = false; } }
   refresh(); draw();
 });
 
@@ -187,14 +187,14 @@ $('#chips').addEventListener('click', async (e) => {
     for (const k of Object.keys(D)) D[k] = S[k] || [];
     nNotable = S.n; TL = T;
     addIndex(0, nNotable);
-    // The rest of the notable sites come in a second file, after the first results are on screen.
-    if (S.more) moreP = getJSON('data/' + S.more).then((M) => {
+    // The rest of the notable sites come in a second file, fetched on the first search or map-only request, not on every visit.
+    if (S.more) loadMore = () => (moreP = moreP || getJSON('data/' + S.more).then((M) => {
       const s0 = D.id.length; for (const k of Object.keys(D)) if (M[k]) D[k].push(...M[k]);
       nNotable += M.n; addIndex(s0, D.id.length); if ($('#q').value.trim()) refresh(); draw();
-    }).catch((err) => console.error(err));
+    }).catch((err) => { moreP = null; console.error(err); }));
     const h = location.hash.slice(1).split('/').map(Number);
     if (h.length === 3 && h.every(Number.isFinite)) map.jumpTo({ center: [h[2], h[1]], zoom: h[0] - 1 });
-    const q0 = new URLSearchParams(location.search).get('q'); if (q0) $('#q').value = q0;
+    const q0 = new URLSearchParams(location.search).get('q'); if (q0) { $('#q').value = q0; loadMore(); }
     $('#count').textContent = `${(S.total || nNotable).toLocaleString()} notable sites`;
     refresh(); draw();
   } catch (err) { $('#count').textContent = 'Could not load data (' + err.message + ')'; console.error(err); }

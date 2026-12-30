@@ -56,7 +56,8 @@ if (!cache) {
     const f = path.join(ldir, id + '.trace.js'); if (!fs.existsSync(f)) continue;
     try {
       const { TRACE } = await import(pathToFileURL(f).href);
-      const d = digest({ ...TRACE, elements: TRACE.elements || [], evidence: TRACE.evidence || evidenceSummary(TRACE) });
+      const els = (TRACE.elements || []).filter((e) => e && e.ev && typeof e.src === 'string');   // count and classify the same elements
+      const d = digest({ ...TRACE, elements: els, evidence: evidenceSummary({ elements: els }) });
       digests.set(id, { ...digests.get(id), tier: d.tier, status: d.status, el: d.el, ev: d.ev, hand: 1 });
     } catch (e) { console.warn('hand trace', id, e.message); }
   }

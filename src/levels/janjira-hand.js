@@ -169,7 +169,7 @@ export default {
       sources: ['JAN-07', 'JAN-18', 'JAN-19', 'JAN-03'] },
     { id: '1774', year: '1774', label: 'Dalrymple\'s survey', short: 'Siddi stronghold', lens: 'engraving',
       summary: 'The Siddi stronghold in its prime: the palace roofed, guns on every bastion, the fleet at anchor.',
-      basis: 'Layout from the inset plan and sea view on Alexander Dalrymple\'s chart of 1774 (survey by A. Werner). Buildings follow the 1883 Gazetteer\'s account of the fort before the fire of 1860.',
+      basis: 'Outline traced from a recent drone photograph whose source is not recorded; buildings named and placed after the inset plan and sea view on Alexander Dalrymple\'s chart of 1774 (survey by A. Werner). They follow the 1883 Gazetteer\'s account of the fort before the fire of 1860.',
       conjecture: 'No drawing of the interior survives from this date: building heights, roofs and colours are reconstructed. The palace footprint (40 × 36 m) is measured from a drone photograph; its four storeys follow Sohoni.',
       sources: ['JAN-03', 'JAN-05', 'JAN-06', 'JAN-19', 'JAN-18'] },
     { id: '1933', year: '1933', label: 'The Nawab\'s investiture', short: 'Investiture photographs', lens: 'albumen',

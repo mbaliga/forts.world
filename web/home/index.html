@@ -461,7 +461,7 @@ body.fw-home.fw-scrolled .fwbar { background: color-mix(in srgb, var(--fw-bg) 88
         <a href="/atlas/">Browse every fort <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3l5 5-5 5"/></svg></a>
       </nav>
     </div>
-    <div class="seen plate frieze" id="seen"><img id="seenImg" alt="" src="img/people/today.webp"><span class="label" style="color:var(--onmute)">Seen by</span><b id="seenWho">You, today</b><span class="s2" id="seenScript"></span><span class="m" id="seenWhere">2026</span><span class="note" id="seenNote" hidden>South at the top, as he drew it</span></div>
+    <div class="seen plate frieze" id="seen"><img id="seenImg" alt="" src="img/people/today.webp"><span class="label" style="color:var(--onmute)">Seen by</span><b id="seenWho">You, today</b><span class="s2" id="seenScript"></span><span class="m" id="seenWhere">2026</span><span class="m" id="seenAI" style="opacity:.85">Illustration made with AI</span><span class="note" id="seenNote" hidden>South at the top, as he drew it</span></div>
   </section>
 
   <section class="wrap section" id="recon">
@@ -751,7 +751,7 @@ const chord = () => { blip(523, .05); setTimeout(() => blip(784, .08), 60); };
 // ---------- counter ----------
 const COUNTS = [[143209, 'mapped'], [82611, 'registered'], [206, 'researched'], [57, 'rebuilt']];
 // the same counts, large, under the hero: each with a textured bar for its share of the register
-const FIG_LABEL = { mapped: 'fortified places on the map', registered: 'checked into the register', researched: 'researched by hand', rebuilt: 'rebuilt in 3D by hand' };
+const FIG_LABEL = { mapped: 'fortified places on the map', registered: 'checked into the register', researched: 'researched by hand', rebuilt: 'traced by hand into models' };
 function runCounters() {
   document.querySelectorAll('[data-counter]').forEach((el) => { el.innerHTML = COUNTS.map(([n, l], i) => `${i ? '<i>|</i>' : ''}<span><b data-n="${n}">0</b> ${l}</span>`).join(''); });
   const top = Math.log10(Math.max(10, ...COUNTS.map((c) => c[0])));
@@ -1112,7 +1112,7 @@ paintWalks();
 function paintRecon(PL = {}) {
   const el = document.getElementById('wonders');
   el.innerHTML = RECON.map(([n, , , m, id, cult, sc]) => { const p = PL[reconId(n)];
-    return `<a class="rcard plate frieze" data-cult="${cult}" ${id ? `href="${SITE}/ten-forts.html?fort=${id}" target="_blank" rel="noopener"` : `href="/wiki/#/site/${reconId(n)}"`}><div class="rplan">${p ? planSVG(p) : '<span class="m">No plan traced yet</span>'}</div><div><div class="nm"><b>${n}</b><span class="s2">${sc}</span></div><span class="chips">${m.map((x) => `<span class="chip">${x[0]}</span>`).join('')}</span><span class="m">${id ? 'Walk it' : 'In progress'}${p ? ' / plan as modelled' : ''}</span></div></a>`; }).join('');
+    return `<a class="rcard plate frieze" data-cult="${cult}" ${id ? (PHOTO_WALK[id] ? `href="${PHOTO_WALK[id]}"` : `href="${SITE}/ten-forts.html?fort=${id}" target="_blank" rel="noopener"`) : `href="/wiki/#/site/${reconId(n)}"`}><div class="rplan">${p ? planSVG(p) : '<span class="m">No plan traced yet</span>'}</div><div><div class="nm"><b>${n}</b><span class="s2">${sc}</span></div><span class="chips">${m.map((x) => `<span class="chip">${x[0]}</span>`).join('')}</span><span class="m">${id ? 'Walk it' : 'In progress'}${p ? ' / plan as modelled' : ''}</span></div></a>`; }).join('');
   el.querySelectorAll('.rcard').forEach((c) => applyCulture(c.dataset.cult, c));
 }
 paintRecon();
@@ -1145,7 +1145,7 @@ fetch(DATA + 'survey.json').then((r) => r.json()).then((S) => {
   document.querySelectorAll('.scope button').forEach((b) => b.addEventListener('click', () => { blip(700, .04); paintSurvey(S, b.dataset.scope); }));
   document.getElementById('facts').innerHTML = `<span><b>${nf(S.mapped)}</b> sites on the map</span><span><b>${nf(S.passes)}</b> research passes written</span><span><b>${nf(S.plans)}</b> plan sets held</span><span><b>${nf(S.excluded)}</b> entries excluded as not fortifications</span>`;
   COUNTS.splice(0, COUNTS.length, [S.mapped, 'mapped'], [S.ledger, 'registered'], [S.world.curated + S.world.plan, 'researched'], [S.authored || 57, 'rebuilt']);
-  if (S.authored) document.getElementById('reconHead').textContent = `${nf(S.authored)} forts rebuilt by hand so far, each at the periods its sources allow.`;
+  if (S.authored) document.getElementById('reconHead').textContent = `${nf(S.authored)} forts traced by hand so far. These ${RECON.length} have scenes at the periods their sources allow; ${RECON.filter((r) => r[4]).length} open to walk in.`;
   if (typeof countersRun !== 'undefined' && countersRun) runCounters();
   const GH = 'https://github.com/mbaliga/forts.world/blob/dev/docs/fort-fidelity/';
   document.getElementById('loglist').innerHTML = S.log.slice(0, 6).map((l) => `<a class="logrow" href="${GH}${l.file}" target="_blank" rel="noopener"><time datetime="${l.date}">${fmt(new Date(l.date + 'T00:00:00Z'))}</time><b>${l.title.replace(/^./, (c) => c.toUpperCase())}</b><span>run note</span></a>`).join('');
@@ -1276,7 +1276,7 @@ function showRecon(i) { revealRight();
   card.innerHTML = `<button class="x" aria-label="Close">×</button><h4>${n}</h4><span class="s">${sc}</span><span class="meta">${CULTURES[cult].name} / rebuilt in 3D / ${moments.length} moments</span>
     <span class="chips">${moments.map((m) => `<span class="chip${m === near ? ' near' : ''}">${m[0]}</span>`).join('')}</span>
     <p>Closest to ${yearText(y)}: <b style="color:var(--on)">${near[0]}</b></p>
-    ${id ? `<a class="go" href="${SITE}/ten-forts.html?fort=${id}" target="_blank" rel="noopener">Walk inside</a>` : '<p>Its scenes are in the game build, not yet online.</p>'}`;
+    ${id ? (PHOTO_WALK[id] ? `<a class="go" href="${PHOTO_WALK[id]}">Walk inside</a>` : `<a class="go" href="${SITE}/ten-forts.html?fort=${id}" target="_blank" rel="noopener">Walk inside</a>`) : '<p>Its scenes are in the game build, not yet online.</p>'}`;
   card.hidden = false; card.querySelector('.x').onclick = closeCard;
 }
 function showSite(i) { revealRight();
@@ -1324,7 +1324,7 @@ function dropIn(mode, sx, sy) {
   if (near.km < 4 && r[4]) {
     big.flyTo(ll[0], ll[1], 40, 1.2, 1500, () => {
       const url = `${SITE}/ten-forts.html?fort=${r[4]}&mode=${mode}&at=${ll[1].toFixed(5)},${ll[0].toFixed(5)}&era=${tl.year}&heading=${Math.round(((big.br || 0) * 180 / Math.PI + 360) % 360)}`;
-      location.href = url; });
+      location.href = PHOTO_WALK[r[4]] || url; });
     return; }
   big.flyTo(ll[0], ll[1], mode === 'fly' ? 18 : 30, mode === 'fly' ? 1.05 : 1.2, 1500, () => {
     const el = demAt(DEM.g30, ll[0], ll[1]);
