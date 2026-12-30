@@ -3,7 +3,7 @@
 // wall and the texel density is the same everywhere. Extras baked into the shader:
 //   macro variation   a low-frequency tint so a 4 m tile does not visibly repeat over a 300 m wall;
 //   tide line         stone below about 1.8 m (sea level is 0) is darker, wetter and greener, as on the real fort;
-//   evidence tint     when uEvidence is on, surfaces marked "assumed" are washed amber (see main.js).
+//   evidence tint     when uEvidence is on, surfaces marked "assumed" are washed rose (see main.js); amber is kept for plan-traced parts in the atlas.
 import * as THREE from 'three';
 
 export const SHARED = { uEvidence: { value: 0 }, uMacro: { value: null }, uTime: { value: 0 } };
@@ -79,7 +79,7 @@ export function triplanar(set, o = {}) {
           sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, vec3(0.25, 0.2, 0.16) * (0.75 + 0.5 * mN) * macV, steep * 0.8);
         }
         diffuseColor *= sampledDiffuseColor;
-        diffuseColor.rgb = mix(diffuseColor.rgb, mix(diffuseColor.rgb, vec3(0.95, 0.62, 0.22), 0.55), uEvidence * uAssumed);`)
+        diffuseColor.rgb = mix(diffuseColor.rgb, mix(diffuseColor.rgb, vec3(0.86, 0.36, 0.56), 0.55), uEvidence * uAssumed);`)
       .replace('#include <roughnessmap_fragment>', `
         float roughnessFactor = roughness;
         vec4 texelRoughness = triS(roughnessMap, triP, triWt);

@@ -444,7 +444,7 @@ body.fw-home.fw-scrolled .fwbar { background: color-mix(in srgb, var(--fw-bg) 88
   <section class="wrap" aria-label="The survey in numbers">
     <div class="figs" data-figures></div>
     <div class="figs-note">How the numbers fit together <button class="fw-i" type="button" data-tip="figs-tip" aria-label="How the numbers fit together">i</button></div>
-    <div hidden id="figs-tip"><p><b>On the map:</b> every fortified place found in open map and reference data, dated or not.</p><p><b>In the register:</b> the ones checked, merged and given a record of their own.</p><p><b>Researched by hand:</b> forts whose history has been read, with each period dated.</p><p><b>Rebuilt in 3D:</b> forts modelled by hand from their plans and terrain. The bars are on a log scale.</p></div>
+    <div hidden id="figs-tip"><p><b>On the map:</b> every fortified place found in open map and reference data, dated or not.</p><p><b>In the register:</b> the ones checked, merged and given a record of their own.</p><p><b>Researched by hand:</b> forts whose history has been read, with each period dated.</p><p><b>Traced by hand:</b> forts whose model a person has curated, from mapped data and research and, for a few, a historic plan. The bars are on a log scale.</p></div>
   </section>
 
   <section class="wrap sec" id="walk">
@@ -749,7 +749,7 @@ function blip(f = 660, d = .05, vol = .03) {
 const chord = () => { blip(523, .05); setTimeout(() => blip(784, .08), 60); };
 
 // ---------- counter ----------
-const COUNTS = [[143209, 'mapped'], [82611, 'registered'], [206, 'researched'], [57, 'rebuilt']];
+const COUNTS = [[143209, 'mapped'], [82611, 'registered'], [206, 'researched'], [49, 'rebuilt']];
 // the same counts, large, under the hero: each with a textured bar for its share of the register
 const FIG_LABEL = { mapped: 'fortified places on the map', registered: 'checked into the register', researched: 'researched by hand', rebuilt: 'traced by hand into models' };
 function runCounters() {
@@ -1144,7 +1144,7 @@ fetch(DATA + 'survey.json').then((r) => r.json()).then((S) => {
   paintSurvey(S, 'world');
   document.querySelectorAll('.scope button').forEach((b) => b.addEventListener('click', () => { blip(700, .04); paintSurvey(S, b.dataset.scope); }));
   document.getElementById('facts').innerHTML = `<span><b>${nf(S.mapped)}</b> sites on the map</span><span><b>${nf(S.passes)}</b> research passes written</span><span><b>${nf(S.plans)}</b> plan sets held</span><span><b>${nf(S.excluded)}</b> entries excluded as not fortifications</span>`;
-  COUNTS.splice(0, COUNTS.length, [S.mapped, 'mapped'], [S.ledger, 'registered'], [S.world.curated + S.world.plan, 'researched'], [S.authored || 57, 'rebuilt']);
+  COUNTS.splice(0, COUNTS.length, [S.mapped, 'mapped'], [S.ledger, 'registered'], [S.world.curated + S.world.plan, 'researched'], [S.authored || 49, 'rebuilt']);
   if (S.authored) document.getElementById('reconHead').textContent = `${nf(S.authored)} forts traced by hand so far. These ${RECON.length} have scenes at the periods their sources allow; ${RECON.filter((r) => r[4]).length} open to walk in.`;
   if (typeof countersRun !== 'undefined' && countersRun) runCounters();
   const GH = 'https://github.com/mbaliga/forts.world/blob/dev/docs/fort-fidelity/';

@@ -382,7 +382,7 @@ function updateLook() {
   if (!info) { el.hidden = true; return; }
   el.hidden = false;
   el.querySelector('b').textContent = info.name;
-  const tag = el.querySelector('i'); tag.textContent = info.ev === 'assumed' ? 'Assumed' : 'Mapped'; tag.className = info.ev === 'assumed' ? 'a' : 'd';
+  const tag = el.querySelector('i'); tag.textContent = info.ev === 'assumed' ? 'Assumed' : info.ev === 'documented' ? 'From a plan' : 'Mapped'; tag.className = info.ev === 'assumed' ? 'a' : 'd';
   el.querySelector('span').textContent = info.basis; el.classList.toggle('full', evidence);
 }
 

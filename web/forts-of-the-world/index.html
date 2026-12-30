@@ -194,9 +194,10 @@ async function getPacked(u) {
   return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
 }
 const FL = { WHS: 1, HER: 2, OSM: 4, PROG: 8, WP: 16, M3D: 32 };
-// the first ten forts also have the hand-built, walkable reconstruction of the Ten Forts of India set (ten-forts.html, by level id)
+// ten forts also have a hand-built game scene (ten-forts.html, by level id); the three with a walk open that instead
 const RECON = { 'murud-janjira': 'janjira-hand', sindhudurg: 'sindhudurg-hand', daulatabad: 'daulatabad-hand', golconda: 'golconda', gingee: 'gingee', gwalior: 'gwalior-hand', chittorgarh: 'chittorgarh-hand', kumbhalgarh: 'kumbhalgarh', mehrangarh: 'mehrangarh', jaisalmer: 'jaisalmer-hand' };
 const reconUrl = (id) => RECON[id] ? `/ten-forts.html?fort=${RECON[id]}` : null;
+const WALK = { 'murud-janjira': '/walk/murud-janjira/', sindhudurg: '/walk/sindhudurg/', gwalior: '/walk/gwalior/' };   // first-person walks, built from the traced model
 
 // ---------------------------------------------------------------- state
 const S = { kinds: new Set([1, 2, 3, 4]), only3d: false, whs: false, sel: null, cellsLoaded: new Map(), cellsPending: new Set() };
@@ -370,7 +371,7 @@ function showList() {
   $('#body').innerHTML = `<div class="sect">${esc(head)}</div><div class="list">${hits.map(rowHTML).join('') || '<p class="hint">Nothing matches. Try another spelling, a region, or clear the filters.</p>'}</div>
     <div class="sect">About this map</div>
     <p class="hint">${fmt(META.total)} sites: castles, forts, fortifications and fortified settlements (walled towns, ksour and kasbahs, hillforts, ringforts, brochs, oppida, kremlins, underground cities) that Wikidata lists with coordinates and a Wikipedia article or heritage listing; every OpenStreetMap castle, fort, fortified ruin and archaeological fortification (hillforts, ringforts, castros); and the IN-RTS programme's own gazetteer of South Asian forts. Map-only OpenStreetMap markers load as you zoom in.</p>
-    <p class="hint">${fmt(META.models)} sites have a 3D model: the mapped outline, walls, buildings and pit dwellings from OpenStreetMap on a 30 m terrain model. Most are automatic builds, not checked against historic plans; heights and pit depths are schematic unless mapped. Parts traced from historic plans are drawn in amber.${META.locationOnly ? ` For ${fmt(META.locationOnly)} of them OpenStreetMap has no mapped outline of the site (often only a point), so the model shows the terrain and the mapped surroundings.` : ''} Map-only markers (OpenStreetMap objects with no Wikidata record) have no model. The first ten forts (Murud-Janjira, Sindhudurg, Daulatabad, Golconda, Gingee, Gwalior, Chittorgarh, Kumbhalgarh, Mehrangarh and Jaisalmer) also open their hand-built, walkable reconstruction at three moments in their history.</p>
+    <p class="hint">${fmt(META.models)} sites have a 3D model: the mapped outline, walls, buildings and pit dwellings from OpenStreetMap on a 30 m terrain model. Most are automatic builds, not checked against historic plans; heights and pit depths are schematic unless mapped. Parts traced from historic plans are drawn in amber.${META.locationOnly ? ` For ${fmt(META.locationOnly)} of them OpenStreetMap has no mapped outline of the site (often only a point), so the model shows the terrain and the mapped surroundings.` : ''} Map-only markers (OpenStreetMap objects with no Wikidata record) have no model. Ten forts also open a hand-built scene at the periods their sources allow; Murud-Janjira, Sindhudurg and Gwalior open a first-person walk built from their traced model.</p>
     <p class="hint">Built ${esc(META.built)}. Sources: Wikidata (CC0), OpenStreetMap contributors (ODbL), Terrarium terrain tiles (Mapzen/AWS Open Data, SRTM-derived), Natural Earth (public domain).</p>`;
   draw();
 }
@@ -411,7 +412,7 @@ function renderDetail(r, d) {
     <button class="back" id="dback">← Results</button>
     <h2>${esc(r.name || '(unnamed site)')}</h2>${r.native ? `<div class="native">${esc(r.native)}</div>` : ''}
     ${r.flags & FL.M3D ? `<div><button class="btn" id="open3d">View the 3D model</button></div>` : `<p class="hint">No 3D model yet for this site${r.flags & FL.OSM ? '; it is an OpenStreetMap marker only' : ''}.</p>`}
-    ${reconUrl(r.id) ? `<div class="recon"><a class="btn ghost" href="${reconUrl(r.id)}" target="_blank" rel="noopener">Walk the constructed reconstruction</a><p class="hint">The hand-built version from the first Ten Forts of India: walk the fort at three moments in its history. Walls, roofs and colours are reconstructed from plans, views and photographs, not measured.</p></div>` : ''}
+    ${WALK[r.id] ? `<div class="recon"><a class="btn ghost" href="${WALK[r.id]}">Walk in first person</a><p class="hint">A first-person walk built from the traced model, with its Evidence view.</p></div>` : reconUrl(r.id) ? `<div class="recon"><a class="btn ghost" href="${reconUrl(r.id)}" target="_blank" rel="noopener">Walk the constructed reconstruction</a><p class="hint">A hand-built game scene of this fort at the periods its sources allow.</p></div>` : ''}
     <dl class="kv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
     <div class="links">${q ? `<a href="https://www.wikidata.org/wiki/${q}" target="_blank" rel="noopener">Wikidata ${q}</a>` : ''}${osmUrl ? `<a href="${osmUrl}" target="_blank" rel="noopener">OpenStreetMap</a>` : ''}<a href="https://www.openstreetmap.org/#map=17/${r.lat}/${r.lon}" target="_blank" rel="noopener">Open the area in OSM</a></div>
     <div id="mdet"></div></div>`;

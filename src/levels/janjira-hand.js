@@ -164,7 +164,7 @@ export default {
   eras: [
     { id: '1760', year: 'c. 1760', label: 'Maratha attack', short: 'Fort at war', lens: 'engraving',
       summary: 'The fort at war: every embrasure manned, the garrison under canvas, grain and powder stockpiled, Maratha boats offshore.',
-      basis: 'The indigenous map of a Maratha attack on Janjira, c. 1760 (Raja Dinkar Kelkar Museum, reproduced in Sohoni 2020, fig. 3). The fort itself is drawn as in Dalrymple\'s survey of 1774 and the 1883 Gazetteer\'s account of its defences.',
+      basis: 'The indigenous map of a Maratha attack on Janjira, c. 1760 (Raja Dinkar Kelkar Museum, reproduced in Sohoni 2020, fig. 3). The fort\'s outline is the drone-traced one used for every period; its buildings and defences follow Dalrymple\'s survey of 1774 and the 1883 Gazetteer\'s account.',
       conjecture: 'The siege map is not online, so the attacking boats are placed generically. The garrison camp, grain stores, livestock pens, armoury stores and gun crews are reconstructed from how Deccan forts provisioned for a siege, not from a record of Janjira.',
       sources: ['JAN-07', 'JAN-18', 'JAN-19', 'JAN-03'] },
     { id: '1774', year: '1774', label: 'Dalrymple\'s survey', short: 'Siddi stronghold', lens: 'engraving',

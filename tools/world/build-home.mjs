@@ -77,7 +77,8 @@ if (existsSync(ledgerPath)) {
   for (let i = 1; i < lines.length; i++) { if (!lines[i]) continue; const f = parseCsvLine(lines[i]);
     if (f[lh.status] === 'excluded') { excluded++; continue; }
     const c = evidenceClass(f[lh.tier_reached] || ''); total++; world[c]++;
-    if (gk && f[lh[gk]] === '1') authored++; // hand-built scenes (1 = authored)
+    // hand-built: marked authored in the ledger AND with a hand-curated trace in src/levels (a ledger mark alone is not a model)
+    if (gk && f[lh[gk]] === '1' && existsSync(new URL(`../../src/levels/${f[lh.site_id]}.trace.js`, import.meta.url))) authored++;
     (byCountry[f[lh.country]] ||= blank())[c]++;
     // "T2 needs: ..." in a hand-written note is a named gap: the record that would move this site up a tier
     const note = f[lh.notes_or_branch] || '', m = /T2 needs:?\s*([^.]{12,170}?)(?:\.\s+docs\/|\.\s*$|\.\s|$)/.exec(note);

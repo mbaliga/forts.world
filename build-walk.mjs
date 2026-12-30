@@ -27,7 +27,7 @@ const html = `<!DOCTYPE html>
 <meta name="claude:search" content="${esc(META.search)}">
 <title>${esc(META.name)}, walk in first person · forts.world</title>
 <style>
-:root { --ink: #f4efe6; --dim: rgba(244,239,230,.72); --glass: rgba(16,18,20,.58); --line: rgba(255,255,255,.14); --amber: #f2a03d; --green: #8fd0a4; }
+:root { --ink: #f4efe6; --dim: rgba(244,239,230,.72); --glass: rgba(16,18,20,.58); --line: rgba(255,255,255,.14); --amber: #f2a03d; --assumed: #e0709a; --green: #8fd0a4; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0f11; color: var(--ink);
   font: 15px/1.45 ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -43,7 +43,7 @@ button { font: inherit; color: inherit; }
 #title small { color: var(--dim); font-size: 12.5px; }
 #look { position: fixed; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 4; border-radius: 14px; padding: 8px 14px; max-width: min(560px, 92vw); text-align: center; pointer-events: none; }
 #look b { font-weight: 600; } #look i { font-style: normal; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; margin-left: 8px; padding: 2px 7px; border-radius: 99px; vertical-align: 1px; }
-#look i.a { background: rgba(242,160,61,.9); color: #1a1208; } #look i.d { background: rgba(143,208,164,.9); color: #0d1a12; }
+#look i.a { background: rgba(224,112,154,.92); color: #1a0810; } #look i.d { background: rgba(143,208,164,.9); color: #0d1a12; }
 #look span { display: none; color: var(--dim); font-size: 13px; margin-top: 4px; text-align: left; }
 #look.full span { display: block; } #look:not(.full) i { display: none; }
 #dot { position: fixed; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: rgba(255,255,255,.85); box-shadow: 0 0 0 1.5px rgba(0,0,0,.35); z-index: 3; pointer-events: none; }
@@ -112,7 +112,7 @@ body.touch #intro .keys { display: none; } body:not(.touch) #intro .touchonly { 
   <button id="help" class="glass" title="Help" aria-label="Help">?</button>
 </div>
 <div id="legend" class="glass" hidden>
-  <p><span class="sw" style="background:var(--amber)"></span>Amber: form assumed for the walk</p>
+  <p><span class="sw" style="background:var(--assumed)"></span>Rose: form assumed for the walk</p>
   <p><span class="sw" style="background:#cfc8bd"></span>Plain: ${esc(META.legendPlain || 'position from a plan or OpenStreetMap')}</p>
   <p>Look at anything to read what it rests on.</p>
 </div>
