@@ -1,6 +1,6 @@
 // Curation for Daulatabad (batch 2). Evidence and conflicts: docs/research/daulatabad-pass.md.
 // No open plan, survey drawing or dated image of the fort was found (Commons search: gazetteer and atlas pages only), and no source read gives a wall or tower height,
-// so this is an honest T1 with no constructed layer. The mapped lines (hill outline, cliff lines, wall lines, three gate nodes, Bharat Mata temple area,
+// so the documented layer is an honest T1. Constructed layer (added 2026-12-31): a schematic rampart on the mapped wall lines only, height assumed. The mapped lines (hill outline, cliff lines, wall lines, three gate nodes, Bharat Mata temple area,
 // Hathi Haud, Hemadpanti temple) are drawn as OSM maps them; the era split rests on dates in Wikipedia only.
 import { carryOver, levelInlandWaters } from './_common.mjs';
 
@@ -53,6 +53,17 @@ export default function curate(T, h) {
 
   for (const w of walls) if (!w.name) T.diffs['1633'].modify[w.id].name = null; // an unnamed outer line stays unmarked in the carried-back era too
 
+  // Constructed layer: Wikipedia (secondary) says Kataka is "a massive double rampart, featuring bastions and moats" and Ambarkot "consists of two defence walls".
+  // Only the mapped wall lines are raised; no ring is identified, no bastion or moat is placed (counts and positions are not written anywhere read).
+  const ER = ['1633', 'today'];
+  const cw = walls.filter((w) => !['wall-16', 'wall-17', 'wall-20', 'wall-30', 'wall-88'].includes(w.id)).map((w) => ({ id: `c-${w.id}`, kind: 'wall', path: w.path, closed: false, thick: 2.5, merlon: true, src: 'inferred', ev: 'schematic', conf: 0.15, eras: ER,
+    h: { v: 6, src: 'inferred', note: 'no wall height is written in any source read; 6 m is an assumption for a medieval curtain on rock' },
+    name: 'Rampart on a mapped wall line · schematic, 6 m assumed, ring not identified',
+    basis: 'Wikipedia "Daulatabad Fort" (secondary): the Kataka is a double rampart with bastions and moats and Ambarkot has two defence walls. The line is the OSM wall way, not a surveyed wall; one wall of the double pair is drawn.' }));
+  const cg = gateIds.filter((id) => h.byId(id).wall !== 'wall-16' && cw.some((c) => c.id === `c-${h.byId(id).wall}`)).map((id) => ({ id: `c-${id}`, kind: 'gate', wall: `c-${walls.find((w) => w.id === h.byId(id).wall).id}`, at: h.byId(id).at, w: 4, src: 'inferred', ev: 'schematic', conf: 0.1, eras: ER,
+    name: 'Gate opening · schematic, at the mapped OSM gate node', basis: 'OpenStreetMap node tagged historic=city_gate snapped to the mapped wall; no source read names or describes this gate, so only a plain opening is cut.' }));
+  T.constructed = [...cw, ...cg];
+
   T.eras = [
     { id: '1327', year: '1327', label: 'Muhammad bin Tughluq\'s capital', short: '1327', lens: 'none',
       summary: 'Devagiri as Muhammad bin Tughluq renamed it Daulatabad and moved his capital there (1327 or 1328): the rock fortress alone.',
@@ -69,7 +80,7 @@ export default function curate(T, h) {
     { id: 'today', year: 'Today', label: 'Ticketed monument', short: 'Monument', lens: 'none',
       summary: 'A ticketed monument on a rock about 200 m high, with long wall lines, a temple area, a large tank and the Mendha Top and other cannons.',
       basis: 'The OSM hill outline, scarp lines, wall lines, three gate nodes, three cannon markers, Hathi Haud, Hemadpanti temple and the Bharat Mata temple area.',
-      conjecture: 'Heights are unknown (kerb-high). The Chand Minar, Chini Mahal, the moat and the dark passage are not mapped and so not drawn.',
+      conjecture: 'Documented-layer heights are unknown (kerb-high); the ~built view raises the mapped wall lines 6 m (assumed). Not drawn: bastions, moats, the double-wall pairing, ring names, the scarp (smoothed in the 30 m DEM), the dark passage. The Chand Minar, Chini Mahal, the moat and the dark passage are not mapped and so not drawn.',
       sources: [],
       facts: ['The Chand Minar is attributed to Hasan Gangu Bahmani (1347-58) in one passage and dated 1446 in another (Wikipedia); no height is given there.', 'The fort is listed as owned by the Government of India and open to the public (Wikipedia).'] },
   ];
