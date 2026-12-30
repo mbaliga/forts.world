@@ -47,6 +47,20 @@ if (!cache) {
   for (const [id, f] of traceFiles) { try { digests.set(id, digest(JSON.parse(fs.readFileSync(path.join(tdir, f), 'utf8')))); } catch (e) { console.warn('bad trace', f, e.message); } if (++n % 10000 === 0) console.log(' traces', n, ((Date.now() - t0) / 1000 | 0) + 's'); }
   if (cachePath) fs.writeFileSync(cachePath, JSON.stringify({ srcTable, d: Object.fromEntries(digests) }));
 }
+// Where a fort has a hand-curated trace (src/levels/<id>.trace.js, what its walk and game scenes are built from),
+// report that one, not the automatic trace in data/traces, so the page matches the model its buttons open.
+{
+  const { evidenceSummary } = await import('../trace/schema.mjs');
+  const ldir = path.join(root, 'src/levels');
+  for (const id of digests.keys()) {
+    const f = path.join(ldir, id + '.trace.js'); if (!fs.existsSync(f)) continue;
+    try {
+      const { TRACE } = await import(pathToFileURL(f).href);
+      const d = digest({ ...TRACE, elements: TRACE.elements || [], evidence: TRACE.evidence || evidenceSummary(TRACE) });
+      digests.set(id, { ...digests.get(id), tier: d.tier, status: d.status, el: d.el, ev: d.ev, hand: 1 });
+    } catch (e) { console.warn('hand trace', id, e.message); }
+  }
+}
 
 // ---------- research passes: documented, inferred, conflicts and gaps, with the pass's own citations ----------
 const RES = path.join(root, 'docs/research'); const resFiles = fs.readdirSync(RES).filter((f) => f.endsWith('.md'));

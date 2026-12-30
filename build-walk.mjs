@@ -15,7 +15,7 @@ const { META } = await import(modPath);
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const r = await esbuild.build({
   entryPoints: ['src/walk/main.js'], bundle: true, format: 'iife', write: false, minify: min, alias: { 'walk-fort': modPath }, define: { __WALK_ASSETS__: JSON.stringify(assets) },
-  target: ['es2020'], legalComments: 'none', logLevel: 'warning',
+  target: ['es2020'], legalComments: 'eof', logLevel: 'warning',
 });
 const js = r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 
@@ -77,14 +77,14 @@ body.touch #speed { left: 50%; transform: translateX(-50%); bottom: auto; top: c
 #startfly:disabled { opacity: .5; cursor: progress; }
 #intro .opts { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; margin: 0 0 12px; color: var(--dim); }
 #intro .opts label { display: flex; gap: 7px; align-items: center; cursor: pointer; }
-body.touch .keys { display: none; } body:not(.touch) .touchonly { display: none; }
-#intro { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: radial-gradient(ellipse at 50% 30%, rgba(10,12,14,.35), rgba(10,12,14,.82)); }
+body.touch #intro .keys { display: none; } body:not(.touch) #intro .touchonly { display: none; }
+#intro { position: fixed; inset: 0; z-index: 10; display: grid; place-items: safe center; padding: 20px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; background: radial-gradient(ellipse at 50% 30%, rgba(10,12,14,.35), rgba(10,12,14,.82)); }
 #intro .card { max-width: 560px; border-radius: 20px; padding: 26px 26px 22px; }
 #intro h1 { margin: 0 0 4px; font: 600 30px/1.15 ui-serif, Georgia, "Times New Roman", serif; }
 #intro .sub { color: var(--dim); margin: 0 0 14px; }
 #intro p { margin: 0 0 12px; }
 #intro ul { margin: 0 0 16px; padding: 0; list-style: none; display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; font-size: 14px; }
-#intro ul li { display: contents; } #intro .ks { display: flex; gap: 4px; } #intro kbd { font: 600 12px ui-monospace, Menlo, monospace; background: rgba(255,255,255,.12); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
+#intro ul li { display: contents; } #intro .ks { display: flex; gap: 4px; } #intro ul > li > kbd { align-self: start; } #intro kbd { font: 600 12px ui-monospace, Menlo, monospace; background: rgba(255,255,255,.12); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
 #intro .note { color: var(--dim); font-size: 13px; }
 #intro .credit { color: rgba(244,239,230,.86); font-size: 12px; line-height: 1.5; margin: 10px 0 0; } #intro .credit a, #loading a { color: var(--ink); }
 #start { margin-top: 6px; width: 100%; padding: 13px; border: 0; border-radius: 12px; background: #f2ede4; color: #17140f; font-weight: 600; font-size: 16px; cursor: pointer; }
@@ -113,7 +113,7 @@ body.touch .keys { display: none; } body:not(.touch) .touchonly { display: none;
 </div>
 <div id="legend" class="glass" hidden>
   <p><span class="sw" style="background:var(--amber)"></span>Amber: form assumed for the walk</p>
-  <p><span class="sw" style="background:#cfc8bd"></span>Plain: position from the 1771 plan or OpenStreetMap</p>
+  <p><span class="sw" style="background:#cfc8bd"></span>Plain: ${esc(META.legendPlain || 'position from a plan or OpenStreetMap')}</p>
   <p>Look at anything to read what it rests on.</p>
 </div>
 <div id="places" class="glass" hidden><h3>Go to</h3><div id="placelist"></div></div>
@@ -143,7 +143,7 @@ body.touch .keys { display: none; } body:not(.touch) .touchonly { display: none;
       <li><kbd>Fly</kbd><span>Be the eagle: drag to steer, use the left stick to turn, climb and dive, hold Flap to gain speed; Land puts you on your feet</span></li>
     </ul>
     <p class="note">${esc(META.note)}</p>
-    <p class="credit">Contains map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Stone textures: Poly Haven (CC0). Built with three.js and three-mesh-bvh (MIT). <a href="/NOTICE" target="_blank" rel="noopener">Notices</a> · <a href="/">forts.world</a></p>
+    <p class="credit">Contains map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Stone textures: Poly Haven (CC0). Built with three.js and three-mesh-bvh (MIT). <a href="/NOTICE.txt" target="_blank" rel="noopener">Notices</a> · <a href="/">forts.world</a></p>
     <div class="opts"><label><input type="checkbox" id="calm"> Reduce motion</label><label><input type="checkbox" id="wind" checked> Wind sound when flying</label></div>
     <div class="two"><button id="start" disabled>Walk in</button><button id="startfly" disabled>Fly in as an eagle</button></div>
     <div id="loading" role="status">Building the fort…</div>

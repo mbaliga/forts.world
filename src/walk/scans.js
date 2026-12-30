@@ -6,7 +6,8 @@
 // fails to load, keeps its procedural stand-in, so the walk always opens. Only CC0 scans belong here (LICENSES.md).
 import * as THREE from 'three';
 
-export async function loadScans(base, renderer, maxAniso) {
+// only: the keys this fort uses (others are never fetched); small: load the 1024 px copies in <dir>/1k/ (phones)
+export async function loadScans(base, renderer, maxAniso, only = null, small = false) {
   let manifest;
   try {
     const r = await fetch(`${base}/materials/manifest.json`, { cache: 'force-cache' });
@@ -19,11 +20,11 @@ export async function loadScans(base, renderer, maxAniso) {
     if (srgb) t.colorSpace = THREE.SRGBColorSpace;
     res(t);
   }, undefined, () => res(null)));
-  const out = {};
-  await Promise.all(Object.entries(manifest).map(async ([key, m]) => {
+  const out = {}, sub = small ? '/1k' : '';
+  await Promise.all(Object.entries(manifest).filter(([key]) => !only || only.includes(key)).map(async ([key, m]) => {
     if (!m || !m.dir) return;
     const dir = `${base}/materials/${m.dir}`;
-    const [map, normalMap, roughMap] = await Promise.all([load(`${dir}/albedo.jpg`, true), load(`${dir}/normal.jpg`, false), load(`${dir}/rough.jpg`, false)]);
+    const [map, normalMap, roughMap] = await Promise.all([load(`${dir}${sub}/albedo.jpg`, true), load(`${dir}${sub}/normal.jpg`, false), load(`${dir}${sub}/rough.jpg`, false)]);
     if (map && normalMap && roughMap) out[key] = { map, normalMap, roughMap, size: m.size || 3, source: m.source || '' };
   }));
   return out;

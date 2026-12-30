@@ -5,13 +5,13 @@
 @font-face { font-family: "Geist Mono"; src: url("/shared/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
-  --fw-bg: #0f1316; --fw-bg2: #151b1f; --fw-ink: #e9edee; --fw-mute: #9aa4a6; --fw-faint: #5f6a6d;
+  --fw-bg: #0f1316; --fw-bg2: #151b1f; --fw-ink: #e9edee; --fw-mute: #9aa4a6; --fw-faint: #7f8a8d;
   --fw-line: rgba(233,237,238,.12); --fw-accent: #e0a458; --fw-accent-ink: #1a1206;
   --fw-sans: "Geist", "Helvetica Neue", Arial, system-ui, sans-serif; --fw-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --fw-pad: max(16px, env(safe-area-inset-left, 0px));
 }
 :root[data-theme="light"] {
-  --fw-bg: #f4f0e7; --fw-bg2: #fbf8f1; --fw-ink: #1d1a15; --fw-mute: #675f52; --fw-faint: #a39a8a;
+  --fw-bg: #f4f0e7; --fw-bg2: #fbf8f1; --fw-ink: #1d1a15; --fw-mute: #675f52; --fw-faint: #756d5e;
   --fw-line: rgba(40,32,22,.14); --fw-accent: #a8641c; --fw-accent-ink: #fff8ec;
 }
 

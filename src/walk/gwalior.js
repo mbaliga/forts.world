@@ -1,13 +1,13 @@
 // Gwalior Fort for the first-person walk: the sandstone plateau fort above Gwalior, with its chain of gates on the
 // north-east ramp, the palaces at the north end (Man Mandir with its glazed tiles and round towers) and Teli ka Mandir.
 // Built from the T2 trace: the plateau outline, the scarp wall line, roads, tanks and named buildings from OpenStreetMap;
-// the gates and the six palace footprints read from the 1901 plan (+-80 m and +-60 m); the ground from a 13 m elevation
+// the gates and the six palace footprints read from the 1908 Gwalior State Gazetteer plan (+-80 m and +-60 m); the ground from a 13 m elevation
 // model. Assumed and labelled: every height, the gates' and towers' form, the palaces' detail, Teli ka Mandir's base.
 import * as THREE from 'three';
 import { TRACE } from '../levels/gwalior.trace.js';
 import { P, Builder, box, prism, frustum, dome, inside, distToPoly, offset, densify } from './kit.js';
 
-const SRC = 'the 1901 plan of Gwalior Fort, registered to OpenStreetMap';
+const SRC = 'the 1908 Gwalior State Gazetteer plan of the fort, registered to OpenStreetMap';
 const L = {
   scarp: { name: 'Scarp wall', ev: 'mapped', basis: 'Line mapped in OpenStreetMap along the cliff edge. Its height (about 5 m above the ground behind it) and the merlons are assumed.' },
   wall: { name: 'Wall', ev: 'mapped', basis: 'Mapped in OpenStreetMap; height assumed.' },
@@ -307,10 +307,11 @@ function places(B, gates, manFront) {
 
 export const META = {
   id: 'gwalior', name: 'Gwalior Fort', sub: 'Hill fort, Madhya Pradesh · prototype',
-  lede: 'The sandstone plateau fort above Gwalior, built from the 1901 plan, today\'s map and the ground model',
+  lede: 'The sandstone plateau fort above Gwalior, built from the 1908 plan, today\'s map and the ground model',
   intro: 'You start at the foot of the road up. Climb through the chain of gates to Hathiya Pol, stand before the tiled front of Man Mandir and walk south to Teli ka Mandir.',
   placesHint: 'Jump to the gates, Man Mandir, Teli ka Mandir or Johar Kund',
-  note: 'Gates and palace footprints come from the 1901 plan, roads, walls and tanks from OpenStreetMap, and the ground from an elevation model. Heights, facades and interiors are assumed; turn on Evidence to see which.',
+  legendPlain: 'position from the 1908 plan or OpenStreetMap',
+  note: 'This walk mixes periods: gates and palace footprints come from the 1908 Gazetteer plan, roads, walls and tanks from today\'s OpenStreetMap, and the ground from an elevation model. The walls, the gates on the road up, Man Mandir and Teli ka Mandir still stand. Heights, facades and interiors are assumed; turn on Evidence to see which.',
   scanTint: { sandstone: 0xf6c995, paving: 0xe2c29a },   // photos: honey-buff sandstone walls and sandstone-flagged road
   search: 'Gwalior Fort first-person walk: a photoreal prototype of the hill fort for forts.world, with the gate chain, Man Mandir and its tiled towers, Teli ka Mandir and the scarp walls, and an evidence view of what is mapped and what is assumed.',
   sea: false, hills: null,

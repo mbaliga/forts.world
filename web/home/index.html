@@ -343,6 +343,7 @@ html, body { overflow-x: clip; }
   .side.right.tucked { transform: translateX(calc(100% - 22px)); } .side.left.tucked { transform: translateX(calc(-100% + 22px)); }
   .mbottom canvas { height: 46px; } .year { font-size: 22px; } .play { width: 32px; height: 32px; } .drop { width: 36px; height: 36px; }
 }
+.ai { display: block; font: 400 11px/1.4 var(--mono, monospace); color: var(--mute); margin: 2px 0 6px; }
 </style>
 <link rel="stylesheet" href="/shared/site.css">
 <style>
@@ -437,7 +438,7 @@ body.fw-home.fw-scrolled .fwbar { background: color-mix(in srgb, var(--fw-bg) 88
       <div class="lead-go"><a class="fw-cta" data-walk="janjira" href="/ten-forts.html?fort=janjira-hand&amp;mode=walk">Walk into Murud-Janjira</a><a class="txt" href="#atlas">See every fort</a></div>
     </div>
     <div class="cap">Murud-Janjira, 1774 <button class="fw-i" type="button" data-tip="lead-tip" aria-label="About this picture">i</button></div>
-    <div hidden id="lead-tip"><p><b>Plan and View of Gingerah</b>, after A. Werner's survey, engraved by P. Begbie and published by A. Dalrymple in 1774. Public domain.</p><p>Shown here as light on dark. Our model of the fort names its buildings from this sheet and later written accounts; its outline is traced from a recent drone photograph.</p></div>
+    <div hidden id="lead-tip"><p><b>Plan and View of Gingerah</b>, after A. Werner's survey, engraved by P. Begbie and published by A. Dalrymple in 1774. Public domain.</p><p>Shown here as light on dark. The walk places the buildings from this survey (made in 1771) and takes the outline from OpenStreetMap; heights and interiors are assumed, and its Evidence view shows which.</p></div>
   </section>
 
   <section class="wrap" aria-label="The survey in numbers">
@@ -471,7 +472,7 @@ body.fw-home.fw-scrolled .fwbar { background: color-mix(in srgb, var(--fw-bg) 88
 
   <section class="section" id="archive">
     <div class="wrap" style="display:grid;gap:20px"><span class="label">From the record</span>
-    <h2>Every model starts from a drawing made at the time.</h2></div>
+    <h2>Wherever a drawing made at the time survives, the model starts from it.</h2></div>
     <div class="strip" id="strip" tabindex="0" aria-label="Historic plans and views beside the present models"></div>
   </section>
 
@@ -497,7 +498,7 @@ body.fw-home.fw-scrolled .fwbar { background: color-mix(in srgb, var(--fw-bg) 88
       <li>No fort borrows another's template. Its outline and its ground decide its shape.</li>
       <li>Fact and inference are written up separately for each site, with the conflicts between sources.</li>
       <li>Periods are dated, and each change between them is cited.</li>
-      <li>Images and textures are public domain only. Wikipedia is linked, never copied.</li>
+      <li>Historic images are public domain and textures are CC0. The time map's portraits are modern illustrations made for this project with AI, and say so. Wikipedia is linked, never copied.</li>
     </ol>
     <p class="more"><a href="https://github.com/mbaliga/forts.world/blob/main/docs/fort-fidelity/STANDARD.md" target="_blank" rel="noopener">The reconstruction standard</a> <span>/</span> <a href="https://github.com/mbaliga/forts.world/blob/main/docs/fort-fidelity/WORKFLOW.md" target="_blank" rel="noopener">The workflow</a> <span>/</span> <a href="https://github.com/mbaliga/forts.world/tree/main/docs/research" target="_blank" rel="noopener">Research passes</a></p>
   </section>
@@ -1153,7 +1154,7 @@ fetch(DATA + 'survey.json').then((r) => r.json()).then((S) => {
 const cycle = ['mughal', 'pilot', 'ming', 'ashoka', 'battuta', 'ptolemy', 'maratha', 'idrisi']; let ci = 0, cycTimer = 0;
 function showHero(id) { const p = byId[id]; hero.on = [id]; hero.lookThrough(p); hero.setYear(p.year);
   applyCulture(p.culture, document.getElementById('seen'));
-  document.getElementById('seenImg').src = `img/people/${p.id}.webp`; document.getElementById('seenImg').alt = `Watercolour portrait: ${p.who}`;
+  document.getElementById('seenImg').src = `img/people/${p.id}.webp`; document.getElementById('seenImg').alt = `Modern illustration made with AI: ${p.who}`; document.getElementById('seenImg').title = 'Modern illustration made with AI';
   document.getElementById('seenWho').textContent = p.who; document.getElementById('seenScript').textContent = p.script || ''; document.getElementById('seenWhere').textContent = `${p.where} / ${yearText(p.year)}`; document.getElementById('seenNote').hidden = !p.southUp; }
 function startCycle() { clearInterval(cycTimer); if (reduce) return; cycTimer = setInterval(() => { ci = (ci + 1) % cycle.length; showHero(cycle[ci]); }, 5600); }
 document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => { const t = b.dataset.copy;
@@ -1184,7 +1185,7 @@ const LEGEND = `<div class="legend2">${KIND.map((n, k) => `<span>${sw(k)}${n}</s
 const CTLS = [
   ['forts', 'Forts with a founding year', 'shown from that year on', G('<rect x="3" y="5" width="2.4" height="2.4" fill="currentColor" stroke="none"/><rect x="9" y="3" width="2.4" height="2.4" fill="currentColor" stroke="none"/><rect x="12" y="8" width="2.4" height="2.4" fill="currentColor" stroke="none"/>')],
   ['undated', 'Date unknown', '', G('<rect x="3" y="4" width="1.6" height="1.6" fill="currentColor" stroke="none" opacity=".5"/><rect x="8" y="8" width="1.6" height="1.6" fill="currentColor" stroke="none" opacity=".5"/><rect x="13" y="5" width="1.6" height="1.6" fill="currentColor" stroke="none" opacity=".5"/><rect x="6" y="10" width="1.6" height="1.6" fill="currentColor" stroke="none" opacity=".5"/>')],
-  ['rebuilt', 'Rebuilt in 3D', '12 forts, walkable', G('<circle cx="9" cy="7" r="4" stroke-width="1.6"/>')],
+  ['rebuilt', 'Rebuilt in 3D', `${RECON.filter((r) => r[4]).length} forts open to walk in`, G('<circle cx="9" cy="7" r="4" stroke-width="1.6"/>')],
   ['contours', 'Relief contours', 'ETOPO1, finer as you zoom', G('<path d="M1 11c4-1 5-6 8-6s4 5 8 6M3 12c3-1 4-4 6-4s3 3 6 4" stroke-width="1"/>')],
   ['borders', 'Present-day borders', 'Natural Earth', G('<path d="M1 9h16" stroke-width="1.2" stroke-dasharray="3 2"/>')],
   ['empires', 'Empires and influence', 'needs open data; not yet', G('<path d="M2 3h7v8H2zM9 5h7v6H9z" stroke-width="1"/>'), true],
@@ -1265,7 +1266,7 @@ function playStep(now) { if (!playing) return; const dt = Math.min(64, now - pla
 playBtn.addEventListener('click', () => { blip(playing ? 520 : 784, .05); setPlaying(!playing); });
 function showPerson(p) {
   applyCulture(p.culture, card); delete card.dataset.recon;
-  card.innerHTML = `<button class="x" aria-label="Close">×</button><img class="portrait" src="img/people/${p.id}.webp" alt="Watercolour portrait: ${p.who}"><h4>${p.who}</h4><span class="s">${p.script}</span><span class="meta">${CULTURES[p.culture].name} / ${p.where} / ${yearText(p.year)}</span><p>${p.note}</p><button class="go" type="button">Back to the lens</button>`;
+  card.innerHTML = `<button class="x" aria-label="Close">×</button><img class="portrait" src="img/people/${p.id}.webp" alt="Modern illustration made with AI: ${p.who}"><h4>${p.who}</h4><span class="ai">Modern illustration, made with AI</span><span class="s">${p.script}</span><span class="meta">${CULTURES[p.culture].name} / ${p.where} / ${yearText(p.year)}</span><p>${p.note}</p><button class="go" type="button">Back to the lens</button>`;
   card.hidden = false; card.querySelector('.x').onclick = () => look(TODAY); card.querySelector('.go').onclick = () => { chord(); look(TODAY); };
 }
 function revealRight() { if (document.getElementById('rightSide').classList.contains('tucked')) setTuck('right', false); }

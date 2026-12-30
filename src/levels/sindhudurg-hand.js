@@ -170,7 +170,7 @@ export default {
   eras: [
     { id: '1765', year: '1765', label: 'Watson\'s survey', short: 'Maratha sea fort', lens: 'engraving',
       summary: 'The Maratha sea fort the British surveyed in 1765: the saffron flag on the Nishan Buruj, guns on the bastions and gallivats riding off the hidden gate.',
-      basis: 'Island, reefs and anchorage after John Watson\'s plan and view of "Sinderdroo" (survey 1765, engraved for Dalrymple in 1774), with the walls as described in the 1880 Bombay Gazetteer.',
+      basis: 'The setting (island, reefs and anchorage) after John Watson\'s view of "Sinderdroo" (survey 1765, engraved for Dalrymple in 1774); the fort outline is an estimate, with the walls as described in the 1880 Bombay Gazetteer.',
       conjecture: 'The Watson plan could not be examined in detail, so the outline, the bastion positions and the interior are reconstructed; the roofed palace, the garrison and the date of the nagarkhana are conjecture.',
       sources: ['SIN-02', 'SIN-03', 'SIN-04', 'SIN-11'] },
     { id: '1930s', year: '1930s', label: 'Venn\'s photographs', short: 'Village fort', lens: 'albumen',

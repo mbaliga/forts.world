@@ -59,7 +59,7 @@ jobs:
           cp -r web/wiki/. _site/wiki/ && rm -f _site/wiki/README.md
           mkdir -p _site/shared && cp -r web/shared/. _site/shared/
           mkdir -p _site/walk && cp -r dist/site-walk/. _site/walk/ && cp -r assets/walk/materials _site/walk/materials
-          cp LICENSES.md NOTICE _site/
+          cp LICENSES.md NOTICE _site/ && cp NOTICE _site/NOTICE.txt
           printf 'User-agent: *\nAllow: /\n' > _site/robots.txt
           echo "files: $(find _site -type f | wc -l)  size: $(du -sh _site | cut -f1)"
           big=$(find _site -type f -size +25M); [ -z "$big" ] || { echo "over the 25 MiB Pages limit:"; echo "$big"; exit 1; }

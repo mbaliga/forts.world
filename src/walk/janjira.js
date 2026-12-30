@@ -266,7 +266,8 @@ export const META = {
   lede: 'The Siddi island fort off Murud, built from the 1771 plan and today\'s map',
   intro: 'You arrive by boat at the main gate. Go in, climb onto the walls, walk the palace\'s four floors and stand on its roof.',
   placesHint: 'Jump to the gate, the walls, the palace or the mosque',
-  note: 'The palace and the buildings inside the walls are roofless ruins today; this walk shows them whole, as they may have stood. Positions come from the 1771 Werner and Dalrymple plan and OpenStreetMap. Heights, interiors and stairs are assumed where nothing records them; turn on Evidence to see which.',
+  legendPlain: 'position from the 1771 plan or OpenStreetMap',
+  note: 'The palace and the buildings inside the walls are roofless ruins today; this walk shows them whole, as they may have stood around 1771, when Werner surveyed the fort. Positions come from the 1771 Werner and Dalrymple plan and OpenStreetMap. Heights, interiors and stairs are assumed where nothing records them; turn on Evidence to see which.',
   search: 'Murud-Janjira first-person walk: a photoreal prototype of the island fort for forts.world, with walls, bastions, gates, palace floors and stairs, and an evidence view of what is mapped and what is assumed.',
   fly: { yaw: -Math.PI / 2, back: 430, up: 85 },   // first sight from the open sea, with the Rajapuri shore behind
   hills: { openTo: Math.PI },   // the bay's hills ring the fort; open sea lies west (world -x)

@@ -62,7 +62,14 @@ for (const k of Object.keys(sets)) { opts[k] ||= {}; M[k] = triplanar(sets[k], o
 // photo-scanned materials replace the painted stand-ins once they arrive (see scans.js); the walk opens without them
 // where the scanned stone lives: ?assets= wins, then the base the build was given (the site puts it at /walk/materials)
 const ASSETS = new URLSearchParams(location.search).get('assets') || __WALK_ASSETS__;
-loadScans(ASSETS, renderer, Math.min(aniso, MOBILE ? 4 : 8)).then((scans) => {
+// Fetched once the scene is built, and only the sets its meshes use; phones get the 1024 px copies.
+function usedScanKeys() {
+  const inv = new Map(), use = META.scans || {}, keys = new Set();
+  for (const k of Object.keys(M)) { if (k.endsWith(':a')) continue; inv.set(M[k], k); if (M[k + ':a']) inv.set(M[k + ':a'], k); }
+  scene.traverse((o) => { for (const m of [].concat(o.material || [])) { const k = inv.get(m); if (k) keys.add(use[k] || k); } });
+  return [...keys];
+}
+const startScans = () => loadScans(ASSETS, renderer, Math.min(aniso, MOBILE ? 4 : 8), usedScanKeys(), MOBILE).then((scans) => {
   // a fort can borrow another scan for one of its materials (Sindhudurg's walls are rubble, not coursed blocks) and
   // warm or cool a scan toward the stone in photos of the fort (Gwalior's sandstone is honey-buff, not grey)
   const use = META.scans || {}, tint = META.scanTint || {};
@@ -440,5 +447,6 @@ addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; cam
 
 setLight(lightIx); setEvidence(false); go(0); $('places').hidden = true; $('flash').classList.remove('on');
 $('loading').hidden = true; $('start').disabled = false; $('startfly').disabled = false;
+startScans();
 requestAnimationFrame(frame);
 window.__walk = { B, walker, eagle, go, fly, land, mode: () => mode, setLight, setEvidence, PLACES, renderer, camera, M };
