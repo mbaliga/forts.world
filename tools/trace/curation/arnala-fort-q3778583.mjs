@@ -1,5 +1,5 @@
 // Curation for Arnala Fort (alpha-U batch, 2026-11-14). Evidence and conflicts: docs/research/arnala-pass.md.
-// No plan, survey drawing or dated image of the fort was read, and no source read gives a wall or bastion height, so this is an honest T1 with no constructed layer.
+// No plan, survey drawing or dated image of the fort was read, and no source read gives a wall or bastion height, so the documented layer is an honest T1. Constructed layer added 2026-12-31: schematic rampart and north opening only.
 // Drawn: the OSM fort outline (relation 6538186), the mapped perimeter wall line, the island coast and sea, one unnamed building and the mapped reservoir.
 // The 1737 era is the mapped line carried back; Wikipedia's bastions, gates and shrines have no plan position and are not drawn.
 import { carryOver, levelInlandWaters } from './_common.mjs';
@@ -26,6 +26,23 @@ export default function curate(T, h) {
 
   const keep = ['outline', 'wall-3', 'water-6', 'coastline-2', 'sea-0', 'sea-1'];
   carryOver(T, '1737', keep, { note: 'the present mapped outline, wall line, reservoir and coast are assumed unchanged since the Maratha rebuilding ordered in 1737 (Wikipedia); no plan of that date was found' });
+
+  // Constructed layer (2026-12-31): a schematic rampart on the mapped wall line, and a gate opening on its northern side.
+  // Wikipedia (secondary, uncited on this point): the main entrance faces approximately north. No wall height, thickness, bastion position or gate position is written anywhere read.
+  const wl = h.byId('wall-3');
+  const cx = wl.path.reduce((a, q) => a + q[0], 0) / wl.path.length;
+  let gp = wl.path.filter((q) => q[1] > 0).reduce((a, q) => (Math.abs(q[0] - cx) < Math.abs(a[0] - cx) ? q : a));
+  gp = gp.map((v) => +v.toFixed(1));
+  const ER = ['1737', 'today'];
+  T.constructed = [
+    { id: 'c-wall-3', kind: 'wall', path: wl.path, closed: true, thick: 3, merlon: true, src: 'inferred', ev: 'schematic', conf: 0.15, eras: ER,
+      h: { v: 6, src: 'inferred', note: 'no wall height is written in any source read; 6 m is an assumption for a coastal rampart' },
+      name: 'Rampart on the mapped wall line · schematic, 6 m assumed',
+      basis: 'Wikipedia "Arnala Fort" (secondary): a Maratha fort ordered by Bajirao I in 1737, with a path about 3 m wide along the outer walls. The line is the OSM wall way 122375460, not a surveyed wall; thickness 3 m follows the written walkway width.' },
+    { id: 'c-gate-north', kind: 'gate', wall: 'c-wall-3', at: gp, w: 4, src: 'inferred', ev: 'schematic', conf: 0.1, eras: ER,
+      name: 'North gate opening · schematic, position assumed',
+      basis: 'Wikipedia "Arnala Fort": the main entrance faces approximately north (uncited). Only the direction is written, so a plain 4 m opening is cut at the mapped wall vertex nearest the north midpoint; the carved doorway is not drawn.' },
+  ];
 
   T.eras = [
     { id: '1737', year: '1737', label: 'Maratha rebuilding', short: '1737', lens: 'none',
