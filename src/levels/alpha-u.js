@@ -9,4 +9,5 @@ import chandragiriKerala from './chandragiri-fort-q3520635.js';
 import gandikota from './gandikota.js';
 import umred from './umred-fort-q97142824.js';
 import talagad from './talagad-q19807538.js';
-export default [arnala, korlai, pratapgad, namakkal, madikeri, chandragiriKerala, gandikota, umred, talagad];
+import sadras from './fort-sadras-cemetery-q97479671.js';
+export default [arnala, korlai, pratapgad, namakkal, madikeri, chandragiriKerala, gandikota, umred, talagad, sadras];
